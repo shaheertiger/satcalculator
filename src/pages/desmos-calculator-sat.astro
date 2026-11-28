@@ -1,60 +1,79 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageSources from '../components/PageSources.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
 
-const pageTitle = "Desmos Calculator on the SAT - College Board Version Guide (2026)";
-const pageDescription = "Everything about the Desmos graphing calculator on the Digital SAT: the College Board version, whether Desmos is allowed, how to use it in Bluebook, and tips to score higher with it.";
-const pageKeywords = "Desmos calculator SAT, Desmos college board, Desmos college board version, Desmos SAT, is Desmos allowed on the SAT, Desmos graphing calculator SAT, college board Desmos calculator, Desmos Bluebook, Desmos assessment calculator";
+const UPDATED = '2026-11-28';
+const SOURCES = [
+  { name: 'College Board: SAT Suite of Assessments Calculator Policy', url: 'https://satsuite.collegeboard.org/in-school-assessments/calculator-policy', checked: '2026-11-28' },
+  { name: 'Desmos: Calculators on the PSAT 8/9 & 10, PSAT/NMSQT, SAT and AP Exams (PDF, updated for SY2026-2027)', url: 'https://www.desmos.com/assessment-pdfs/CollegeBoard_Desmos_Calculator_AP_SAT.pdf', checked: '2026-11-28' },
+  { name: 'Desmos testing calculators', url: 'https://www.desmos.com/testing', checked: '2026-11-28' },
+];
 
-const breadcrumbs = [
-  { name: "Desmos Calculator on the SAT", item: "/desmos-calculator-sat" }
+const pageTitle = 'Desmos on the SAT: Which Version Is Built In (and How to Practise)';
+const pageDescription = 'The SAT has the Desmos graphing and scientific calculators built into Bluebook (images, folders and notes off). Practise on the same version in Bluebook.';
+const pageKeywords = 'Desmos College Board, Desmos College Board version, Desmos SAT, Desmos calculator SAT, is Desmos allowed on the SAT, Desmos Bluebook, Desmos testing calculator';
+
+const breadcrumbs = [{ name: 'Desmos Calculator on the SAT', item: '/desmos-calculator-sat/' }];
+
+const builtIn = [
+  'Desmos graphing calculator',
+  'Desmos scientific calculator',
+  'Switch between them at any point in the Math section',
+  'Images, folders and notes turned off',
+];
+const allowed = [
+  'Graphing calculators without CAS (e.g. TI-84 Plus CE, TI-Nspire CX)',
+  'Scientific calculators (e.g. TI-30XS)',
+  '4-function calculators (not recommended)',
+  'Algebra programs and stored documents removed',
+];
+const notAllowed = [
+  'CAS calculators: TI-89, TI-92, TI-Nspire CAS, HP Prime, Casio ClassPad',
+  'Phone calculator apps, tablets, laptops',
+  'Desmos on another device or browser tab',
+  'Any calculator in Reading and Writing',
+];
+
+const faqs = [
+  {
+    q: 'Which Desmos calculator version is on the SAT?',
+    a: 'The SAT has the Desmos graphing and scientific calculators built into the Bluebook app, and you can switch between them at any point in the Math section (College Board calculator policy). The graphing calculator matches desmos.com except that images, folders and notes are disabled and Log mode is turned on automatically for exponential, logarithmic and power regressions.',
+  },
+  {
+    q: 'What is Desmos College Board?',
+    a: '"Desmos College Board" is the Desmos calculator embedded in College Board\'s Bluebook testing app for the SAT, PSAT/NMSQT, PSAT 10 and PSAT 8/9 (and digital AP exams that allow a calculator).',
+  },
+  {
+    q: 'What is the Desmos College Board version?',
+    a: 'It is regular Desmos configured for testing: the four-function and scientific calculators are the same as on desmos.com; the graphing calculator has images, folders and notes disabled and checks Log mode automatically for some regressions (Desmos test guide, updated for 2026–27).',
+  },
+  {
+    q: 'What is the Desmos SAT calculator?',
+    a: 'The Desmos SAT calculator is the on-screen graphing and scientific calculator inside Bluebook. It is available on every Math question; you open it from the toolbar and do not install anything.',
+  },
+  {
+    q: 'How do I practise on the same Desmos as the SAT?',
+    a: 'Take a full-length practice test or the test preview in the Bluebook app, which uses the exact embedded calculator. Desmos also publishes testing versions configured the same way at desmos.com/testing.',
+  },
+  {
+    q: 'What is the SAT calculator policy?',
+    a: 'You may use the Desmos calculator in Bluebook or your own approved handheld calculator throughout the Math section. Only calculators without CAS are allowed; phones, tablets and laptops are not; no calculator may be used in Reading and Writing.',
+  },
+  {
+    q: 'What is the PSAT calculator policy?',
+    a: 'The PSAT/NMSQT, PSAT 10 and PSAT 8/9 follow the same SAT Suite calculator policy as the SAT: the built-in Desmos calculator or an approved non-CAS handheld on the whole Math section.',
+  },
 ];
 
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is Desmos allowed on the SAT?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. A built-in Desmos graphing calculator is embedded in the Bluebook testing app and is available on every question of the Digital SAT math section. You access it on-screen during the test — you do not download or install anything. You cannot use Desmos from your own phone, tablet, or browser during the exam."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the College Board version of Desmos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The College Board version of Desmos is a slightly restricted edition of the standard Desmos graphing calculator, built into Bluebook for use on the SAT, PSAT, and AP exams. It includes graphing, tables, sliders, and most standard functions, but locks down anything that would give an unfair advantage. You can practice with the same version for free at student.desmos.com/calculator (the test-mode calculator)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you bring your own calculator if Desmos is built in?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Even though Desmos is built into the test, you may still bring your own approved handheld calculator as a backup. Many students use Desmos for graphing and a handheld for quick arithmetic. Both are permitted on the entire math section."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is Desmos available on the PSAT and AP exams too?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The same embedded Desmos graphing calculator is available in Bluebook for the PSAT/NMSQT, PSAT 8/9, the Digital SAT, and on the math sections of digital AP exams where a calculator is permitted."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I practice with the SAT Desmos calculator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The best way is to take official Bluebook practice tests, which use the exact embedded calculator you'll see on test day. You can also use the free Desmos testing calculator online to drill specific skills like graphing functions, solving systems of equations, and finding intersections, zeros, and maximums."
-      }
-    }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+
+const th = 'px-4 py-3 text-left';
+const td = 'px-4 py-3';
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} breadcrumbs={breadcrumbs}>
@@ -62,7 +81,6 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <ol class="flex items-center gap-2 text-xs text-slate-400">
         <li><a href="/" class="hover:text-indigo-600 transition-colors">Home</a></li>
@@ -71,109 +89,119 @@ const faqSchema = {
       </ol>
     </nav>
 
-    <!-- Hero -->
-    <div class="text-center mb-10">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading mb-4">
-        The Desmos Calculator on the SAT
-      </h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-        The Digital SAT comes with a built-in Desmos graphing calculator on every math question. Here's how the College Board version works, what it can do, and how to use it to score higher.
-      </p>
-    </div>
-
     <article class="prose prose-slate max-w-3xl mx-auto">
-      <div class="not-prose bg-emerald-50 border border-emerald-200 rounded-xl p-6 my-8">
-        <p class="text-sm text-emerald-900 mb-0">
-          <strong>Quick answer:</strong> Yes, Desmos is allowed on the SAT — it's built right into the Bluebook app and available on the entire math section. You don't install anything; it appears as an on-screen tool. You may also bring your own <a href="/sat-approved-calculators" class="text-emerald-700 underline font-semibold">approved handheld calculator</a> as a backup.
-        </p>
-      </div>
-
-      <h2>Is Desmos Allowed on the SAT?</h2>
-      <p>
-        Yes. Since the SAT went fully digital, College Board has embedded a <strong>Desmos graphing calculator</strong> directly into the Bluebook testing application. It is available on <strong>every question</strong> of the math section — there is no longer a no-calculator portion. You open it with a single click and it floats over your test, so you can graph, compute, and check your work without leaving the question.
-      </p>
-      <p>
-        One key rule: you can only use the <em>embedded</em> Desmos. Opening Desmos on your own phone, tablet, or laptop during the exam is not allowed and would be a violation of test security.
+      <p class="not-prose text-xs font-bold uppercase tracking-widest text-indigo-600 text-center mb-2">Calculator guide</p>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading text-center">
+        Which Desmos Calculator Is on the SAT?
+      </h1>
+      <p class="not-prose text-center text-xs text-slate-500">Updated <time datetime={UPDATED}>28 Nov 2026</time></p>
+      <p class="text-lg">
+        <strong>The SAT has the Desmos graphing and scientific calculators built into the Bluebook app</strong>, and you can switch between them at any point in the Math section (<a href="https://satsuite.collegeboard.org/in-school-assessments/calculator-policy" rel="nofollow noopener" target="_blank">College Board calculator policy</a>). This is the "Desmos College Board version": the same as desmos.com, except that <strong>images, folders and notes are turned off</strong> and Log mode is switched on automatically for exponential, logarithmic and power regressions. To check how your practice translates, use our <a href="/">SAT score calculator</a>.
       </p>
 
-      <h2>What Is the College Board Version of Desmos?</h2>
-      <p>
-        The "College Board version" is a test-secure edition of the standard Desmos graphing calculator. It includes nearly all of the functionality students use in class — graphing, tables, sliders, statistics, and regressions — but runs in a locked-down environment so no one can gain an unfair advantage. Functionally, it is the same Desmos millions of students already use, with a testing wrapper.
-      </p>
-      <p>
-        You can practice with the identical tool for free using the Desmos <strong>testing calculator</strong> (the version Desmos publishes specifically for exams). Practicing on the real thing — rather than a TI handheld — is the single best way to get comfortable before test day.
-      </p>
-
-      <h2>What the SAT Desmos Calculator Can Do</h2>
-      <div class="not-prose overflow-x-auto my-8">
+      <div class="not-prose overflow-x-auto my-6">
         <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <caption class="text-left text-xs text-slate-500 pb-2">SAT calculators at a glance (College Board policy, checked 28 Nov 2026)</caption>
           <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="px-4 py-3 text-left">Task</th>
-              <th class="px-4 py-3 text-left">How Desmos Helps</th>
-            </tr>
+            <tr><th class={th}>Built into Bluebook</th><th class={th}>Allowed handheld calculators</th><th class={th}>Not allowed</th></tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 border border-slate-200">
-            <tr><td class="px-4 py-3 font-semibold">Solving equations</td><td class="px-4 py-3">Type the equation, graph it, and read the x-intercepts (zeros) directly off the graph.</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Systems of equations</td><td class="px-4 py-3">Graph both equations; the intersection point is the solution — click it to see exact coordinates.</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Finding min/max</td><td class="px-4 py-3">Graph the function and click the turning point to get the vertex or extreme value.</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Tables of values</td><td class="px-4 py-3">Create a table to evaluate a function at multiple inputs at once.</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Regressions</td><td class="px-4 py-3">Fit a line or curve to data points (y₁ ~ mx₁ + b) for statistics questions.</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Sliders</td><td class="px-4 py-3">Add a variable and drag a slider to see how changing a parameter affects a graph.</td></tr>
+          <tbody class="border border-slate-200 align-top">
+            <tr>
+              <td class={td}><ul class="list-disc pl-4 space-y-1">{builtIn.map((x) => <li>{x}</li>)}</ul></td>
+              <td class={td}><ul class="list-disc pl-4 space-y-1">{allowed.map((x) => <li>{x}</li>)}</ul></td>
+              <td class={td}><ul class="list-disc pl-4 space-y-1">{notAllowed.map((x) => <li>{x}</li>)}</ul></td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Desmos Tips to Score Higher on SAT Math</h2>
+      <h2>Desmos College Board Version: How It Differs From Regular Desmos</h2>
+      <p>
+        College Board's calculator policy says Bluebook "contains an embedded Desmos calculator with two options—graphing or scientific," and that students "can toggle between scientific and graphing options at any point in the Math section." The same applies to the PSAT/NMSQT, PSAT 10 and PSAT 8/9.
+      </p>
+      <p>
+        Desmos's own guide for these exams lists what changes on test day:
+      </p>
       <ul>
-        <li><strong>Graph word problems.</strong> Many algebra questions become trivial once you graph the equation and read the answer off the screen — no algebra required.</li>
-        <li><strong>Use intersections for systems.</strong> Instead of solving by substitution, graph both equations and click where they cross.</li>
-        <li><strong>Type fractions and exact values.</strong> Desmos keeps answers exact, so you avoid rounding errors that trip up handheld users.</li>
-        <li><strong>Click points for coordinates.</strong> Zeros, intercepts, and vertices are all clickable — Desmos hands you the exact coordinates.</li>
-        <li><strong>Don't over-rely on it.</strong> For simple arithmetic, a quick mental estimate or handheld can be faster than typing into Desmos.</li>
+        <li><strong>Four-function and scientific:</strong> identical to the free versions on desmos.com.</li>
+        <li><strong>Graphing:</strong> images, folders and notes are disabled.</li>
+        <li><strong>Regressions:</strong> Log mode is checked automatically for exponential, logarithmic and power regressions.</li>
       </ul>
-
-      <h2>Desmos vs. a Handheld Calculator</h2>
       <p>
-        You can use both on the SAT, and the strongest test-takers do. Desmos is unbeatable for graphing, systems, and visual problem-solving, while a familiar handheld like a <a href="/sat-approved-calculators" class="text-indigo-600 hover:underline">TI-84</a> can be faster for basic arithmetic. The right move is to practice with both during prep so you instinctively reach for the better tool on each question.
+        Everything else you use in class works: graphing, tables, sliders, intersections and regressions. Desmos and College Board don't publish a version number; "the College Board version" just means this configuration.
       </p>
 
-      <h2>Is Desmos on the PSAT and AP Exams?</h2>
+      <h2>How to Practise on the Same Desmos as the SAT</h2>
+      <ol>
+        <li><strong>Bluebook practice tests.</strong> Download <a href="https://bluebook.collegeboard.org" rel="nofollow noopener" target="_blank">Bluebook</a> and take a full-length practice test or the test preview. It uses the exact embedded calculator. Then score it with our <a href="/sat-practice-test-score-calculator/">SAT practice test score calculator</a>.</li>
+        <li><strong>Desmos testing calculators.</strong> Desmos publishes versions configured like the exam at <a href="https://www.desmos.com/testing" rel="nofollow noopener" target="_blank">desmos.com/testing</a>.</li>
+        <li><strong>Regular Desmos.</strong> The free <a href="https://www.desmos.com/calculator" rel="nofollow noopener" target="_blank">graphing</a> and <a href="https://www.desmos.com/scientific" rel="nofollow noopener" target="_blank">scientific</a> calculators are what College Board itself points to for practice. Just don't rely on folders, notes or images.</li>
+      </ol>
+
+      <h2>Is Desmos Allowed on the Whole SAT?</h2>
       <p>
-        Yes. The same embedded Desmos calculator appears in Bluebook for the <a href="/psat-score-calculator" class="text-indigo-600 hover:underline">PSAT/NMSQT</a>, PSAT 8/9, the Digital SAT, and the calculator-permitted math sections of digital AP exams. If you learn Desmos for the SAT, those skills carry over directly.
+        Desmos is available on <strong>every question of the Math section</strong>. There is no no-calculator portion on the digital SAT. No calculator of any kind is allowed in Reading and Writing. A handheld must go under your desk during those modules.
       </p>
 
+      <h2>Can You Use Your Own Calculator Instead?</h2>
       <p>
-        Once you've mastered the calculator, see how your practice results translate into a real score with our <a href="/sat-score-calculator" class="text-indigo-600 hover:underline">free SAT score calculator</a> and <a href="/sat-math-score-calculator" class="text-indigo-600 hover:underline">SAT math score calculator</a>.
+        Yes. Any graphing, scientific or 4-function calculator <strong>without CAS</strong> is allowed. That includes the TI-84 family and TI-Nspire models without "CAS" in the name. CAS models such as the TI-89, TI-92, TI-Nspire CAS, HP Prime and Casio ClassPad are prohibited. So are phone apps, tablets and laptops. Full list: <a href="/sat-approved-calculators/">SAT approved calculators</a>. If your calculator breaks mid-test, you can carry on with Desmos.
       </p>
+
+      <h2>PSAT Calculator Policy</h2>
+      <p>
+        The PSAT/NMSQT, PSAT 10 and PSAT 8/9 are part of the SAT Suite and follow the <strong>same calculator policy</strong>: the built-in Desmos graphing and scientific calculators in Bluebook, or an approved handheld without CAS, on the whole Math section. Estimate a PSAT score with the <a href="/psat-score-calculator/">PSAT score calculator</a>.
+      </p>
+
+      <h2>What Can the SAT Desmos Calculator Do?</h2>
+      <div class="not-prose overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <thead class="bg-slate-800 text-white">
+            <tr><th class={th}>Task</th><th class={th}>How Desmos helps</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            <tr><td class={`${td} font-semibold`}>Solving equations</td><td class={td}>Graph it and click the x-intercepts (zeros).</td></tr>
+            <tr><td class={`${td} font-semibold`}>Systems of equations</td><td class={td}>Graph both; click the intersection for exact coordinates.</td></tr>
+            <tr><td class={`${td} font-semibold`}>Minimum or maximum</td><td class={td}>Graph the function and click the turning point.</td></tr>
+            <tr><td class={`${td} font-semibold`}>Tables of values</td><td class={td}>Evaluate a function at many inputs at once.</td></tr>
+            <tr><td class={`${td} font-semibold`}>Regressions</td><td class={td}>Fit a line or curve to data, e.g. <code>y1 ~ m x1 + b</code>.</td></tr>
+            <tr><td class={`${td} font-semibold`}>Sliders</td><td class={td}>See how changing a constant moves a graph.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Desmos Tips for SAT Math</h2>
+      <ul>
+        <li><strong>Graph word problems.</strong> Many algebra questions are quicker to answer by graphing and reading the result.</li>
+        <li><strong>Use intersections for systems</strong> instead of substitution.</li>
+        <li><strong>Keep values exact.</strong> Type fractions rather than rounded decimals.</li>
+        <li><strong>Don't over-rely on it.</strong> College Board notes that some questions are quicker without a calculator.</li>
+      </ul>
 
       <h2>Frequently Asked Questions</h2>
       <div class="not-prose space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">Is Desmos allowed on the SAT?</h3>
-          <p class="text-slate-600 text-sm">Yes. A built-in Desmos graphing calculator is embedded in Bluebook and available on every math question of the Digital SAT. You access it on-screen — no download required. You cannot use Desmos from your own phone, tablet, or browser during the exam.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the College Board version of Desmos?</h3>
-          <p class="text-slate-600 text-sm">It's a test-secure edition of the standard Desmos graphing calculator, built into Bluebook for the SAT, PSAT, and AP exams. It includes graphing, tables, sliders, and regressions, but is locked down for exam security. You can practice with the same tool using the free Desmos testing calculator.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">Can you bring your own calculator if Desmos is built in?</h3>
-          <p class="text-slate-600 text-sm">Yes. You may still bring your own approved handheld as a backup. Many students use Desmos for graphing and a handheld for quick arithmetic — both are permitted on the entire math section.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">Is Desmos available on the PSAT and AP exams too?</h3>
-          <p class="text-slate-600 text-sm">Yes. The same embedded Desmos calculator is available in Bluebook for the PSAT/NMSQT, PSAT 8/9, the Digital SAT, and calculator-permitted math sections of digital AP exams.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">How do I practice with the SAT Desmos calculator?</h3>
-          <p class="text-slate-600 text-sm">Take official Bluebook practice tests, which use the exact embedded calculator. You can also use the free Desmos testing calculator to drill graphing, solving systems, and finding intersections, zeros, and maximums.</p>
-        </div>
+        {faqs.map((f) => (
+          <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 class="font-bold text-slate-900 mb-2">{f.q}</h3>
+            <p class="text-slate-600 text-sm">{f.a}</p>
+          </div>
+        ))}
       </div>
 
-      <p class="text-xs text-slate-400 mt-8">
-        Desmos is a trademark of Desmos Studio PBC. SAT® and PSAT/NMSQT® are registered trademarks of the College Board. Neither is affiliated with satcalculator.co. Always confirm current testing tools on the official College Board website.
-      </p>
+      <RelatedLinks
+        links={[
+          { href: '/', text: 'Digital SAT score calculator' },
+          { href: '/sat-approved-calculators/', text: 'SAT approved calculators list (2026)' },
+          { href: '/blog/is-a-calculator-allowed-on-the-sat/', text: 'Is a calculator allowed on the SAT?' },
+          { href: '/sat-math-score-calculator/', text: 'SAT Math score calculator' },
+          { href: '/sat-practice-test-score-calculator/', text: 'Score a Bluebook practice test' },
+          { href: '/math-sat-calculator/', text: 'Math SAT calculator' },
+          { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+          { href: '/sat-score-range/', text: 'SAT scores and percentiles' },
+        ]}
+      />
+
+      <PageSources updated={UPDATED} sources={SOURCES} note="Desmos is a trademark of Desmos Studio PBC. SAT and PSAT/NMSQT are registered trademarks of College Board." />
     </article>
   </main>
 </Layout>

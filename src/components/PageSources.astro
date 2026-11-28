@@ -1,0 +1,18 @@
+---
+// "Last updated" line + the official sources a page relies on. Shown at the end of an article.
+interface Source { name: string; url: string; checked: string }
+interface Props { updated: string; sources: Source[]; note?: string }
+const { updated, sources, note } = Astro.props;
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<aside class="not-prose mt-12 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+  <p class="font-semibold text-slate-900">Last updated <time datetime={updated}>{fmt(updated)}</time></p>
+  {note && <p class="mt-2">{note}</p>}
+  <p class="mt-3 font-semibold text-slate-900">Sources</p>
+  <ul class="mt-1 list-disc space-y-1 pl-5">
+    {sources.map((s) => (
+      <li><a href={s.url} rel="nofollow noopener" target="_blank" class="text-indigo-600 hover:underline">{s.name}</a> <span class="text-slate-400">(checked {fmt(s.checked)})</span></li>
+    ))}
+  </ul>
+  <p class="mt-3 text-xs text-slate-400">satcalculator.co is an independent site, not affiliated with College Board or National Merit Scholarship Corporation. Estimates are labelled as estimates.</p>
+</aside>
