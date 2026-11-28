@@ -2,6 +2,10 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+
+// Real per-page lastmod: the date each page's content last changed (see the file's _comment).
+const pageLastmod = JSON.parse(fs.readFileSync('./src/data/page-lastmod.json', 'utf8'));
 
 export default defineConfig({
   site: 'https://satcalculator.co',
@@ -9,10 +13,15 @@ export default defineConfig({
     react(),
     tailwind(),
     sitemap({
-      lastmod: new Date(),
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {
+        const path = new URL(item.url).pathname;
+        const lastmod = pageLastmod[path];
+        if (!lastmod) {
+          throw new Error(`src/data/page-lastmod.json has no date for ${path}. Add the date its content last changed.`);
+        }
+        item.lastmod = new Date(`${lastmod}T00:00:00Z`).toISOString();
         if (item.url === 'https://satcalculator.co/') {
           item.changefreq = 'daily';
           item.priority = 1.0;
