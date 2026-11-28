@@ -1,0 +1,106 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { PSAT_SCALES, PSAT_BENCHMARKS, PSAT_SCORES_SOURCE, PSAT_BENCHMARKS_SOURCE, PSAT_PERCENTILE_SOURCE, PSAT_GUIDE_SOURCE, psatPercentile } from '../data/psat';
+import { ordinal } from '../data/sat';
+
+const [lo, hi] = PSAT_SCALES.psatNmsqt.total;
+const [slo, shi] = PSAT_SCALES.psatNmsqt.section;
+const p1140 = psatPercentile(1140);
+const p980 = psatPercentile(980);
+
+const sections = [
+  { id: 'psat-nmsqt', title: 'PSAT/NMSQT and PSAT 10 Score Range' },
+  { id: 'section-range', title: 'PSAT Section Score Range' },
+  { id: 'psat-89', title: 'PSAT 8/9 Score Range' },
+  { id: 'selection-index', title: 'National Merit Selection Index Range' },
+  { id: 'benchmarks', title: 'PSAT Benchmarks by Grade' },
+  { id: 'most-students', title: 'Where Do Most Students Score?' },
+  { id: 'psat-vs-sat', title: 'PSAT vs SAT Score Range' },
+];
+
+const faqs = [
+  { q: 'What is the PSAT score range?', a: `The PSAT/NMSQT and PSAT 10 score range is ${lo} to ${hi}. Each of the two sections, Reading and Writing and Math, is scored from ${slo} to ${shi}.` },
+  { q: 'What is the highest PSAT score?', a: `${hi} on the PSAT/NMSQT and PSAT 10 (${shi} per section). The PSAT 8/9 maximum is ${PSAT_SCALES.psat89.total[1]}.` },
+  { q: 'What is the lowest PSAT score?', a: `${lo} on the PSAT/NMSQT and PSAT 10 (${slo} per section), and ${PSAT_SCALES.psat89.total[0]} on the PSAT 8/9.` },
+  { q: 'Why is the PSAT out of 1520 and not 1600?', a: 'College Board says the SAT Suite "uses a common score scale" so students can track growth across grades. The PSAT is taken earlier, by 10th and 11th graders, and its scale tops out at 1520 while the SAT goes to 1600.' },
+  { q: 'What is the PSAT Selection Index range?', a: `The National Merit Selection Index runs from ${PSAT_SCALES.selectionIndex[0]} to ${PSAT_SCALES.selectionIndex[1]}: (2 × Reading and Writing + Math) ÷ 10.` },
+  { q: 'What is the PSAT 8/9 score range?', a: `${PSAT_SCALES.psat89.total[0]} to ${PSAT_SCALES.psat89.total[1]}, with ${PSAT_SCALES.psat89.section[0]}–${PSAT_SCALES.psat89.section[1]} per section.` },
+  { q: 'What is an average PSAT score for juniors?', a: `About ${p980.score}: a ${p980.score} is the ${ordinal(p980.g11User)} percentile of 11th graders who take the PSAT (College Board user percentiles).` },
+];
+
+const mistakes = [
+  'Comparing a PSAT score with the 1600 SAT scale as if 1520 were "short" of perfect. 1520 is the PSAT maximum.',
+  'Using the total score for National Merit. NMSC uses the <strong>Selection Index</strong> (48–228), which counts Reading and Writing twice.',
+  'Reading grade 10 percentiles as grade 11. The same score ranks higher among 10th graders.',
+  'Treating the PSAT 8/9 range as the same test. It runs 240–1440 and is not used for National Merit.',
+];
+---
+
+<ArticleLayout
+  title="PSAT Score Range 2026: 320–1520 (160–760 per Section)"
+  description="The PSAT/NMSQT score range is 320–1520, with 160–760 per section. PSAT 8/9 runs 240–1440. See benchmarks by grade and the 48–228 Selection Index."
+  keywords="psat score range, psat scores range, psat score scale, highest psat score, psat section score range, psat 8/9 score range"
+  path="/psat-score-range/"
+  label="PSAT scores"
+  h1="PSAT Score Range"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'PSAT Score Range', item: '/psat-score-range/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+    { href: '/what-is-a-good-psat-score/', text: 'What is a good PSAT score?' },
+    { href: '/psat-percentiles/', text: 'PSAT percentiles for every score' },
+    { href: '/sat-score-range/', text: 'SAT score range: 400–1600' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`The PSAT/NMSQT and PSAT 10 are scored <strong>${lo}–${hi}</strong> (${slo}–${shi} per section); the PSAT 8/9 is ${PSAT_SCALES.psat89.total[0]}–${PSAT_SCALES.psat89.total[1]}. For National Merit, what counts is the 48–228 Selection Index. Estimate yours with the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[PSAT_SCORES_SOURCE, PSAT_BENCHMARKS_SOURCE, PSAT_PERCENTILE_SOURCE, PSAT_GUIDE_SOURCE]}
+>
+  <Fragment slot="answer">
+    <p><strong>The PSAT score range is {lo}–{hi}</strong> for the PSAT/NMSQT and PSAT 10. Each section, Reading and Writing and Math, is scored <strong>{slo}–{shi}</strong>. The PSAT 8/9 runs {PSAT_SCALES.psat89.total[0]}–{PSAT_SCALES.psat89.total[1]}. For 11th graders, a {p980.score} is about average ({ordinal(p980.g11User)} percentile) and a {p1140.score} is the {ordinal(p1140.g11User)}. <a href="/psat-score-calculator/">Estimate your PSAT score</a>, or use the <a href="/">SAT score calculator</a> for SAT practice tests.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">PSAT score ranges (College Board, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">Test</th><th class="px-4 py-3 text-left">Total score</th><th class="px-4 py-3 text-left">Each section</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">PSAT/NMSQT</td><td class="px-4 py-2">{lo}–{hi}</td><td class="px-4 py-2">{slo}–{shi}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">PSAT 10</td><td class="px-4 py-2">{PSAT_SCALES.psat10.total[0]}–{PSAT_SCALES.psat10.total[1]}</td><td class="px-4 py-2">{PSAT_SCALES.psat10.section[0]}–{PSAT_SCALES.psat10.section[1]}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">PSAT 8/9</td><td class="px-4 py-2">{PSAT_SCALES.psat89.total[0]}–{PSAT_SCALES.psat89.total[1]}</td><td class="px-4 py-2">{PSAT_SCALES.psat89.section[0]}–{PSAT_SCALES.psat89.section[1]}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">NMSC Selection Index</td><td class="px-4 py-2" colspan="2">{PSAT_SCALES.selectionIndex[0]}–{PSAT_SCALES.selectionIndex[1]}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">SAT (for comparison)</td><td class="px-4 py-2">400–1600</td><td class="px-4 py-2">200–800</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="psat-nmsqt">1. PSAT/NMSQT and PSAT 10 Score Range</h2>
+  <p>Both are scored <strong>{lo} to {hi}</strong> in 10-point steps. Your total is the sum of your two section scores. The PSAT/NMSQT is taken in the fall, mostly by 10th and 11th graders, and is the National Merit qualifying test. The PSAT 10 is taken in the spring and uses the same scale.</p>
+
+  <h2 id="section-range">2. PSAT Section Score Range</h2>
+  <p>Reading and Writing and Math are each scored <strong>{slo}–{shi}</strong>. A perfect PSAT/NMSQT is {shi} + {shi} = {hi}.</p>
+
+  <h2 id="psat-89">3. PSAT 8/9 Score Range</h2>
+  <p>The PSAT 8/9, for 8th and 9th graders, is scored <strong>{PSAT_SCALES.psat89.total[0]}–{PSAT_SCALES.psat89.total[1]}</strong>, with {PSAT_SCALES.psat89.section[0]}–{PSAT_SCALES.psat89.section[1]} per section. It is not used for National Merit.</p>
+
+  <h2 id="selection-index">4. National Merit Selection Index Range</h2>
+  <p>The National Merit Scholarship Corporation uses the <strong>Selection Index</strong>, which runs from <strong>{PSAT_SCALES.selectionIndex[0]} to {PSAT_SCALES.selectionIndex[1]}</strong>:</p>
+  <p><strong>Selection Index = (2 × Reading and Writing + Math) ÷ 10</strong></p>
+  <p>For example, 700 in Reading and Writing and 720 in Math gives (1400 + 720) ÷ 10 = 212. The <a href="/psat-score-calculator/">PSAT score calculator</a> works it out for you.</p>
+
+  <h2 id="benchmarks">5. PSAT Benchmarks by Grade</h2>
+  <p>College Board's benchmarks show whether a student is on track for college-level work (meets or exceeds):</p>
+  <table>
+    <thead><tr><th>Grade / test</th><th>Reading and Writing</th><th>Math</th></tr></thead>
+    <tbody>{PSAT_BENCHMARKS.map((b) => <tr><td>{b.grade}</td><td>{b.rw}</td><td>{b.math}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="most-students">6. Where Do Most Students Score?</h2>
+  <p>Among 11th graders who take the PSAT, the middle half score from about <strong>840 to 1140</strong> (25th to 75th percentile), with the median near {p980.score}. Among 10th graders it is about <strong>770 to 1040</strong>. Every score is in the <a href="/psat-percentiles/">PSAT percentiles table</a>.</p>
+
+  <h2 id="psat-vs-sat">7. PSAT vs SAT Score Range</h2>
+  <p>The SAT runs 400–1600 (200–800 per section). The PSAT/NMSQT tops out at {hi}. College Board says the SAT Suite "uses a common score scale", so a PSAT score is a reasonable first estimate of how you would have scored on the SAT at the time, though not a prediction of a later SAT. For a real SAT estimate, score a full Bluebook practice test with the <a href="/">SAT score calculator</a>.</p>
+</ArticleLayout>

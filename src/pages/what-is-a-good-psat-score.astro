@@ -1,0 +1,99 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { PSAT_PERCENTILE_SOURCE, PSAT_BENCHMARKS_SOURCE, PSAT_BENCHMARKS, NMSF_SUMMARY, NMSF_SOURCE, psatPercentile } from '../data/psat';
+import { ordinal } from '../data/sat';
+
+const rows = [1400, 1300, 1200, 1140, 1100, 1040, 1000, 980, 900];
+const p = psatPercentile;
+
+const sections = [
+  { id: 'good-11th', title: 'What Is a Good PSAT Score for 11th Graders?' },
+  { id: 'good-10th', title: 'What Is a Good PSAT Score for 10th Graders?' },
+  { id: 'national-merit', title: 'What PSAT Score Do You Need for National Merit?' },
+  { id: 'benchmarks', title: 'PSAT Benchmarks: Are You on Track?' },
+  { id: 'average', title: 'What Is the Average PSAT Score?' },
+  { id: 'improve', title: 'How to Turn a PSAT Score Into a Good SAT Score' },
+];
+
+const faqs = [
+  { q: 'What is a good PSAT score?', a: `For 11th graders, ${1140} or higher is a good PSAT score: the ${ordinal(p(1140).g11User)} percentile of PSAT takers. For 10th graders, ${1040}+ is the ${ordinal(p(1040).g10User)} percentile.` },
+  { q: 'What is a good PSAT score for a junior?', a: `About 1140+ (${ordinal(p(1140).g11User)} percentile of 11th graders); 1280+ is the ${ordinal(p(1280).g11User)} percentile and 1360+ the ${ordinal(p(1360).g11User)}.` },
+  { q: 'What is a good PSAT score for a sophomore?', a: `About 1040+ (${ordinal(p(1040).g10User)} percentile of 10th graders); 1180+ is the ${ordinal(p(1180).g10User)} percentile.` },
+  { q: 'Is 1200 a good PSAT score?', a: `Yes. A 1200 is the ${ordinal(p(1200).g11User)} percentile of 11th graders and the ${ordinal(p(1200).g10User)} of 10th graders who take the PSAT.` },
+  { q: 'Is 1000 a good PSAT score?', a: `A 1000 is about average for 11th graders (${ordinal(p(1000).g11User)} percentile) and above average for 10th graders (${ordinal(p(1000).g10User)} percentile).` },
+  { q: 'What PSAT score do you need for National Merit?', a: `National Merit uses the Selection Index, not the total score. For the class of ${NMSF_SUMMARY.classOf}, Commended students needed ${NMSF_SUMMARY.commended}, and state Semifinalist cutoffs ranged from 208 to 223 (Compass Education Group compilation).` },
+  { q: 'Is 1400 a good PSAT score?', a: `Yes, it is excellent: the ${ordinal(p(1400).g11User)} percentile of 11th graders.` },
+];
+
+const mistakes = [
+  'Comparing yourself with the wrong grade. The same score is a higher percentile for 10th graders than for 11th graders.',
+  'Using the nationally representative column. Use the <strong>user</strong> (PSAT takers) percentiles to compare yourself with students who actually took the test.',
+  'Judging National Merit by the total score. NMSC uses the Selection Index, which counts Reading and Writing twice.',
+  'Treating the PSAT as a final verdict. It is a practice test; most students go on to the SAT and improve.',
+];
+---
+
+<ArticleLayout
+  title="What Is a Good PSAT Score in 2026? (1140+ Is Top 25%)"
+  description="A good PSAT score for 11th graders is 1140+, the 75th percentile of PSAT takers. For 10th graders it is 1040+. See percentiles, benchmarks and National Merit."
+  keywords="what is a good psat score, good psat score, good psat score for junior, good psat score for sophomore, average psat score, is 1200 a good psat score"
+  path="/what-is-a-good-psat-score/"
+  label="PSAT scores"
+  h1="What Is a Good PSAT Score?"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'What Is a Good PSAT Score?', item: '/what-is-a-good-psat-score/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+    { href: '/psat-percentiles/', text: 'PSAT percentiles for every score' },
+    { href: '/psat-score-range/', text: 'PSAT score range: 320–1520' },
+    { href: '/blog/what-is-a-good-sat-score/', text: 'What is a good SAT score?' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`A good PSAT score is about <strong>1140+</strong> for 11th graders and <strong>1040+</strong> for 10th graders, the top quarter of test takers. For National Merit, what matters is your Selection Index against your state's cutoff. Check both with the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[PSAT_PERCENTILE_SOURCE, PSAT_BENCHMARKS_SOURCE, NMSF_SOURCE]}
+  sourceNote="Percentiles are College Board user-group percentiles (students who took the PSAT/NMSQT or PSAT 10 in the past three school years). National Merit cutoffs are a third-party compilation, not an official NMSC publication."
+>
+  <Fragment slot="answer">
+    <p><strong>A good PSAT score is about 1140 or higher for 11th graders</strong>, the {ordinal(p(1140).g11User)} percentile of PSAT takers. For 10th graders, <strong>1040+</strong> is the {ordinal(p(1040).g10User)} percentile. A 1400 is the {ordinal(p(1400).g11User)} percentile for juniors. <a href="/psat-score-calculator/">Estimate your PSAT score</a> or try the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">PSAT score percentiles among PSAT takers (College Board, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">PSAT score</th><th class="px-4 py-3 text-left">11th grade</th><th class="px-4 py-3 text-left">10th grade</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        {rows.map((s) => <tr><td class="px-4 py-2 font-semibold">{s}</td><td class="px-4 py-2">{ordinal(p(s).g11User)}</td><td class="px-4 py-2">{ordinal(p(s).g10User)}</td></tr>)}
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="good-11th">1. What Is a Good PSAT Score for 11th Graders?</h2>
+  <p>Among 11th graders who take the PSAT, <strong>980</strong> is about the median ({ordinal(p(980).g11User)} percentile). <strong>1140</strong> is the {ordinal(p(1140).g11User)}, <strong>1280</strong> the {ordinal(p(1280).g11User)} and <strong>1360</strong> the {ordinal(p(1360).g11User)}. Anything from about 1140 up is a strong junior-year score.</p>
+
+  <h2 id="good-10th">2. What Is a Good PSAT Score for 10th Graders?</h2>
+  <p>Among 10th graders, <strong>900</strong> is about the median ({ordinal(p(900).g10User)} percentile), <strong>1040</strong> the {ordinal(p(1040).g10User)} and <strong>1180</strong> the {ordinal(p(1180).g10User)}. Sophomores have a year of school left before the junior-year PSAT that counts for National Merit.</p>
+
+  <h2 id="national-merit">3. What PSAT Score Do You Need for National Merit?</h2>
+  <p>National Merit uses the <strong>Selection Index</strong> (48–228), not the total. For the class of {NMSF_SUMMARY.classOf}, Commended students needed <strong>{NMSF_SUMMARY.commended}</strong>. State Semifinalist cutoffs ranged from <strong>208 to 223</strong>, according to Compass Education Group's compilation; NMSC itself doesn't post state cutoffs. With equal section scores, a Selection Index of 208–223 works out to a total of about 1390–1490; a stronger Reading and Writing score lowers the total you need.</p>
+
+  <h2 id="benchmarks">4. PSAT Benchmarks: Are You on Track?</h2>
+  <p>College Board's grade-level benchmarks show whether you are on track for college-level work:</p>
+  <table>
+    <thead><tr><th>Grade / test</th><th>Reading and Writing</th><th>Math</th></tr></thead>
+    <tbody>{PSAT_BENCHMARKS.map((b) => <tr><td>{b.grade}</td><td>{b.rw}</td><td>{b.math}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="average">5. What Is the Average PSAT Score?</h2>
+  <p>The median PSAT score is about <strong>980 for 11th graders</strong> and <strong>900 for 10th graders</strong>, based on College Board's user percentiles. The full list is in the <a href="/psat-percentiles/">PSAT percentiles table</a>.</p>
+
+  <h2 id="improve">6. How to Turn a PSAT Score Into a Good SAT Score</h2>
+  <ol>
+    <li>Look at your section scores to see which section has more room to grow.</li>
+    <li>Take a full Bluebook SAT practice test and score it with the <a href="/">SAT score calculator</a>.</li>
+    <li>Compare the result with the <a href="/sat-score-range/">SAT percentiles</a> and the colleges on your list.</li>
+  </ol>
+</ArticleLayout>

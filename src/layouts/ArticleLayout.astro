@@ -1,0 +1,130 @@
+---
+// Shared template for answer-first articles (Phase 4 page template):
+// label -> Updated date -> H1 (exact keyword) -> answer (2-3 sentences with numbers) -> at-a-glance table
+// -> table of contents -> numbered H2 sections (default slot) -> common mistakes -> FAQ
+// -> "Everything Else About ..." siblings -> related pages -> bottom line -> sources.
+import Layout from './Layout.astro';
+import PageSources from '../components/PageSources.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { CLUSTERS, ORG, WEBSITE, type Cluster } from '../data/site';
+
+interface Source { name: string; url: string; checked: string }
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  path: string;
+  label: string;
+  h1: string;
+  published: string;
+  updated: string;
+  cluster: Cluster;
+  breadcrumbs: Array<{ name: string; item: string }>;
+  sections: Array<{ id: string; title: string }>;
+  faqs: Array<{ q: string; a: string }>;
+  mistakes: string[];
+  related: Array<{ href: string; text: string }>;
+  bottomLine: string;
+  sources: Source[];
+  sourceNote?: string;
+  howTo?: { name: string; steps: Array<{ name: string; text: string }> };
+}
+
+const p = Astro.props;
+const url = `https://satcalculator.co${p.path}`;
+const cluster = CLUSTERS[p.cluster];
+const siblings = cluster.pages.filter((s) => s.href !== p.path);
+const fmtMonth = new Date(`${p.updated}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: p.h1,
+  description: p.description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: p.published,
+  dateModified: p.updated,
+  inLanguage: 'en',
+  author: { '@id': ORG['@id'] },
+  publisher: { '@id': ORG['@id'] },
+  isPartOf: { '@id': WEBSITE['@id'] },
+};
+const orgSchema = { '@context': 'https://schema.org', ...ORG };
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const howToSchema = p.howTo && {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: p.howTo.name,
+  step: p.howTo.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
+};
+---
+
+<Layout title={p.title} description={p.description} keywords={p.keywords} breadcrumbs={p.breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(WEBSITE)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    {howToSchema && <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />}
+  </Fragment>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <nav aria-label="Breadcrumb" class="mb-6 max-w-3xl mx-auto">
+      <ol class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+        <li><a href="/" class="hover:text-indigo-600 transition-colors">Home</a></li>
+        {p.breadcrumbs.map((c, i) => (
+          <>
+            <li>/</li>
+            <li>{i === p.breadcrumbs.length - 1 ? <span class="text-slate-600">{c.name}</span> : <a href={c.item} class="hover:text-indigo-600">{c.name}</a>}</li>
+          </>
+        ))}
+      </ol>
+    </nav>
+
+    <article class="prose prose-slate max-w-3xl mx-auto prose-a:text-indigo-600 prose-headings:font-heading prose-table:my-0">
+      <p class="not-prose text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">{p.label}</p>
+      <p class="not-prose text-xs text-slate-500 mb-3">Updated <time datetime={p.updated}>{fmtMonth}</time></p>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight !mb-4">{p.h1}</h1>
+      <div class="text-lg text-slate-700"><slot name="answer" /></div>
+      <div class="not-prose overflow-x-auto my-6"><slot name="glance" /></div>
+
+      <nav aria-label="Contents" class="not-prose bg-slate-50 border border-slate-200 rounded-xl p-5 my-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-700 mb-2">Contents</p>
+        <ol class="list-decimal pl-5 space-y-1 text-sm text-indigo-600">
+          {p.sections.map((s) => <li><a href={`#${s.id}`} class="hover:underline">{s.title}</a></li>)}
+          <li><a href="#common-mistakes" class="hover:underline">Common mistakes</a></li>
+          <li><a href="#faq" class="hover:underline">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <slot />
+
+      <h2 id="common-mistakes">{p.sections.length + 1}. Common Mistakes</h2>
+      <ul>
+        {p.mistakes.map((m) => <li set:html={m} />)}
+      </ul>
+
+      <h2 id="faq">{p.sections.length + 2}. Frequently Asked Questions</h2>
+      <div class="not-prose space-y-4">
+        {p.faqs.map((f) => (
+          <div class="bg-white border border-slate-200 rounded-xl p-5">
+            <h3 class="font-bold text-slate-900 mb-2">{f.q}</h3>
+            <p class="text-slate-600 text-sm">{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <RelatedLinks title={cluster.title} links={siblings} />
+      <RelatedLinks title="Related" links={p.related} />
+
+      <h2 id="bottom-line">The Bottom Line</h2>
+      <p set:html={p.bottomLine} />
+
+      <PageSources updated={p.updated} sources={p.sources} note={p.sourceNote} />
+    </article>
+  </main>
+</Layout>
