@@ -66,16 +66,14 @@ The working plan for reviving the site. Where the original brief and the Bing Pl
 - Favicon files added (#37).
 - IndexNow switched to changed URLs only, with real lastmod.
 
-**Phase 2: freeze, Nov 28 – Dec 12.**
-- No title, URL or content changes to restored pages.
-- Allowed: technical fixes, new pages (additions only), and the remaining Phase 4A technical items.
+**Phase 2: no freeze.** Cancelled by the user on 2026-11-28. Changes still go out in small batches, with at most 3 existing-page rewrites a week, each logged in `docs/what-works.md`, so results can be attributed.
 
 **Phase 3: grow on Bing, from Dec 1.** Order, by season and position:
 
 1. **PSAT cluster first (in season).** PSAT/NMSQT scores are released in December. Our best keyword is "psat score calculator", at #2.6 with 189 clicks.
    - Pages: PSAT score range, what is a good PSAT score, PSAT percentiles, PSAT calculator policy, National Merit cutoffs by state (latest published, with the source).
    - Each page links to `/psat-score-calculator/`, and it links to each of them.
-2. **From Dec 12 (end of freeze): the #4–10 list on existing pages, at most 3 pages a week.**
+2. **Now: the #4–10 list on existing pages, at most 3 pages a week.**
    - `/sat-score-range/` for "sat scores" (13,390 impressions at #6.3).
    - `/desmos-calculator-sat/` for "desmos college board version" (6,500+ impressions at #5.6–7.5).
    - The homepage for "sat score calculator" (6,885 impressions at #4.9).
