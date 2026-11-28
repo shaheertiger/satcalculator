@@ -43,6 +43,8 @@ export const CLUSTERS: Record<Cluster, { title: string; hub: { href: string; tex
       { href: '/desmos-calculator-sat/', text: 'Which Desmos calculator is on the SAT?' },
       { href: '/blog/is-a-calculator-allowed-on-the-sat/', text: 'Is a calculator allowed on the SAT?' },
       { href: '/psat-calculator-policy/', text: 'PSAT calculator policy' },
+      { href: '/how-to-use-desmos-on-the-sat/', text: 'How to use Desmos on the SAT' },
+      { href: '/is-the-ti-84-plus-ce-allowed-on-the-sat/', text: 'Is the TI-84 Plus CE allowed on the SAT?' },
     ],
   },
   registration: {
@@ -52,6 +54,7 @@ export const CLUSTERS: Record<Cluster, { title: string; hub: { href: string; tex
       { href: '/how-much-does-the-sat-cost/', text: 'How much the SAT costs in 2026' },
       { href: '/blog/can-you-take-the-sat-after-high-school/', text: 'Can you take the SAT after high school?' },
       { href: '/can-you-superscore-digital-sat/', text: 'Can you superscore the digital SAT?' },
+      { href: '/how-to-send-sat-scores/', text: 'How to send SAT scores to colleges' },
     ],
   },
 };

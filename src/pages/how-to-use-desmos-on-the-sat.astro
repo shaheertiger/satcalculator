@@ -1,0 +1,99 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE } from '../data/sat';
+
+const steps = [
+  { name: 'Open the calculator in Bluebook', text: 'On any Math question, open the built-in Desmos calculator from the Bluebook toolbar. It is available on every Math question.' },
+  { name: 'Choose graphing or scientific', text: 'Use the scientific calculator for arithmetic and the graphing calculator for equations, systems and functions. You can switch at any point.' },
+  { name: 'Type the equation exactly', text: 'Enter equations as written (for example y = 2x^2 - 3x + 1). Use fractions rather than rounded decimals to keep answers exact.' },
+  { name: 'Click points to read answers', text: 'Click x-intercepts, intersections, maxima and minima: Desmos shows their exact coordinates.' },
+  { name: 'Use tables and regressions for data', text: 'Add a table for several inputs, or a regression such as y1 ~ m x1 + b to fit data. On the test, Log mode is switched on automatically for exponential, logarithmic and power regressions.' },
+  { name: 'Check your answer against the choices', text: 'Plug answer choices in, or graph them, to confirm. For simple arithmetic, mental maths or the scientific calculator may be faster.' },
+];
+
+const sections = [
+  { id: 'steps', title: 'How to Use Desmos on the SAT in 6 Steps' },
+  { id: 'question-types', title: 'Which SAT Math Questions Desmos Solves Fastest' },
+  { id: 'differences', title: 'What Is Different About the Test Version' },
+  { id: 'practise', title: 'How to Practise With the Same Desmos' },
+];
+
+const faqs = [
+  { q: 'How do you use Desmos on the SAT?', a: 'Open the built-in Desmos calculator in Bluebook on any Math question, choose graphing or scientific, type the equation, then click intercepts or intersections to read exact answers.' },
+  { q: 'Can you use Desmos on every SAT Math question?', a: 'Yes. The embedded Desmos calculator is available throughout the Math section; no calculator is allowed in Reading and Writing.' },
+  { q: 'Is Desmos better than a TI-84 on the SAT?', a: 'For graphing, systems and regressions Desmos is usually faster. Many students use Desmos and keep an approved handheld as a backup; both are allowed.' },
+  { q: 'Can you save Desmos graphs or notes on the SAT?', a: 'No. Images, folders and notes are disabled in the test version of the graphing calculator.' },
+  { q: 'How do I practise Desmos for the SAT?', a: 'Take a Bluebook practice test or the test preview, which use the exact embedded calculator, or use Desmos\'s testing calculators at desmos.com/testing.' },
+  { q: 'Which Desmos version is on the SAT?', a: 'The Desmos graphing and scientific calculators built into Bluebook, the same as desmos.com except that images, folders and notes are off.' },
+];
+
+const mistakes = [
+  'Typing rounded decimals. Keep fractions and exact values so the answer matches a choice.',
+  'Graphing everything. Simple arithmetic is often faster without Desmos.',
+  'Learning Desmos for the first time on test day. Practise in a Bluebook practice test first.',
+  'Relying on folders or notes. They are disabled in the test version.',
+];
+---
+
+<ArticleLayout
+  title="How to Use Desmos on the SAT: 6 Steps That Save Time (2026)"
+  description="How to use the Desmos calculator built into Bluebook on SAT Math: open it, graph equations, click intercepts and intersections, run regressions. 6 steps."
+  keywords="how to use desmos on the sat, desmos sat tips, desmos sat tricks, using desmos on the digital sat, desmos regression sat"
+  path="/how-to-use-desmos-on-the-sat/"
+  label="How-to"
+  h1="How to Use Desmos on the SAT"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="calculators"
+  breadcrumbs={[{ name: 'Desmos Calculator on the SAT', item: '/desmos-calculator-sat/' }, { name: 'How to Use Desmos on the SAT', item: '/how-to-use-desmos-on-the-sat/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/desmos-calculator-sat/', text: 'Which Desmos calculator is on the SAT?' },
+    { href: '/sat-math-score-calculator/', text: 'SAT Math score calculator' },
+    { href: '/sat-practice-test-score-calculator/', text: 'Score a Bluebook practice test' },
+    { href: '/sat-approved-calculators/', text: 'SAT approved calculators' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`Open Desmos from the Bluebook toolbar, graph the equation, and <strong>click the point</strong> you need: zeros, intersections, maxima. Practise on a Bluebook practice test, then score it with the <a href="/">SAT score calculator</a>.`}
+  sources={[CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE]}
+  howTo={{ name: 'How to use Desmos on the SAT', steps }}
+>
+  <Fragment slot="answer">
+    <p><strong>To use Desmos on the SAT, open the built-in calculator in Bluebook on any Math question, choose graphing or scientific, type the equation and click the point you need</strong>: intercepts, intersections or turning points show exact coordinates. It works on every Math question. Score your practice with the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">Desmos on the SAT at a glance (College Board and Desmos, checked 28 Nov 2026)</caption>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">Where</td><td class="px-4 py-2">Built into Bluebook, every Math question</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Versions</td><td class="px-4 py-2">Graphing and scientific (switch any time)</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Turned off</td><td class="px-4 py-2">Images, folders, notes</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Practise on</td><td class="px-4 py-2">Bluebook practice tests, desmos.com/testing</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="steps">1. How to Use Desmos on the SAT in 6 Steps</h2>
+  <ol>{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
+
+  <h2 id="question-types">2. Which SAT Math Questions Desmos Solves Fastest</h2>
+  <table>
+    <thead><tr><th>Question type</th><th>What to do in Desmos</th></tr></thead>
+    <tbody>
+      <tr><td>Solve an equation</td><td>Graph it and click the x-intercepts.</td></tr>
+      <tr><td>System of equations</td><td>Graph both; click the intersection.</td></tr>
+      <tr><td>Vertex, maximum or minimum</td><td>Graph the function; click the turning point.</td></tr>
+      <tr><td>Number of solutions</td><td>Count the intersections.</td></tr>
+      <tr><td>Line or curve of best fit</td><td>Enter a table and a regression.</td></tr>
+      <tr><td>Effect of changing a constant</td><td>Add a slider.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="differences">3. What Is Different About the Test Version</h2>
+  <p>Desmos says the four-function and scientific calculators are the same as on desmos.com. In the graphing calculator, <strong>images, folders and notes are disabled</strong>, and Log mode is checked automatically for exponential, logarithmic and power regressions. Details: <a href="/desmos-calculator-sat/">which Desmos calculator is on the SAT</a>.</p>
+
+  <h2 id="practise">4. How to Practise With the Same Desmos</h2>
+  <p>Take a full-length <strong>Bluebook practice test</strong> or the test preview; both use the embedded calculator. Desmos also publishes testing versions at desmos.com/testing. Then score the practice test with the <a href="/sat-practice-test-score-calculator/">SAT practice test score calculator</a>.</p>
+</ArticleLayout>

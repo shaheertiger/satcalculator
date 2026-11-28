@@ -1,0 +1,98 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { SEND_SCORES_SOURCES, FEES_SOURCES } from '../data/fees';
+
+const steps = [
+  { name: 'Sign in to your College Board account', text: 'Go to the Send SAT Scores page (sendsatscores.collegeboard.org) and sign in with the account you registered with.' },
+  { name: 'Choose your colleges', text: 'Search for each college or scholarship program by name or code and add it to your list.' },
+  { name: 'Choose which scores to send', text: 'For each college, send all your scores or, with Score Choice, pick whole test dates. You cannot mix sections from different test dates in one report.' },
+  { name: 'Pick standard or rush delivery', text: 'Standard reports are sent electronically within about 5–10 business days of your order. Rush ($31 extra) is sent within 1–4 business days, for scores already released.' },
+  { name: 'Review and check out', text: 'Your first 4 reports are free if ordered by 9 days after the test (weekend SAT). Each additional report costs $15.' },
+];
+
+const sections = [
+  { id: 'steps', title: 'How to Send SAT Scores in 5 Steps' },
+  { id: 'free', title: 'How to Send SAT Scores for Free' },
+  { id: 'school-day', title: 'Sending Scores After SAT School Day' },
+  { id: 'score-choice', title: 'Score Choice: Can You Choose Which Scores to Send?' },
+  { id: 'timing', title: 'How Long Do SAT Scores Take to Reach Colleges?' },
+  { id: 'cost', title: 'How Much Does It Cost to Send SAT Scores?' },
+];
+
+const faqs = [
+  { q: 'How do I send my SAT scores to colleges?', a: 'Sign in to your College Board account, open Send SAT Scores, choose your colleges, choose all scores or specific test dates, then review and check out.' },
+  { q: 'How many free SAT score reports do you get?', a: 'Four for each weekend SAT registration, if you choose or change them by 9 days after the test. With a fee waiver, reports are unlimited and free.' },
+  { q: 'How much does it cost to send SAT scores?', a: '$15 per report after the 4 free ones; rush delivery adds $31.' },
+  { q: 'How long does it take to send SAT scores?', a: 'Standard reports are typically sent within 5–10 business days of the order; rush reports within 1–4 business days. Colleges then take their own time to process them.' },
+  { q: 'Can I choose which SAT scores to send?', a: 'Yes, by test date, with Score Choice, unless a college requires all scores. Score Choice is not available for the free sends chosen at registration or during in-school testing.' },
+  { q: 'Can I send only my Math score?', a: 'No. Scores from an entire SAT test date are sent; you cannot send one section on its own.' },
+  { q: 'How do I send SAT scores after SAT School Day?', a: 'Choose up to 4 free recipients in Bluebook during setup or within 3 days after testing. After that, sending to more colleges costs $15 each.' },
+  { q: 'Do colleges require official SAT score reports?', a: 'Many do. College Board says institutions generally require scores sent directly from College Board; some accept self-reported scores first. Check each college.' },
+];
+
+const mistakes = [
+  'Missing the free window. Weekend testers have until <strong>9 days after the test</strong> to use or change the 4 free sends.',
+  'Using Score Choice for a college that requires all scores. Check each college\'s policy first.',
+  'Paying for rush when the deadline isn\'t close. Rush costs $31 on top of the $15 report and can\'t be changed or cancelled.',
+  'Sending scores before checking whether the college superscores. If it does, send every date with a best section score.',
+];
+---
+
+<ArticleLayout
+  title="How to Send SAT Scores to Colleges in 2026 (4 Free, Then $15)"
+  description="Send SAT scores from your College Board account: 4 free reports if ordered within 9 days of the test, then $15 each. Score Choice and rush delivery explained."
+  keywords="how to send sat scores, send sat scores to colleges, how to send sat scores for free, sat score sends, score choice, how long to send sat scores"
+  path="/how-to-send-sat-scores/"
+  label="How-to"
+  h1="How to Send SAT Scores to Colleges"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="registration"
+  breadcrumbs={[{ name: 'How to Send SAT Scores', item: '/how-to-send-sat-scores/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/how-much-does-the-sat-cost/', text: 'How much does the SAT cost?' },
+    { href: '/can-you-superscore-digital-sat/', text: 'How to superscore the SAT' },
+    { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`Send SAT scores from your College Board account. Use your <strong>4 free reports within 9 days</strong> of the test; after that, each report is <strong>$15</strong>. Check whether each college superscores before you choose dates. Not sure your score is ready to send? Check it with the <a href="/">SAT score calculator</a>.`}
+  sources={[...SEND_SCORES_SOURCES, FEES_SOURCES[0]]}
+  howTo={{ name: 'How to send SAT scores to colleges', steps }}
+>
+  <Fragment slot="answer">
+    <p><strong>To send SAT scores, sign in to your College Board account, open Send SAT Scores, pick your colleges and the test dates to send, and check out.</strong> Each weekend SAT includes <strong>4 free score reports</strong> if you choose them by 9 days after the test; after that each report costs <strong>$15</strong>. Before sending, <a href="/">estimate your SAT score</a> or check its percentile.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">Sending SAT scores at a glance (College Board, checked 28 Nov 2026)</caption>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">Free reports</td><td class="px-4 py-2">4 per test, by 9 days after the test (School Day: within 3 days)</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Additional report</td><td class="px-4 py-2">$15 each</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Rush delivery</td><td class="px-4 py-2">+$31, sent in 1–4 business days</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Standard delivery</td><td class="px-4 py-2">Sent within about 5–10 business days</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Score Choice</td><td class="px-4 py-2">By whole test date</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="steps">1. How to Send SAT Scores in 5 Steps</h2>
+  <ol>{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
+
+  <h2 id="free">2. How to Send SAT Scores for Free</h2>
+  <p>Each time you register for a weekend SAT you can send scores to <strong>up to four colleges or programs for free</strong>. Pick them when you register or any time before the test, and you have until <strong>nine days after the test</strong> to use or change them. With a College Board fee waiver, score reports are unlimited and free, even if you get the waiver after the test.</p>
+
+  <h2 id="school-day">3. Sending Scores After SAT School Day</h2>
+  <p>If you took the SAT at school, choose your free recipients <strong>in Bluebook</strong> during exam setup or <strong>within 3 days</strong> after testing. After that, the scores go to the colleges you picked, and adding more costs $15 each.</p>
+
+  <h2 id="score-choice">4. Score Choice: Can You Choose Which Scores to Send?</h2>
+  <p>Yes, by test date. Score Choice lets you pick which SAT dates to send to each college, but <strong>scores from an entire test date are sent</strong>; you can't send one section alone. It isn't available for the free sends chosen at registration or during in-school testing. Some colleges and scholarship programs require all scores. If a college superscores, send every date that has one of your best section scores (see <a href="/can-you-superscore-digital-sat/">how to superscore the SAT</a>).</p>
+
+  <h2 id="timing">5. How Long Do SAT Scores Take to Reach Colleges?</h2>
+  <p>Standard reports are sent electronically, typically <strong>within 5–10 business days</strong> of your order, or a couple of weeks after test day if you chose recipients at registration. <strong>Rush</strong> reports are sent within <strong>1–4 business days</strong>, only for scores already released. Colleges' own processing times vary after that.</p>
+
+  <h2 id="cost">6. How Much Does It Cost to Send SAT Scores?</h2>
+  <p>Free for the first 4 within the window, then <strong>$15 per report</strong>, plus <strong>$31</strong> for rush. Full fee list: <a href="/how-much-does-the-sat-cost/">how much the SAT costs in 2026</a>.</p>
+</ArticleLayout>

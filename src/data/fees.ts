@@ -43,3 +43,11 @@ export const FEE_WAIVER_ELIGIBLE = [
   'Unhoused, or living in subsidized public housing or a foster home',
   'A ward of the state or an orphan',
 ];
+
+// Sending scores (College Board score-sending pages, checked 2026-11-28).
+export const SEND_SCORES_SOURCES = [
+  { name: 'College Board: Sending scores (weekend SAT)', url: 'https://satsuite.collegeboard.org/scores/sending-sat-scores/weekend', checked: '2026-11-28' },
+  { name: 'College Board: Sending scores (SAT School Day)', url: 'https://satsuite.collegeboard.org/scores/sending-sat-scores/school-day', checked: '2026-11-28' },
+  { name: 'College Board: Score Choice', url: 'https://satsuite.collegeboard.org/scores/sending-sat-scores/additional/score-choice', checked: '2026-11-28' },
+  { name: 'College Board: Rush reporting', url: 'https://satsuite.collegeboard.org/scores/sending-sat-scores/additional/rush-reporting', checked: '2026-11-28' },
+];
