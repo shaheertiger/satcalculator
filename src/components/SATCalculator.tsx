@@ -3,6 +3,7 @@ import { ModuleDifficulty } from '../types';
 import type { SATState } from '../types';
 import { PRACTICE_TESTS, MAX_QUESTIONS } from '../constants';
 import { getFullScore } from '../utils/scoring';
+import { SAT_AVERAGE } from '../data/sat';
 import ModuleInput from './ModuleInput';
 import ScoreHistory from './ScoreHistory';
 import SuperscoreCalculator from './SuperscoreCalculator';
@@ -47,7 +48,7 @@ const SATCalculator: React.FC = () => {
   const chartData = useMemo(() => {
     const data = [];
     for (let i = 400; i <= 1600; i += 20) {
-      const mean = 1050;
+      const mean = SAT_AVERAGE.total;
       const stdDev = 200;
       const val = Math.exp(-0.5 * Math.pow((i - mean) / stdDev, 2));
       data.push({ score: i, density: val });
@@ -168,7 +169,7 @@ const SATCalculator: React.FC = () => {
               total={finalScore.total}
               rw={finalScore.rw.scaled}
               math={finalScore.math.scaled}
-              percentile={Math.round((finalScore.rw.percentile + finalScore.math.percentile) / 2)}
+              percentile={finalScore.totalPercentile}
             />
             <button className="text-slate-400 hover:text-indigo-600 transition-colors">
               <HelpCircle className="w-5 h-5" />
@@ -184,7 +185,7 @@ const SATCalculator: React.FC = () => {
             <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2 bg-indigo-50 px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-indigo-700 text-sm font-semibold">
               <span>Range: {finalScore.totalRange[0]}–{finalScore.totalRange[1]}</span>
               <div className="hidden sm:block w-1 h-1 bg-indigo-300 rounded-full"></div>
-              <span>~{(finalScore.rw.percentile + finalScore.math.percentile) / 2}th percentile</span>
+              <span>{finalScore.totalPercentile}th percentile</span>
             </div>
           </div>
 
@@ -244,7 +245,7 @@ const SATCalculator: React.FC = () => {
               <span>400</span>
               <span className="hidden sm:inline">600</span>
               <span>800</span>
-              <span>1050 avg</span>
+              <span>{SAT_AVERAGE.total} avg</span>
               <span className="hidden sm:inline">1200</span>
               <span>1400</span>
               <span>1600</span>
