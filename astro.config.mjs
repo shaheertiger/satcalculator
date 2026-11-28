@@ -1,44 +1,32 @@
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import fs from 'node:fs';
-import path from 'node:path';
-import rehypeMethodCards from './src/lib/rehype-method-cards.mjs';
-
-const SITE = 'https://satcalculator.co';
-
-// Per-guide lastmod + hero image for the sitemap, read from each guide's frontmatter.
-const guidesDir = './src/content/guides';
-const guideMeta = Object.fromEntries(
-  fs.readdirSync(guidesDir).filter((f) => f.endsWith('.md')).map((f) => {
-    const fm = fs.readFileSync(path.join(guidesDir, f), 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-    const get = (k) => fm.match(new RegExp(`^${k}:\\s*["']?(.*?)["']?\\s*$`, 'm'))?.[1];
-    const slug = f.replace(/\.md$/, '');
-    return [slug, { updated: get('updated'), h1: get('h1'), alt: get('imageAlt') }];
-  }),
-);
-const newest = Object.values(guideMeta).map((m) => m.updated).sort().at(-1);
 
 export default defineConfig({
-  site: SITE,
-  trailingSlash: 'always',
-  markdown: { rehypePlugins: [rehypeMethodCards] },
+  site: 'https://satcalculator.co',
   integrations: [
+    react(),
+    tailwind(),
     sitemap({
-      filter: (page) => !page.endsWith('/ja/'),
+      lastmod: new Date(),
+      changefreq: 'weekly',
+      priority: 0.7,
       serialize(item) {
-        const p = new URL(item.url).pathname;
-        const slug = p.match(/^\/ja\/guides\/([^/]+)\/$/)?.[1];
-        if (slug && guideMeta[slug]) {
-          const m = guideMeta[slug];
-          item.lastmod = new Date(m.updated).toISOString();
+        if (item.url === 'https://satcalculator.co/') {
+          item.changefreq = 'daily';
+          item.priority = 1.0;
+        } else if (item.url.includes('/blog/')) {
           item.changefreq = 'monthly';
           item.priority = 0.8;
-          item.img = [{ url: `${SITE}/images/guides/${slug}.webp`, title: m.h1, caption: m.alt }];
-        } else if (p === '/' || p === '/ja/guides/') {
-          item.lastmod = new Date(newest).toISOString();
-          item.changefreq = 'weekly';
-          item.priority = p === '/' ? 1.0 : 0.9;
-        } else {
+        } else if (item.url.includes('/about/')) {
+          item.changefreq = 'monthly';
+          item.priority = 0.5;
+        } else if (
+          item.url.includes('/privacy-policy/') ||
+          item.url.includes('/terms-of-service/') ||
+          item.url.includes('/disclaimer/')
+        ) {
           item.changefreq = 'yearly';
           item.priority = 0.3;
         }
@@ -46,4 +34,14 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+  vite: {
+    define: {
+      'process.env.API_KEY': JSON.stringify(process.env.GEMINI_API_KEY || ''),
+      'process.env.GEMINI_API_KEY': JSON.stringify(process.env.GEMINI_API_KEY || ''),
+    },
+  },
 });
