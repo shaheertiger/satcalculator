@@ -1,0 +1,13 @@
+---
+// "Related" block: query-worded anchors, used to link clusters together.
+interface Props { title?: string; links: Array<{ href: string; text: string }> }
+const { title = 'Related', links } = Astro.props;
+---
+<nav aria-label={title} class="not-prose mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6">
+  <p class="mb-3 font-bold text-slate-900">{title}</p>
+  <ul class="grid gap-2 sm:grid-cols-2">
+    {links.map((l) => (
+      <li><a href={l.href} class="text-indigo-600 hover:underline">{l.text}</a></li>
+    ))}
+  </ul>
+</nav>

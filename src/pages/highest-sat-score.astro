@@ -1,205 +1,163 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageSources from '../components/PageSources.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { SAT_AVERAGE, SAT_PERCENTILE_SOURCE, SAT_SCORE_BANDS_2026, SCORE_SCALES, totalPercentile, ordinal } from '../data/sat';
 
-const pageTitle = "What Is the Highest SAT Score? Perfect 1600 Explained (2026)";
-const pageDescription = "The highest possible SAT score is 1600. Learn what a perfect SAT score means, the maximum score per section, how rare a 1600 is, and whether a 1600 is a good SAT score.";
-const pageKeywords = "highest sat score, maximum sat score, what is the total score for the sat, perfect sat score, is a 1600 sat good, highest score on the sat, what is the highest sat score, max sat score, 1600 sat score";
+const UPDATED = '2026-11-28';
+const pageTitle = 'Highest SAT Score: 1600 (and What Counts as a Top Score)';
+const pageDescription = 'The highest SAT score is 1600 (800 per section). See what percentile 1500, 1550 and 1580 are and how many questions you can miss for each.';
+const pageKeywords = 'highest sat score, max sat score, sat max score, what is the highest sat score, highest score on sat, sat highest score, is 1600 the highest sat score, perfect sat score';
 
-const breadcrumbs = [
-  { name: "Highest SAT Score", item: "/highest-sat-score" }
+const breadcrumbs = [{ name: 'Highest SAT Score', item: '/highest-sat-score/' }];
+
+const topRows: Array<[number, string]> = [
+  [1600, 'Perfect score: the maximum on the SAT'],
+  [1580, 'Near-perfect score'],
+  [1550, 'Top 1% of SAT takers; competitive anywhere'],
+  [1500, 'Top 3% of SAT takers'],
+  [1450, 'Top 5% of SAT takers'],
+  [1400, 'Top 7% of SAT takers; strong for selective colleges'],
+];
+const top = SAT_SCORE_BANDS_2026.bands[0];
+const p1500 = totalPercentile(1500);
+const p1550 = totalPercentile(1550);
+const p1580 = totalPercentile(1580);
+
+const faqs = [
+  { q: 'What is the max SAT score?', a: 'The max SAT score is 1600: 800 in Reading and Writing plus 800 in Math. No bonus or essay score can push the total above 1600.' },
+  { q: 'What is the highest SAT score?', a: 'The highest SAT score is 1600. The lowest is 400. Each of the two sections is scored from 200 to 800.' },
+  { q: 'What is the SAT max score per section?', a: 'The SAT max score per section is 800, for both Reading and Writing and Math. The minimum per section is 200.' },
+  { q: 'What is the highest score on the SAT?', a: `1600 is the highest score on the SAT. In the class of 2026, ${SAT_SCORE_BANDS_2026.perfect1600.students} students scored 1600 (${SAT_SCORE_BANDS_2026.perfect1600.percent} of test takers), according to College Board's annual report.` },
+  { q: 'Is 1600 the highest SAT score?', a: 'Yes. 1600 is the highest possible SAT score on the digital SAT, the same top score the SAT has used since 2016.' },
+  { q: 'What percentile is a 1500 SAT?', a: `A 1500 is the ${ordinal(p1500.user)} percentile of SAT takers and the ${ordinal(p1500.natRep)} percentile nationally (College Board).` },
+  { q: 'What is the highest PSAT score?', a: `The highest PSAT/NMSQT and PSAT 10 score is ${SCORE_SCALES.psatNmsqt.total[1]} (${SCORE_SCALES.psatNmsqt.section[1]} per section). The highest PSAT 8/9 score is ${SCORE_SCALES.psat89.total[1]}.` },
 ];
 
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the highest SAT score?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The highest possible SAT score is 1600. It is the sum of two section scores — Reading & Writing (maximum 800) and Math (maximum 800). There is no extra credit or bonus that can push a score above 1600 on the Digital SAT."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the maximum score for each SAT section?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each of the two SAT sections is scored on a 200-800 scale. The maximum is 800 for Reading & Writing and 800 for Math. Added together, the maximum total SAT score is 1600 and the minimum is 400."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is a 1600 a good SAT score?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes — a 1600 is a perfect SAT score and places you in the 99th+ percentile, meaning you scored higher than essentially every other test-taker. It makes you academically competitive at every university in the United States, including Ivy League schools. Fewer than 1% of test-takers earn a 1600."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How rare is a perfect 1600 SAT score?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A perfect 1600 is extremely rare. Only a few hundred to a couple thousand students out of roughly two million test-takers earn a 1600 in a given year — well under 1%. Even a single missed question can drop you below 1600 on many test forms."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the lowest possible SAT score?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The lowest possible SAT score is 400 — a 200 in Reading & Writing plus a 200 in Math. You receive the minimum 200 per section even if you answer no questions correctly, so scores never fall below 400."
-      }
-    }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": pageTitle,
-  "description": pageDescription,
-  "author": {
-    "@type": "Organization",
-    "name": "satcalculator.co"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "satcalculator.co"
-  },
-  "datePublished": "2026-06-24",
-  "dateModified": "2026-06-24"
-};
+const th = 'px-4 py-3 text-left';
+const td = 'px-4 py-2';
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} breadcrumbs={breadcrumbs}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   </Fragment>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <!-- Hero -->
-    <div class="text-center mb-10">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading mb-4">
-        What Is the Highest SAT Score?
-      </h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-        The <strong>highest SAT score is 1600</strong> — a perfect score. Here's what the maximum score means, the most you can earn per section, how rare a 1600 is, and whether a 1600 is a "good" SAT score.
-      </p>
-    </div>
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <ol class="flex items-center gap-2 text-xs text-slate-400">
+        <li><a href="/" class="hover:text-indigo-600 transition-colors">Home</a></li>
+        <li>/</li>
+        <li><span class="text-slate-600">Highest SAT Score</span></li>
+      </ol>
+    </nav>
 
     <article class="prose prose-slate max-w-3xl mx-auto">
-
-      <h2>The Highest SAT Score Is 1600</h2>
-      <p>
-        The maximum possible score on the SAT is <strong>1600</strong>. Your total SAT score is the sum of two equally weighted section scores, each scored on a 200–800 scale:
-      </p>
-      <ul>
-        <li><strong>Reading &amp; Writing:</strong> maximum 800</li>
-        <li><strong>Math:</strong> maximum 800</li>
-      </ul>
-      <p>
-        <strong>800 + 800 = 1600.</strong> There is no bonus, extra credit, or super-section that can push a single test score above 1600. This has been the SAT's top score since the 2016 redesign, and it carries over to the 2026 Digital SAT.
+      <p class="not-prose text-xs font-bold uppercase tracking-widest text-indigo-600 text-center mb-2">SAT scores explained</p>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading text-center">
+        What Is the Highest SAT Score?
+      </h1>
+      <p class="not-prose text-center text-xs text-slate-500">Updated <time datetime={UPDATED}>28 Nov 2026</time></p>
+      <p class="text-lg">
+        <strong>The highest SAT score is 1600: 800 in Reading and Writing plus 800 in Math. The lowest is 400.</strong> Only {SAT_SCORE_BANDS_2026.perfect1600.students} students in the class of {SAT_AVERAGE.classOf} scored 1600, so most "top" scores are in the 1500s. Here is where each top score ranks. To see where you are now, <a href="/">estimate your SAT score</a> from a practice test.
       </p>
 
       <div class="not-prose overflow-x-auto my-6">
-        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden text-center">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <caption class="text-left text-xs text-slate-500 pb-2">Top SAT scores by percentile (College Board percentiles, checked 28 Nov 2026)</caption>
           <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="px-4 py-2">Component</th>
-              <th class="px-4 py-2">Minimum</th>
-              <th class="px-4 py-2">Maximum</th>
-            </tr>
+            <tr><th class={th}>Score</th><th class={th}>Percentile (SAT takers)</th><th class={th}>What it means</th></tr>
           </thead>
-          <tbody>
-            <tr class="bg-white border-b border-slate-100"><td class="py-2 font-semibold">Reading &amp; Writing</td><td class="py-2">200</td><td class="py-2 font-bold text-blue-700">800</td></tr>
-            <tr class="bg-slate-50 border-b border-slate-100"><td class="py-2 font-semibold">Math</td><td class="py-2">200</td><td class="py-2 font-bold text-emerald-700">800</td></tr>
-            <tr class="bg-white"><td class="py-2 font-semibold text-indigo-700">Total Score</td><td class="py-2 font-bold">400</td><td class="py-2 font-bold text-indigo-700">1600</td></tr>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            {topRows.map(([s, meaning]) => (
+              <tr><td class={`${td} font-semibold`}>{s}</td><td class={td}>{ordinal(totalPercentile(s).user)}</td><td class={td}>{meaning}</td></tr>
+            ))}
           </tbody>
         </table>
       </div>
 
-      <h2>What Is the Total Score for the SAT?</h2>
+      <h2>What Is the Max SAT Score?</h2>
       <p>
-        The SAT total (or "composite") score ranges from <strong>400 to 1600</strong>. The 400 floor exists because you receive the minimum 200 points per section even if you answer no questions correctly — so it is impossible to score below 400. The 1600 ceiling represents a perfect performance across both sections.
+        The max SAT score is <strong>1600</strong>. The digital SAT has two sections, each scored from 200 to 800 in 10-point steps:
       </p>
-
-      <h2>Is a 1600 a Good SAT Score?</h2>
-      <p>
-        A 1600 isn't just good — it's a <strong>perfect score</strong>. It places you in the <strong>99th+ percentile</strong>, meaning you outscored essentially every other student in the country. A 1600 makes you academically competitive at every university in the United States, including the most selective Ivy League schools, where median admitted scores typically sit in the 1500–1570 range.
-      </p>
-      <p>
-        That said, a perfect score is not <em>required</em> for top admissions. Most students admitted to elite universities score in the 1500s, not a flawless 1600. Strong grades, essays, and extracurriculars matter alongside your score. Curious where other scores land? See our guide to <a href="/blog/what-is-a-good-sat-score" class="text-indigo-600 hover:underline">what is a good SAT score</a> and the full <a href="/sat-score-range" class="text-indigo-600 hover:underline">SAT score range</a>.
-      </p>
-
-      <h2>How Rare Is a Perfect 1600?</h2>
-      <p>
-        A perfect 1600 is exceptionally rare. Of roughly two million students who take the SAT each year, only a few hundred to a couple thousand earn a 1600 — well under <strong>1%</strong>. Because the Digital SAT uses adaptive modules and a tight scoring curve at the top, even a single missed question can drop you to a 1590 or below on many test forms. Reaching 1600 requires both a near-perfect raw score <em>and</em> being routed to the hard Module 2 in both sections.
-      </p>
-      <p>
-        Want to know how close you can get? Our guide on <a href="/how-many-questions-can-you-miss-on-the-sat" class="text-indigo-600 hover:underline">how many questions you can miss on the SAT</a> breaks down exactly how many wrong answers each target score allows.
-      </p>
-
-      <h2>What Is the Lowest SAT Score?</h2>
-      <p>
-        The lowest possible SAT score is <strong>400</strong> — a 200 in Reading &amp; Writing plus a 200 in Math. You cannot score below 200 in a section, so 400 is the absolute floor, even with zero correct answers.
-      </p>
-
-      <h2>SAT Score Scale at a Glance</h2>
       <div class="not-prose overflow-x-auto my-6">
-        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden text-center">
-          <thead class="bg-slate-100 text-slate-700">
-            <tr>
-              <th class="px-4 py-2 border border-slate-200">Score</th>
-              <th class="px-4 py-2 border border-slate-200">What It Means</th>
-            </tr>
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <thead class="bg-slate-800 text-white">
+            <tr><th class={th}>Section</th><th class={th}>Lowest</th><th class={th}>Highest</th><th class={th}>Class of {SAT_AVERAGE.classOf} average</th></tr>
           </thead>
-          <tbody>
-            <tr><td class="border border-slate-200 py-2 font-bold text-emerald-700">1600</td><td class="border border-slate-200 py-2">Perfect score — the highest possible. 99th+ percentile.</td></tr>
-            <tr><td class="border border-slate-200 py-2 font-bold">1500</td><td class="border border-slate-200 py-2">99th percentile — Ivy League competitive.</td></tr>
-            <tr><td class="border border-slate-200 py-2 font-bold">1400</td><td class="border border-slate-200 py-2">~95th percentile — highly competitive.</td></tr>
-            <tr><td class="border border-slate-200 py-2 font-bold">1050</td><td class="border border-slate-200 py-2">Roughly the national average.</td></tr>
-            <tr><td class="border border-slate-200 py-2 font-bold text-slate-500">400</td><td class="border border-slate-200 py-2">Lowest possible score.</td></tr>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            <tr><td class={`${td} font-semibold`}>Reading and Writing</td><td class={td}>200</td><td class={td}>800</td><td class={td}>{SAT_AVERAGE.rw}</td></tr>
+            <tr><td class={`${td} font-semibold`}>Math</td><td class={td}>200</td><td class={td}>800</td><td class={td}>{SAT_AVERAGE.math}</td></tr>
+            <tr><td class={`${td} font-semibold`}>Total</td><td class={td}>400</td><td class={td}>1600</td><td class={td}>{SAT_AVERAGE.total}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        There is no bonus section or extra credit. The SAT Essay, still offered in some school-day administrations, is scored separately and doesn't count toward the total, so 1600 is the ceiling on every test date. The full scale is on the <a href="/sat-score-range/">SAT score range</a> page.
+      </p>
+
+      <h2>How Many People Get a 1600?</h2>
+      <p>
+        In the class of {SAT_AVERAGE.classOf}, <strong>{SAT_SCORE_BANDS_2026.perfect1600.students} students scored 1600</strong>. That is {SAT_SCORE_BANDS_2026.perfect1600.percent} of the {SAT_AVERAGE.testTakers.toLocaleString('en-US')} students who took the SAT (College Board, 2026 SAT Suite Annual Report). A wider band is much more common: <strong>{top.students.toLocaleString('en-US')} students ({top.percent}%) scored 1400–1600</strong>.
+      </p>
+      <div class="not-prose overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <caption class="text-left text-xs text-slate-500 pb-2">Class of {SAT_AVERAGE.classOf} total scores (College Board annual report)</caption>
+          <thead class="bg-slate-800 text-white">
+            <tr><th class={th}>Score band</th><th class={th}>Students</th><th class={th}>Share</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            {SAT_SCORE_BANDS_2026.bands.map((b) => (
+              <tr><td class={`${td} font-semibold`}>{b.band}</td><td class={td}>{b.students.toLocaleString('en-US')}</td><td class={td}>{b.percent}%</td></tr>
+            ))}
           </tbody>
         </table>
       </div>
 
-      <h2>Calculate Your Own SAT Score</h2>
+      <h2>What Counts as a Top SAT Score?</h2>
       <p>
-        See how close your raw scores are to a perfect 1600 with our free tools:
+        A <strong>1500</strong> is the {ordinal(p1500.user)} percentile of SAT takers, a <strong>1550</strong> the {ordinal(p1550.user)} and a <strong>1580</strong> the {ordinal(p1580.user)}. Above roughly 1520, a score is in the top 2%, and the most selective colleges see little difference between, say, 1540 and 1580. Each college publishes its admitted students' middle-50% range in its Common Data Set, which is the number to compare against. For the full picture, see <a href="/blog/what-is-a-good-sat-score/">what is a good SAT score</a>.
       </p>
-      <ul>
-        <li><a href="/sat-score-calculator" class="text-indigo-600 hover:underline">SAT Score Calculator</a> — estimate your 400–1600 total from raw module scores.</li>
-        <li><a href="/sat-percentile-calculator" class="text-indigo-600 hover:underline">SAT Percentile Calculator</a> — see where your score ranks nationally.</li>
-        <li><a href="/average-sat-score" class="text-indigo-600 hover:underline">Average SAT Score 2026</a> — compare against the national average.</li>
-        <li><a href="/how-many-questions-can-you-miss-on-the-sat" class="text-indigo-600 hover:underline">How Many Questions Can You Miss?</a> — the room for error at each score.</li>
-      </ul>
+
+      <h2>How Many Questions Can You Miss and Still Get a 1600 / 1550 / 1500?</h2>
+      <p>
+        <strong>These are estimates.</strong> The digital SAT is adaptive, and College Board doesn't publish its scoring curve: the questions you miss and the difficulty of your second module both matter. Based on Bluebook practice test scoring, a 1600 usually needs a perfect or near-perfect test. A 1550 allows roughly 1–3 misses in total, and a 1500 roughly 4–6, all on the harder second-module path. The section-by-section version is in <a href="/how-many-questions-can-you-miss-on-the-sat/">how many questions you can miss on the SAT</a>, or you can test your own answers in the <a href="/">SAT score calculator</a>.
+      </p>
+
+      <h2>Highest PSAT Score</h2>
+      <p>
+        The highest <strong>PSAT/NMSQT and PSAT 10 score is {SCORE_SCALES.psatNmsqt.total[1]}</strong>, with each section scored from {SCORE_SCALES.psatNmsqt.section[0]} to {SCORE_SCALES.psatNmsqt.section[1]}. The PSAT 8/9 tops out at {SCORE_SCALES.psat89.total[1]}. Estimate a PSAT score with the <a href="/psat-score-calculator/">PSAT score calculator</a>.
+      </p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="not-prose space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the highest SAT score?</h3>
-          <p class="text-slate-600 text-sm">1600 — the sum of a perfect 800 in Reading &amp; Writing and a perfect 800 in Math. Nothing can push a score above 1600.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the maximum score for each SAT section?</h3>
-          <p class="text-slate-600 text-sm">800 per section. Reading &amp; Writing and Math are each scored 200–800, so the maximum total is 1600 and the minimum is 400.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">Is a 1600 a good SAT score?</h3>
-          <p class="text-slate-600 text-sm">Yes — it's a perfect score in the 99th+ percentile and makes you competitive at every U.S. university, including Ivy League schools. Fewer than 1% of test-takers earn it.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">How rare is a perfect 1600?</h3>
-          <p class="text-slate-600 text-sm">Very rare — only a few hundred to a couple thousand students out of about two million earn a 1600 each year, well under 1%.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the lowest possible SAT score?</h3>
-          <p class="text-slate-600 text-sm">400 — a 200 in each section. You receive the minimum 200 per section even with no correct answers, so scores never fall below 400.</p>
-        </div>
+        {faqs.map((f) => (
+          <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 class="font-bold text-slate-900 mb-2">{f.q}</h3>
+            <p class="text-slate-600 text-sm">{f.a}</p>
+          </div>
+        ))}
       </div>
+
+      <RelatedLinks
+        links={[
+          { href: '/', text: 'SAT score calculator (digital SAT)' },
+          { href: '/sat-score-range/', text: 'SAT score range: 400–1600 with percentiles' },
+          { href: '/how-many-questions-can-you-miss-on-the-sat/', text: 'How many questions can you miss for a 1500?' },
+          { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+          { href: '/blog/what-is-a-good-sat-score/', text: 'What is a good SAT score in 2026?' },
+          { href: '/sat-superscore-calculator/', text: 'SAT superscore calculator' },
+          { href: '/psat-score-calculator/', text: 'PSAT score calculator (max 1520)' },
+          { href: '/average-sat-score/', text: `Average SAT score: ${SAT_AVERAGE.total}` },
+        ]}
+      />
+
+      <PageSources updated={UPDATED} sources={[SAT_PERCENTILE_SOURCE, SAT_AVERAGE.source]} note="Questions-you-can-miss figures are estimates; College Board does not publish the digital SAT scoring curve." />
     </article>
   </main>
 </Layout>

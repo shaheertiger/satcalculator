@@ -1,5 +1,5 @@
 {
-  "_comment": "Date each page's content last actually changed (YYYY-MM-DD). Update the entry in the same commit that changes a page; add one for every new page. Drives sitemap lastmod and which URLs IndexNow submits. 2026-11-28 = restored after the Japanese site was removed.",
+  "_comment": "Date each page's content last actually changed (YYYY-MM-DD, or YYYY-MM-DDTHH:MM:SSZ for a second change on the same day). Update the entry in the same commit that changes a page; add one for every new page. Drives sitemap lastmod and which URLs IndexNow submits. 2026-11-28 = restored after the Japanese site was removed.",
   "/": "2026-11-28",
   "/about/": "2026-11-28",
   "/act-percentile-calculator/": "2026-11-28",
@@ -14,10 +14,10 @@
   "/blog/what-is-a-good-sat-score/": "2026-11-28",
   "/can-you-superscore-digital-sat/": "2026-11-28",
   "/contact/": "2026-11-28",
-  "/desmos-calculator-sat/": "2026-11-28",
+  "/desmos-calculator-sat/": "2026-11-28T21:30:00Z",
   "/digital-sat-score-calculator/": "2026-11-28",
   "/disclaimer/": "2026-11-28",
-  "/highest-sat-score/": "2026-11-28",
+  "/highest-sat-score/": "2026-11-28T21:30:00Z",
   "/how-digital-sat-is-scored/": "2026-11-28",
   "/how-many-questions-can-you-miss-on-the-sat/": "2026-11-28",
   "/how-to-calculate-sat-score/": "2026-11-28",
@@ -31,7 +31,7 @@
   "/sat-practice-test-score-calculator/": "2026-11-28",
   "/sat-score-calculator/": "2026-11-28",
   "/sat-score-equivalent-act/": "2026-11-28",
-  "/sat-score-range/": "2026-11-28",
+  "/sat-score-range/": "2026-11-28T21:30:00Z",
   "/sat-superscore-calculator/": "2026-11-28",
   "/terms-of-service/": "2026-11-28"
 }

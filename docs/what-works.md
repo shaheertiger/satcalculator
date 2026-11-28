@@ -34,6 +34,25 @@ Weekly log (Mondays) and change log. The rules are in `docs/plan.md`.
 | 2026-11-28 | Favicon files added (.ico, PNGs, apple-touch-icon, manifest). | all (head only) | n/a |
 | 2026-11-28 | Sitemap lastmod is now the real content date. IndexNow sends only changed URLs. | none (technical) | n/a |
 
+## Phase 2: click-rate fixes (judge on 2026-12-12, 14 days after merge)
+
+Baseline from the account-wide Bing report (longer window) and the Aug 28 – Nov 26 keyword report.
+
+| Date | URL | Old title | New title | Bing impressions | CTR | Position (main queries) |
+|---|---|---|---|---|---|---|
+| 2026-11-28 | /highest-sat-score/ | What Is the Highest SAT Score? Perfect 1600 Explained (2026) | Highest SAT Score: 1600 (and What Counts as a Top Score) | 19,150 | 0.4% | "max sat score" #2.9, "highest sat score" #2.4, "sat max score" #3.3 |
+| 2026-11-28 | /sat-score-range/ | SAT Score Range Explained (2026) - 400 to 1600 Scale & What's Good | SAT Score Range: 400–1600 (2026 Percentiles + What's Good) | 64,123 | 1.0% | "sat scores" #6.3, "sat score range" #2.0–2.4 |
+| 2026-11-28 | /desmos-calculator-sat/ | Desmos Calculator on the SAT - College Board Version Guide (2026) | Desmos on the SAT: Which Version Is Built In (and How to Practise) | 30,155 | 0.6% | "desmos college board (version)" #5.6–7.5, "which desmos calculator version is on the sat" #4.0 |
+
+What changed on each page:
+- The answer is in the title.
+- The H1 and first sentence use the exact search.
+- FAQ entries are worded like the real queries.
+- Figures come from College Board (percentiles checked 28 Nov 2026; class of 2026 annual report) or Desmos (2026–27 test guide).
+- Each page shows an "Updated 28 Nov 2026" date.
+
+After 14 days, fill in for each page: impressions, CTR and position, plus keep or revert.
+
 ## Weekly log
 
 ### Week of 2026-11-30
