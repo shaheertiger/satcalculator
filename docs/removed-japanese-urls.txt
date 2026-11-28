@@ -1,0 +1,76 @@
+# URLs of the Japanese iPhone privacy guide site (PRs #29-#34), recorded before deletion.
+# Source: build of main at c08f327 (sitemap-0.xml, its image entries, and every built route).
+# Recorded: 2026-11-28
+#
+# Format: <status after restore> <url>
+#   410 = Japanese-only URL, now returns 410 Gone (never redirected).
+#   200 = path shared with the SAT site; it serves the restored English SAT page again.
+
+## Sitemap URLs
+200 https://satcalculator.co/
+200 https://satcalculator.co/about/
+200 https://satcalculator.co/contact/
+200 https://satcalculator.co/disclaimer/
+410 https://satcalculator.co/ja/guides/
+410 https://satcalculator.co/ja/guides/are-photo-vault-apps-safe/
+410 https://satcalculator.co/ja/guides/can-hackers-see-icloud-photos/
+410 https://satcalculator.co/ja/guides/family-sharing-photos-privacy/
+410 https://satcalculator.co/ja/guides/guest-mode-iphone/
+410 https://satcalculator.co/ja/guides/hidden-album-face-id-bypass/
+410 https://satcalculator.co/ja/guides/hidden-album-location/
+410 https://satcalculator.co/ja/guides/hidden-photos-disappeared/
+410 https://satcalculator.co/ja/guides/hidden-photos-new-iphone/
+410 https://satcalculator.co/ja/guides/hidden-photos-search-widgets/
+410 https://satcalculator.co/ja/guides/hide-apps-iphone/
+410 https://satcalculator.co/ja/guides/hide-person-people-album/
+410 https://satcalculator.co/ja/guides/iphone-analytics-data/
+410 https://satcalculator.co/ja/guides/iphone-backup-encryption/
+410 https://satcalculator.co/ja/guides/iphone-hide-photos/
+410 https://satcalculator.co/ja/guides/iphone-privacy-settings/
+410 https://satcalculator.co/ja/guides/lock-files-folders-iphone/
+410 https://satcalculator.co/ja/guides/lock-photos-iphone/
+410 https://satcalculator.co/ja/guides/photo-access-permissions/
+410 https://satcalculator.co/ja/guides/photo-location-iphone/
+410 https://satcalculator.co/ja/guides/photo-vault-apps-guide/
+410 https://satcalculator.co/ja/guides/photos-utilities-folder/
+410 https://satcalculator.co/ja/guides/recover-deleted-photos-iphone/
+410 https://satcalculator.co/ja/guides/safari-private-browsing/
+410 https://satcalculator.co/ja/guides/secret-photo-album-iphone/
+410 https://satcalculator.co/ja/guides/shared-with-you-photos/
+410 https://satcalculator.co/ja/guides/signs-someone-used-your-iphone/
+410 https://satcalculator.co/ja/guides/stop-icloud-photo-sync/
+200 https://satcalculator.co/privacy-policy/
+
+## Other Japanese paths not in the sitemap (/ja/ prefix root, RSS feed)
+410 https://satcalculator.co/ja/
+410 https://satcalculator.co/feed.xml
+
+## Images added in #29 and #32 (sitemap image entries + Open Graph image)
+410 https://satcalculator.co/images/guides/are-photo-vault-apps-safe.webp
+410 https://satcalculator.co/images/guides/can-hackers-see-icloud-photos.webp
+410 https://satcalculator.co/images/guides/family-sharing-photos-privacy.webp
+410 https://satcalculator.co/images/guides/guest-mode-iphone.webp
+410 https://satcalculator.co/images/guides/hidden-album-face-id-bypass.webp
+410 https://satcalculator.co/images/guides/hidden-album-location.webp
+410 https://satcalculator.co/images/guides/hidden-photos-disappeared.webp
+410 https://satcalculator.co/images/guides/hidden-photos-new-iphone.webp
+410 https://satcalculator.co/images/guides/hidden-photos-search-widgets.webp
+410 https://satcalculator.co/images/guides/hide-apps-iphone.webp
+410 https://satcalculator.co/images/guides/hide-person-people-album.webp
+410 https://satcalculator.co/images/guides/iphone-analytics-data.webp
+410 https://satcalculator.co/images/guides/iphone-backup-encryption.webp
+410 https://satcalculator.co/images/guides/iphone-hide-photos.webp
+410 https://satcalculator.co/images/guides/iphone-privacy-settings.webp
+410 https://satcalculator.co/images/guides/lock-files-folders-iphone.webp
+410 https://satcalculator.co/images/guides/lock-photos-iphone.webp
+410 https://satcalculator.co/images/guides/photo-access-permissions.webp
+410 https://satcalculator.co/images/guides/photo-location-iphone.webp
+410 https://satcalculator.co/images/guides/photo-vault-apps-guide.webp
+410 https://satcalculator.co/images/guides/photos-utilities-folder.webp
+410 https://satcalculator.co/images/guides/recover-deleted-photos-iphone.webp
+410 https://satcalculator.co/images/guides/safari-private-browsing.webp
+410 https://satcalculator.co/images/guides/secret-photo-album-iphone.webp
+410 https://satcalculator.co/images/guides/shared-with-you-photos.webp
+410 https://satcalculator.co/images/guides/signs-someone-used-your-iphone.webp
+410 https://satcalculator.co/images/guides/stop-icloud-photo-sync.webp
+410 https://satcalculator.co/images/og-default.png
