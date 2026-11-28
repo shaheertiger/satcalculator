@@ -1,0 +1,91 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { PSAT_SCALES, PSAT_SCORES_SOURCE, PSAT_PERCENTILE_SOURCE, PSAT_G11_DISTRIBUTION_2026, NMSF_SUMMARY, NMSF_SOURCE, psatPercentile } from '../data/psat';
+import { ordinal } from '../data/sat';
+
+const p = psatPercentile;
+const [lo, hi] = PSAT_SCALES.psatNmsqt.total;
+const shi = PSAT_SCALES.psatNmsqt.section[1];
+const d = PSAT_G11_DISTRIBUTION_2026;
+const top = d.bands[0];
+
+const sections = [
+  { id: 'max', title: 'What Is the Max PSAT Score?' },
+  { id: 'psat-89', title: 'Highest PSAT 8/9 Score' },
+  { id: 'how-many', title: 'How Many Students Score 1400+ on the PSAT?' },
+  { id: 'top-scores', title: 'What Counts as a Top PSAT Score?' },
+  { id: 'max-selection-index', title: 'Highest Selection Index' },
+];
+
+const faqs = [
+  { q: 'What is the highest PSAT score?', a: `The highest PSAT/NMSQT and PSAT 10 score is ${hi}: ${shi} in Reading and Writing plus ${shi} in Math.` },
+  { q: 'What is the max PSAT score?', a: `${hi}. The PSAT 8/9 maximum is ${PSAT_SCALES.psat89.total[1]}.` },
+  { q: 'Is 1520 a perfect PSAT score?', a: `Yes. ${hi} is the top of the PSAT/NMSQT and PSAT 10 scale.` },
+  { q: 'What is the highest PSAT 8/9 score?', a: `${PSAT_SCALES.psat89.total[1]}, with ${PSAT_SCALES.psat89.section[1]} per section.` },
+  { q: 'What is the highest Selection Index?', a: `${PSAT_SCALES.selectionIndex[1]}: (2 × ${shi} + ${shi}) ÷ 10.` },
+  { q: 'What percentile is a 1500 on the PSAT?', a: `99th+ for 11th graders who take the PSAT (College Board user percentiles); a 1450 is the ${ordinal(p(1450).g11User)}.` },
+];
+
+const mistakes = [
+  `Thinking the PSAT is out of 1600. The PSAT/NMSQT and PSAT 10 stop at ${hi}.`,
+  'Chasing a perfect score for National Merit. Semifinalist cutoffs are set on the Selection Index and are well below the 228 maximum.',
+  'Comparing PSAT 8/9 scores with the PSAT/NMSQT scale. The PSAT 8/9 tops out at 1440.',
+];
+---
+
+<ArticleLayout
+  title="Highest PSAT Score: 1520 (760 per Section) in 2026"
+  description={`The highest PSAT score is ${hi} (${shi} per section); the PSAT 8/9 max is ${PSAT_SCALES.psat89.total[1]}. Only ${top.percent}% of 11th graders score 1400+. See top-score percentiles.`}
+  keywords="highest psat score, max psat score, perfect psat score, psat out of, highest psat 8/9 score, 1520 psat"
+  path="/highest-psat-score/"
+  label="PSAT scores"
+  h1="Highest PSAT Score"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'Highest PSAT Score', item: '/highest-psat-score/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/highest-sat-score/', text: 'Highest SAT score: 1600' },
+    { href: '/psat-score-range/', text: 'PSAT score range: 320–1520' },
+    { href: '/psat-percentiles/', text: 'PSAT percentiles' },
+    { href: '/national-merit-cutoff-by-state/', text: 'National Merit cutoffs by state' },
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+  ]}
+  bottomLine={`The highest PSAT score is <strong>${hi}</strong> (PSAT 8/9: ${PSAT_SCALES.psat89.total[1]}). Only ${top.percent}% of 11th graders reach 1400+. For National Merit, aim for your state's Selection Index cutoff, not a perfect score. Estimate yours with the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[PSAT_SCORES_SOURCE, d.source, PSAT_PERCENTILE_SOURCE, NMSF_SOURCE]}
+>
+  <Fragment slot="answer">
+    <p><strong>The highest PSAT score is {hi}</strong>: {shi} in Reading and Writing plus {shi} in Math, on both the PSAT/NMSQT and PSAT 10. The lowest is {lo}. The PSAT 8/9 tops out at {PSAT_SCALES.psat89.total[1]}. Only <strong>{top.percent}% of 11th graders</strong> scored {top.band} in 2025–26. <a href="/psat-score-calculator/">Estimate your PSAT score</a>, or use the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">Top PSAT scores, 11th graders who took the PSAT (College Board, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">PSAT score</th><th class="px-4 py-3 text-left">Percentile (11th grade)</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        {[1520, 1500, 1450, 1400, 1350, 1300].map((s) => <tr><td class="px-4 py-2 font-semibold">{s}</td><td class="px-4 py-2">{ordinal(p(s).g11User)}</td></tr>)}
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="max">1. What Is the Max PSAT Score?</h2>
+  <p>The max PSAT/NMSQT and PSAT 10 score is <strong>{hi}</strong>. Each section is scored {PSAT_SCALES.psatNmsqt.section[0]}–{shi}, and there is no bonus section. The SAT goes higher, to 1600; see the <a href="/highest-sat-score/">highest SAT score</a>.</p>
+
+  <h2 id="psat-89">2. Highest PSAT 8/9 Score</h2>
+  <p>The PSAT 8/9 is scored {PSAT_SCALES.psat89.total[0]}–<strong>{PSAT_SCALES.psat89.total[1]}</strong>, with {PSAT_SCALES.psat89.section[0]}–{PSAT_SCALES.psat89.section[1]} per section.</p>
+
+  <h2 id="how-many">3. How Many Students Score 1400+ on the PSAT?</h2>
+  <p>In 2025–26, <strong>{top.students.toLocaleString('en-US')} 11th graders ({top.percent}%)</strong> scored {top.band} on the PSAT/NMSQT or PSAT 10 (College Board annual report). College Board doesn't publish how many score exactly {hi}.</p>
+  <table>
+    <thead><tr><th>Score band</th><th>11th graders</th><th>Share</th></tr></thead>
+    <tbody>{d.bands.map((b) => <tr><td>{b.band}</td><td>{b.students.toLocaleString('en-US')}</td><td>{b.percent}%</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="top-scores">4. What Counts as a Top PSAT Score?</h2>
+  <p>For 11th graders, the 75th percentile is about {d.quartiles.p75} and the median about {d.quartiles.p50} (College Board annual report). A 1400 is the {ordinal(p(1400).g11User)} percentile, and 1500+ is 99th+. More in <a href="/what-is-a-good-psat-score/">what is a good PSAT score</a>.</p>
+
+  <h2 id="max-selection-index">5. Highest Selection Index</h2>
+  <p>The National Merit Selection Index tops out at <strong>{PSAT_SCALES.selectionIndex[1]}</strong>, with a perfect {shi} in both sections. You don't need it: state Semifinalist cutoffs for the class of {NMSF_SUMMARY.classOf} ran from 208 to 223. See <a href="/national-merit-cutoff-by-state/">National Merit cutoffs by state</a>.</p>
+</ArticleLayout>

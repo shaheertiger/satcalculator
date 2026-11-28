@@ -28,6 +28,9 @@ export const CLUSTERS: Record<Cluster, { title: string; hub: { href: string; tex
       { href: '/psat-score-range/', text: 'PSAT score range: 320–1520' },
       { href: '/what-is-a-good-psat-score/', text: 'What is a good PSAT score?' },
       { href: '/psat-percentiles/', text: 'PSAT percentiles (full table)' },
+      { href: '/psat-calculator-policy/', text: 'PSAT calculator policy' },
+      { href: '/national-merit-cutoff-by-state/', text: 'National Merit cutoffs by state' },
+      { href: '/highest-psat-score/', text: 'Highest PSAT score: 1520' },
     ],
   },
   calculators: {
@@ -37,6 +40,7 @@ export const CLUSTERS: Record<Cluster, { title: string; hub: { href: string; tex
       { href: '/sat-approved-calculators/', text: 'SAT approved calculators' },
       { href: '/desmos-calculator-sat/', text: 'Which Desmos calculator is on the SAT?' },
       { href: '/blog/is-a-calculator-allowed-on-the-sat/', text: 'Is a calculator allowed on the SAT?' },
+      { href: '/psat-calculator-policy/', text: 'PSAT calculator policy' },
     ],
   },
   registration: {
