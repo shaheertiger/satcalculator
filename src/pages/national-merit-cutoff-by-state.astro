@@ -1,0 +1,111 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { NMSF_CUTOFFS, NMSF_SUMMARY, NMSF_SOURCE, NMSF_STEPS, PSAT_GUIDE_SOURCE, PSAT_SCALES } from '../data/psat';
+
+const states = NMSF_CUTOFFS.filter((c) => !['District of Columbia', 'Studying Abroad', 'U.S. Territories'].includes(c.state));
+const max = Math.max(...NMSF_CUTOFFS.map((c) => c.c2027));
+const min = Math.min(...NMSF_CUTOFFS.map((c) => c.c2027));
+const highest = NMSF_CUTOFFS.filter((c) => c.c2027 === max).map((c) => c.state);
+const lowest = states.filter((c) => c.c2027 === min).map((c) => c.state);
+const cut = (s: string) => NMSF_CUTOFFS.find((c) => c.state === s)!;
+
+const sections = [
+  { id: 'table', title: 'National Merit Semifinalist Cutoffs by State (Class of 2027)' },
+  { id: 'commended', title: 'What Is the Commended Cutoff?' },
+  { id: 'selection-index', title: 'How the Selection Index Is Calculated' },
+  { id: 'why-states-differ', title: 'Why Cutoffs Differ by State' },
+  { id: 'timeline', title: 'National Merit Timeline: From PSAT to Scholarship' },
+  { id: 'source', title: 'Where These Cutoffs Come From' },
+];
+
+const faqs = [
+  { q: 'What is the National Merit cutoff for 2026?', a: `The cutoffs released on ${NMSF_SUMMARY.released} (class of ${NMSF_SUMMARY.classOf}, from the October 2025 PSAT/NMSQT) range from ${min} to ${max} on the Selection Index, with Commended at ${NMSF_SUMMARY.commended} (Compass Education Group compilation).` },
+  { q: 'What is the National Merit cutoff in California?', a: `${cut('California').c2027} for the class of ${NMSF_SUMMARY.classOf} (${cut('California').c2026} for the class of 2026).` },
+  { q: 'What is the National Merit cutoff in Texas?', a: `${cut('Texas').c2027} for the class of ${NMSF_SUMMARY.classOf} (${cut('Texas').c2026} for the class of 2026).` },
+  { q: 'What is the National Merit cutoff in New York?', a: `${cut('New York').c2027} for the class of ${NMSF_SUMMARY.classOf} (${cut('New York').c2026} for the class of 2026).` },
+  { q: 'Which state has the highest National Merit cutoff?', a: `${highest.join(', ')} at ${max} for the class of ${NMSF_SUMMARY.classOf}.` },
+  { q: 'What is the National Merit Commended score?', a: `${NMSF_SUMMARY.commended} for the class of ${NMSF_SUMMARY.classOf}, down from ${NMSF_SUMMARY.commendedPrior}. About 34,000 students are Commended each year (College Board student guide).` },
+  { q: 'How many National Merit Semifinalists are there?', a: `About 16,000 each year (College Board student guide); Compass Education Group counts ${NMSF_SUMMARY.semifinalists.toLocaleString('en-US')} for the class of ${NMSF_SUMMARY.classOf}.` },
+  { q: 'Does NMSC publish the state cutoffs?', a: 'No public list. NMSC notifies schools of Semifinalists and Commended Students; the state-by-state cutoffs are compiled by third parties such as Compass Education Group from those notifications.' },
+];
+
+const mistakes = [
+  'Comparing your total score with the cutoff. Cutoffs are on the <strong>Selection Index</strong> (48–228), not the 320–1520 total.',
+  'Using another state\'s cutoff. Semifinalists are chosen per state, by where you attend high school.',
+  'Assuming this year\'s cutoff will repeat. Cutoffs move a few points every year; the class of 2027 fell in nearly every state.',
+  'Taking the PSAT in the wrong year. Only the junior-year PSAT/NMSQT (October of 11th grade for most students) counts.',
+];
+---
+
+<ArticleLayout
+  title="National Merit Cutoff by State 2026: Class of 2027 (208–223)"
+  description={`National Merit Semifinalist cutoffs by state for the class of 2027 range from ${min} to ${max}; Commended is ${NMSF_SUMMARY.commended}. All 50 states, DC and abroad, with 2026 values.`}
+  keywords="national merit cutoff by state, national merit cutoff 2026, national merit semifinalist cutoff, psat national merit cutoff, commended score"
+  path="/national-merit-cutoff-by-state/"
+  label="National Merit"
+  h1="National Merit Cutoff by State"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'National Merit Cutoff by State', item: '/national-merit-cutoff-by-state/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator with Selection Index' },
+    { href: '/what-is-a-good-psat-score/', text: 'What is a good PSAT score?' },
+    { href: '/psat-percentiles/', text: 'PSAT percentiles' },
+    { href: '/psat-score-range/', text: 'PSAT score range: 320–1520' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`Find your state in the table and compare it with your <strong>Selection Index</strong>, not your total. For the class of ${NMSF_SUMMARY.classOf}, cutoffs ran from ${min} to ${max}, and Commended was ${NMSF_SUMMARY.commended}. Work out your index with the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[NMSF_SOURCE, PSAT_GUIDE_SOURCE]}
+  sourceNote="State cutoffs are a third-party compilation (Compass Education Group), not an official NMSC publication. Program counts and timeline are from College Board's Fall 2026 PSAT/NMSQT Student Guide."
+>
+  <Fragment slot="answer">
+    <p><strong>National Merit Semifinalist cutoffs for the class of {NMSF_SUMMARY.classOf} range from {min} to {max}</strong> on the Selection Index, depending on your state. {highest.join(', ')} are highest at {max}, and {lowest.length} states are at {min}. The national Commended cutoff is <strong>{NMSF_SUMMARY.commended}</strong>. Cutoffs were released on {NMSF_SUMMARY.released}. Check your Selection Index with the <a href="/psat-score-calculator/">PSAT score calculator</a>, or estimate an SAT score with the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">National Merit at a glance, class of {NMSF_SUMMARY.classOf} (Compass Education Group compilation, checked 28 Nov 2026)</caption>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">Highest state cutoff</td><td class="px-4 py-2">{max} ({highest.join(', ')})</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Lowest state cutoff</td><td class="px-4 py-2">{min} ({lowest.join(', ')})</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Commended</td><td class="px-4 py-2">{NMSF_SUMMARY.commended} (class of 2026: {NMSF_SUMMARY.commendedPrior})</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Semifinalists</td><td class="px-4 py-2">{NMSF_SUMMARY.semifinalists.toLocaleString('en-US')}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Selection Index range</td><td class="px-4 py-2">{PSAT_SCALES.selectionIndex[0]}–{PSAT_SCALES.selectionIndex[1]}</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="table">1. National Merit Semifinalist Cutoffs by State (Class of {NMSF_SUMMARY.classOf})</h2>
+  <p>The class of {NMSF_SUMMARY.classOf} took the PSAT/NMSQT in October 2025. The class of 2026 is shown for comparison.</p>
+  <div class="not-prose max-h-[40rem] overflow-y-auto border border-slate-200 rounded-lg">
+    <table class="w-full text-sm border-collapse bg-white">
+      <thead class="bg-slate-800 text-white sticky top-0"><tr><th class="px-3 py-2 text-left">State</th><th class="px-3 py-2 text-left">Class of 2027</th><th class="px-3 py-2 text-left">Class of 2026</th><th class="px-3 py-2 text-left">Change</th></tr></thead>
+      <tbody class="divide-y divide-slate-100">
+        {NMSF_CUTOFFS.map((c) => <tr><td class="px-3 py-1.5 font-semibold">{c.state}</td><td class="px-3 py-1.5">{c.c2027}</td><td class="px-3 py-1.5">{c.c2026}</td><td class="px-3 py-1.5">{c.c2027 - c.c2026 > 0 ? '+' : ''}{c.c2027 - c.c2026}</td></tr>)}
+        <tr class="bg-slate-50"><td class="px-3 py-1.5 font-semibold">Commended (national)</td><td class="px-3 py-1.5">{NMSF_SUMMARY.commended}</td><td class="px-3 py-1.5">{NMSF_SUMMARY.commendedPrior}</td><td class="px-3 py-1.5">{NMSF_SUMMARY.commended - NMSF_SUMMARY.commendedPrior}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="commended">2. What Is the Commended Cutoff?</h2>
+  <p>Commended is a single national cutoff: <strong>{NMSF_SUMMARY.commended}</strong> for the class of {NMSF_SUMMARY.classOf}, down from {NMSF_SUMMARY.commendedPrior}. College Board's student guide says about <strong>34,000</strong> students are named Commended each year. They are recognised, but they don't continue in the competition for National Merit Scholarships.</p>
+
+  <h2 id="selection-index">3. How the Selection Index Is Calculated</h2>
+  <p><strong>Selection Index = (2 × Reading and Writing + Math) ÷ 10</strong>, on a {PSAT_SCALES.selectionIndex[0]}–{PSAT_SCALES.selectionIndex[1]} scale. Reading and Writing counts twice. For example, 720 Reading and Writing and 700 Math gives (1440 + 700) ÷ 10 = 214. The <a href="/psat-score-calculator/">PSAT score calculator</a> shows yours next to your state's cutoff.</p>
+
+  <h2 id="why-states-differ">4. Why Cutoffs Differ by State</h2>
+  <p>NMSC allocates Semifinalists to each state by its share of the nation's graduating seniors, then takes the highest scorers in each state. So a state with many high scorers, such as New Jersey or Massachusetts, has a higher cutoff than one with fewer, such as Wyoming or North Dakota. DC and students studying abroad are set at the highest state cutoff; U.S. territories are set at the Commended level.</p>
+
+  <h2 id="timeline">5. National Merit Timeline: From PSAT to Scholarship</h2>
+  <p>For students who took the PSAT/NMSQT in October 2026 (the 2028 competition), College Board's student guide lists these steps:</p>
+  <table>
+    <thead><tr><th>Stage</th><th>About how many</th><th>When</th></tr></thead>
+    <tbody>{NMSF_STEPS.map((s) => <tr><td>{s.stage}</td><td>{s.count}</td><td>{s.when}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="source">6. Where These Cutoffs Come From</h2>
+  <p>NMSC notifies schools of Semifinalists and Commended Students but doesn't publish a public list of state cutoffs. The figures above are <strong>Compass Education Group's compilation</strong> (posted 6 Sep 2026), which collects the levels from school notifications. Treat them as reliable but unofficial. For your own status, your school's notification is the authority.</p>
+</ArticleLayout>

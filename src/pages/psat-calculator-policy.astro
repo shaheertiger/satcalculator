@@ -1,0 +1,100 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE } from '../data/sat';
+
+const sections = [
+  { id: 'allowed', title: 'Which Calculators Are Allowed on the PSAT?' },
+  { id: 'desmos', title: 'The Built-In Desmos Calculator' },
+  { id: 'not-allowed', title: 'Which Calculators Are Not Allowed?' },
+  { id: 'rules', title: 'Rules for Handheld Calculators' },
+  { id: 'psat-vs-sat', title: 'Is the PSAT Calculator Policy the Same as the SAT?' },
+];
+
+const faqs = [
+  { q: 'What is the PSAT calculator policy?', a: 'You can use a calculator on the whole PSAT Math section: the Desmos graphing and scientific calculators built into Bluebook, or your own approved handheld without CAS. No calculator is allowed in Reading and Writing.' },
+  { q: 'Can you use a calculator on the PSAT?', a: 'Yes, on every Math question. The PSAT/NMSQT, PSAT 10 and PSAT 8/9 have no no-calculator section.' },
+  { q: 'Is Desmos on the PSAT?', a: 'Yes. Bluebook has Desmos graphing and scientific calculators built in, and you can switch between them at any point in the Math section.' },
+  { q: 'Is the TI-84 allowed on the PSAT?', a: 'Yes. The TI-84 family has no CAS, so it is allowed, as long as you remove any algebra programs and stored documents.' },
+  { q: 'Is the TI-Nspire allowed on the PSAT?', a: 'Only TI-Nspire models without "CAS" in the name. The TI-Nspire CAS and TI-Nspire CX II CAS are prohibited.' },
+  { q: 'Is the TI-89 allowed on the PSAT?', a: 'No. Every model number beginning with TI-89 or TI-92 is prohibited because it has a computer algebra system (CAS).' },
+  { q: 'Can I use my phone as a calculator on the PSAT?', a: 'No. Phone calculator apps, tablets and laptops are prohibited (tablets and laptops only with an approved accommodation).' },
+  { q: 'Is the PSAT calculator policy the same as the SAT?', a: 'Yes. College Board has one calculator policy for the whole SAT Suite: SAT, PSAT/NMSQT, PSAT 10 and PSAT 8/9.' },
+];
+
+const mistakes = [
+  'Bringing a CAS calculator (TI-89, TI-Nspire CAS, HP Prime, Casio ClassPad). It will not be allowed.',
+  'Leaving algebra programs or stored documents on your calculator. They must be removed.',
+  'Using a calculator in Reading and Writing. It must stay under your desk during those modules.',
+  'Bringing an unfamiliar calculator. College Board advises using the one you practised with; Desmos in Bluebook is always available as a backup.',
+];
+---
+
+<ArticleLayout
+  title="PSAT Calculator Policy 2026: Desmos Built In, CAS Not Allowed"
+  description="On the PSAT you can use Desmos in Bluebook or an approved handheld on the whole Math section. CAS calculators (TI-89, TI-Nspire CAS) are not allowed."
+  keywords="psat calculator policy, calculator on psat, can you use a calculator on the psat, psat approved calculators, desmos psat, ti-84 psat"
+  path="/psat-calculator-policy/"
+  label="Calculator rules"
+  h1="PSAT Calculator Policy"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'PSAT Calculator Policy', item: '/psat-calculator-policy/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/desmos-calculator-sat/', text: 'Which Desmos calculator is on the SAT?' },
+    { href: '/sat-approved-calculators/', text: 'SAT approved calculators' },
+    { href: '/blog/is-a-calculator-allowed-on-the-sat/', text: 'Is a calculator allowed on the SAT?' },
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`On the PSAT you can use a calculator on <strong>every Math question</strong>: Desmos in Bluebook, or your own handheld <strong>without CAS</strong>. The policy is the same as the SAT. Once you have practised, estimate your result with the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE]}
+>
+  <Fragment slot="answer">
+    <p><strong>You can use a calculator on the whole PSAT Math section</strong>: the Desmos graphing and scientific calculators built into Bluebook, or your own approved handheld. Calculators with a computer algebra system (<strong>CAS</strong>), such as the TI-89 or TI-Nspire CAS, are not allowed. It is the same policy as the SAT. To check a practice result, use the <a href="/psat-score-calculator/">PSAT score calculator</a> or the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">PSAT calculators at a glance (College Board SAT Suite policy, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">Calculator</th><th class="px-4 py-3 text-left">On the PSAT?</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">Desmos graphing and scientific (in Bluebook)</td><td class="px-4 py-2">Built in</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-84 Plus / TI-84 Plus CE</td><td class="px-4 py-2">Allowed</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-Nspire / TI-Nspire CX (non-CAS)</td><td class="px-4 py-2">Allowed</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Scientific (e.g. TI-30XS)</td><td class="px-4 py-2">Allowed</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-89, TI-92, TI-Nspire CAS, HP Prime, Casio ClassPad</td><td class="px-4 py-2">Not allowed (CAS)</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Phone, tablet, laptop</td><td class="px-4 py-2">Not allowed</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="allowed">1. Which Calculators Are Allowed on the PSAT?</h2>
+  <p>Graphing, scientific and 4-function calculators are allowed, as long as they have <strong>no CAS</strong>. College Board no longer keeps a list of approved graphing calculators. Instead it lists what is prohibited, and any non-CAS calculator outside that list is fine. 4-function calculators are allowed but not recommended, because they usually don't follow order of operations.</p>
+
+  <h2 id="desmos">2. The Built-In Desmos Calculator</h2>
+  <p>Bluebook has an <strong>embedded Desmos calculator with graphing and scientific options</strong>, and you can switch between them at any point in the Math section. The test version is the same as desmos.com, except that images, folders and notes are turned off. Practise on it in a Bluebook practice test; more on the <a href="/desmos-calculator-sat/">Desmos College Board version</a>.</p>
+
+  <h2 id="not-allowed">3. Which Calculators Are Not Allowed?</h2>
+  <ul>
+    <li><strong>CAS calculators:</strong> TI-89, TI-92, TI-Nspire CAS, TI-Nspire CX II CAS, HP Prime, HP 48GII, Casio ClassPad and fx-CG500, Casio Algebra fx 2.0, and any model with "CAS" in the name.</li>
+    <li>Calculators with apps or programs that do symbolic algebra.</li>
+    <li>QWERTY keyboards, wireless, Bluetooth or cellular connectivity, cameras or recording.</li>
+    <li>Phone calculator apps, tablets and laptops (unless an approved accommodation).</li>
+    <li>Pen-input devices and calculators that use paper tape.</li>
+  </ul>
+
+  <h2 id="rules">4. Rules for Handheld Calculators</h2>
+  <ol>
+    <li>Remove programs with algebra functions and any stored documents.</li>
+    <li>Don't share a calculator.</li>
+    <li>Turn off all sound. Battery power only; no power cords.</li>
+    <li>Keep it under your desk during Reading and Writing.</li>
+    <li>If it fails and you have no backup, carry on with Desmos in Bluebook.</li>
+  </ol>
+
+  <h2 id="psat-vs-sat">5. Is the PSAT Calculator Policy the Same as the SAT?</h2>
+  <p>Yes. College Board publishes one <strong>SAT Suite calculator policy</strong> covering the SAT, PSAT/NMSQT, PSAT 10 and PSAT 8/9. Guidelines may change as often as once a year, ahead of each August SAT and fall in-school testing. The SAT version is on <a href="/sat-approved-calculators/">SAT approved calculators</a>.</p>
+</ArticleLayout>

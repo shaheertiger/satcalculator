@@ -248,3 +248,34 @@ export function psatPercentile(score: number) {
 export function selectionIndex(rw: number, math: number) {
   return (2 * rw + math) / 10;
 }
+
+// NMSC program steps for the 2028 competition (2026 PSAT/NMSQT), as printed in College Board's
+// Fall 2026 PSAT/NMSQT Student Guide (NMSC section).
+export const NMSF_STEPS = [
+  { stage: 'Entrants', count: '1,300,000', when: 'Take the PSAT/NMSQT in October 2026' },
+  { stage: 'High scorers', count: '50,000', when: 'Lists sent to principals, April 2027' },
+  { stage: 'Commended Students', count: '34,000', when: 'Notified late September 2027' },
+  { stage: 'Semifinalists', count: '16,000', when: 'Notified early September 2027 (highest scorers in each state)' },
+  { stage: 'Finalists', count: '15,000', when: 'Notified February 2028' },
+  { stage: 'Merit Scholarship winners', count: '6,700', when: 'From March 2028' },
+  { stage: 'Special Scholarship recipients', count: '620', when: 'From March 2028' },
+];
+
+// 11th-grade PSAT/NMSQT and PSAT 10 score distribution, 2025-26 school year
+// (College Board 2026 SAT Suite Annual Report, Total Group).
+export const PSAT_G11_DISTRIBUTION_2026 = {
+  quartiles: { p25: 850, p50: 990, p75: 1150 },
+  bands: [
+    { band: '1400–1520', students: 52398, percent: 4 },
+    { band: '1200–1390', students: 225352, percent: 16 },
+    { band: '1000–1190', students: 417366, percent: 30 },
+    { band: '800–990', students: 459821, percent: 33 },
+    { band: '600–790', students: 206240, percent: 15 },
+    { band: '320–590', students: 39851, percent: 3 },
+  ],
+  source: {
+    name: 'College Board: 2026 SAT Suite of Assessments Annual Report, Total Group (PDF)',
+    url: 'https://reports.collegeboard.org/media/pdf/2026-total-group-sat-suite-of-assessments-annual-report-ada.pdf',
+    checked: '2026-11-28',
+  },
+};

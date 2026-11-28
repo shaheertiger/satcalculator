@@ -63,6 +63,9 @@ Rule: a cluster's first 8 pages with 0 Bing impressions after 14 days means stop
 | 2026-11-28 | /psat-score-range/ | PSAT | psat score range | 2026-12-12 |
 | 2026-11-28 | /what-is-a-good-psat-score/ | PSAT | what is a good psat score | 2026-12-12 |
 | 2026-11-28 | /psat-percentiles/ | PSAT | psat percentiles | 2026-12-12 |
+| 2026-11-28 | /psat-calculator-policy/ | PSAT | psat calculator policy (118 impressions at #5.0) | 2026-12-12 |
+| 2026-11-28 | /national-merit-cutoff-by-state/ | PSAT | national merit cutoff by state | 2026-12-12 |
+| 2026-11-28 | /highest-psat-score/ | PSAT | highest psat score | 2026-12-12 |
 
 ## Weekly log
 
