@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const pageTitle = "How to Calculate SAT Score: Step-by-Step Guide (2025-2026)";
-const pageDescription = "Learn exactly how to calculate your SAT score step by step. From raw scores to scaled scores, digital SAT scoring, practice test scoring, math and reading breakdowns, and more.";
+const pageTitle = "How to Calculate Your SAT Score (Step by Step, 2026)";
+const pageDescription = "How to calculate your SAT score in 5 steps: count correct answers, note your Module 2, convert each section to 200–800, add them, then find your percentile.";
 const pageKeywords = "how to calculate SAT score, how are SAT scores calculated, calculate SAT score, SAT raw score to scaled score, how to calculate digital SAT score, SAT scoring guide, how to calculate SAT score from practice test, how to calculate SAT math score, how to calculate reading and writing SAT score, SAT composite score";
 
 const breadcrumbs = [
@@ -88,10 +88,49 @@ const articleSchema = {
   "datePublished": "2025-01-15",
   "dateModified": "2026-03-04"
 };
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calculate your SAT score",
+  "totalTime": "PT5M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Count your correct answers",
+      "text": "Add your correct answers in Reading and Writing Modules 1 and 2 (out of 54) and in Math Modules 1 and 2 (out of 44). Wrong and blank answers score 0; there is no penalty."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Note which second module you got",
+      "text": "On the digital SAT, a strong Module 1 sends you to a harder Module 2, which allows higher scores. Note whether each section's Module 2 felt harder or easier."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Convert each section to a 200\u2013800 score",
+      "text": "College Board converts correct answers to a scaled score using the difficulty of the questions you answered. It doesn't publish the table, so use an estimate such as our calculator."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Add the two section scores",
+      "text": "Your total SAT score is Reading and Writing plus Math, from 400 to 1600."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Look up your percentile",
+      "text": "Compare your total with College Board's percentile tables to see how it ranks."
+    }
+  ]
+};
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} breadcrumbs={breadcrumbs}>
   <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   </Fragment>
@@ -108,6 +147,16 @@ const articleSchema = {
 
     <!-- Content -->
     <article class="prose prose-slate max-w-3xl mx-auto">
+
+      <h2 id="steps">How to Calculate Your SAT Score in 5 Steps</h2>
+      <ol>
+        <li><strong>Count your correct answers.</strong> Add your correct answers in Reading and Writing Modules 1 and 2 (out of 54) and in Math Modules 1 and 2 (out of 44). Wrong and blank answers score 0; there is no penalty.</li>
+        <li><strong>Note which second module you got.</strong> On the digital SAT, a strong Module 1 sends you to a harder Module 2, which allows higher scores. Note whether each section's Module 2 felt harder or easier.</li>
+        <li><strong>Convert each section to a 200–800 score.</strong> College Board converts correct answers to a scaled score using the difficulty of the questions you answered. It doesn't publish the table, so use an estimate such as our calculator.</li>
+        <li><strong>Add the two section scores.</strong> Your total SAT score is Reading and Writing plus Math, from 400 to 1600.</li>
+        <li><strong>Look up your percentile.</strong> Compare your total with College Board's percentile tables to see how it ranks.</li>
+      </ol>
+      <p>Do steps 1–4 automatically with the <a href="/">SAT score calculator</a>, and step 5 with the <a href="/sat-percentile-calculator/">SAT percentile calculator</a>.</p>
 
       <h2>How Are SAT Scores Calculated? The Basic Formula</h2>
       <p>

@@ -79,6 +79,17 @@ Rule: a cluster's first 8 pages with 0 Bing impressions after 14 days means stop
 | 2026-11-28 | /what-percentile-is-a-1400-sat/ | Percentiles | 1400 sat percentile | 2026-12-12 |
 | 2026-11-28 | /what-percentile-is-a-1500-sat/ | Percentiles | 1500 sat percentile | 2026-12-12 |
 
+| 2026-11-29 | /how-to-send-sat-scores/ | How-to | how to send sat scores | 2026-12-13 |
+| 2026-11-29 | /how-to-use-desmos-on-the-sat/ | How-to | how to use desmos on the sat | 2026-12-13 |
+| 2026-11-29 | /is-the-ti-84-plus-ce-allowed-on-the-sat/ | Calculator allowed? | is the ti-84 plus ce allowed on the sat | 2026-12-06 (7-day rule; clone to TI-Nspire CX, Casio fx-9750GIII, TI-30XS only if it earns) |
+| 2026-11-29 | /how-many-questions-can-you-miss-on-the-sat/ (H2 tables for 1200–1600) | Questions you can miss | how many questions can you miss for a 1400 | 2026-12-13 |
+| 2026-11-29 | /how-to-calculate-sat-score/ (5 steps + HowTo; title "How to Calculate Your SAT Score (Step by Step, 2026)") | How-to | how to calculate sat score | 2026-12-13 |
+| 2026-11-29 | /can-you-superscore-digital-sat/ ("How to Superscore the SAT" H2 + HowTo) | How-to | how to superscore the sat | 2026-12-13 |
+
+Skipped on purpose (playbook rule 5, one page per topic):
+- A separate "How to Superscore" page duplicates /can-you-superscore-digital-sat/, so it is an H2 there instead.
+- A new "SAT vs ACT Score Conversion" page duplicates the four existing converter and equivalence pages.
+
 Per-score decision (2026-11-28): 1000–1550 are H2s on the hub. Only 1400 and 1500 have their own pages; the others get pages only if these two earn Bing impressions within 7 days (playbook rule 5: no per-variant pages without evidence).
 
 ## Weekly log

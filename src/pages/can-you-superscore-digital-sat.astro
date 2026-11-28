@@ -40,10 +40,42 @@ const faqSchema = {
     }
   ]
 };
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to superscore the SAT",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open Send SAT Scores",
+      "text": "Sign in to your College Board account and open Send SAT Scores."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose your colleges",
+      "text": "Search for each college by name or code."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Choose test dates with Score Choice",
+      "text": "Pick which test dates to send; Score Choice works by whole test date, not by section."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Send every date with a best section score",
+      "text": "The college combines your highest Reading and Writing and highest Math scores into a superscore."
+    }
+  ]
+};
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} breadcrumbs={breadcrumbs}>
   <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
@@ -86,9 +118,10 @@ const faqSchema = {
         In fact, you can even superscore a <strong>Paper SAT</strong> score with a <strong>Digital SAT</strong> score if a college accepts scores from that far back (though most students now only have Digital scores).
       </p>
 
-      <h2>How to Send Your Superscore</h2>
+      <h2>How to Superscore the SAT (How to Send Your Superscore)</h2>
+      <p>College Board: "Most colleges consider a student's best section scores across all administration dates (a process called superscoring). Some may require you to send all scores." Check each college's policy, then:</p>
       <ol>
-        <li>Go to the College Board website and navigate to "Send Scores."</li>
+        <li>Sign in to your College Board account and open <strong>Send SAT Scores</strong>.</li>
         <li>Select the colleges you want to apply to.</li>
         <li>Choose <strong>"Score Choice"</strong> to select which test dates to send.</li>
         <li>Send <strong>all</strong> dates that contain a highest section score. The college's admissions system will automatically calculate the superscore for you.</li>
@@ -148,6 +181,8 @@ const faqSchema = {
           <strong>🎯 Related:</strong> The same logic applies to the ACT. If you're weighing both tests, see how your sections compare with our <a href="/sat-act-score-converter" class="text-indigo-600 hover:underline">SAT/ACT concordance converter</a>, and review <a href="/blog/what-is-a-good-sat-score" class="text-indigo-600 hover:underline">what counts as a good SAT score</a> for your target schools.
         </p>
       </div>
+
+      <p>Step-by-step: <a href="/how-to-send-sat-scores/" class="text-indigo-600 hover:underline">how to send SAT scores to colleges</a> (4 free reports, then $15).</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="not-prose space-y-4">

@@ -1,0 +1,86 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { CALCULATOR_POLICY_SOURCE } from '../data/sat';
+
+const sections = [
+  { id: 'why', title: 'Why the TI-84 Plus CE Is Allowed' },
+  { id: 'before-test', title: 'What to Do Before Test Day' },
+  { id: 'ti84-models', title: 'Which TI-84 Models Are Allowed?' },
+  { id: 'vs-desmos', title: 'TI-84 Plus CE vs the Built-In Desmos' },
+];
+
+const faqs = [
+  { q: 'Is the TI-84 Plus CE allowed on the SAT?', a: 'Yes. The TI-84 Plus CE is a graphing calculator without a computer algebra system (CAS), so it is allowed on the whole SAT Math section under College Board\'s calculator policy.' },
+  { q: 'Is the TI-84 Plus allowed on the SAT?', a: 'Yes. The TI-84 family has no CAS, so the TI-84 Plus, TI-84 Plus CE and TI-84 Plus Silver Edition are all allowed.' },
+  { q: 'Is the TI-84 allowed on the PSAT?', a: 'Yes. The PSAT/NMSQT, PSAT 10 and PSAT 8/9 follow the same SAT Suite calculator policy.' },
+  { q: 'Do I need to clear my TI-84 before the SAT?', a: 'You must remove programs with algebra functions (such as equation solvers, factoring or expanding) and any stored documents.' },
+  { q: 'Is the TI-84 Plus CE Python allowed on the SAT?', a: 'It has no CAS, so it is not on College Board\'s prohibited list; remove any programs with algebra functions before the test.' },
+  { q: 'Is the TI-89 allowed on the SAT?', a: 'No. Every model beginning with TI-89 or TI-92 is prohibited because it has CAS.' },
+];
+
+const mistakes = [
+  'Leaving algebra programs (equation solvers, factoring apps) on the calculator. They must be removed.',
+  'Bringing a TI-89 or TI-Nspire CAS by mistake. They look similar but are prohibited.',
+  'Forgetting charged batteries. Only battery power is allowed; there are no power cords.',
+  'Using it in Reading and Writing. It must stay under your desk during those modules.',
+];
+---
+
+<ArticleLayout
+  title="Is the TI-84 Plus CE Allowed on the SAT? Yes (2026 Policy)"
+  description="Yes, the TI-84 Plus CE is allowed on the SAT and PSAT: it has no CAS. Remove algebra programs and stored documents first. Desmos in Bluebook is also built in."
+  keywords="is the ti-84 plus ce allowed on the sat, ti-84 sat, ti 84 plus ce sat, can you use a ti-84 on the sat, ti-84 psat"
+  path="/is-the-ti-84-plus-ce-allowed-on-the-sat/"
+  label="Calculator rules"
+  h1="Is the TI-84 Plus CE Allowed on the SAT?"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="calculators"
+  breadcrumbs={[{ name: 'SAT Approved Calculators', item: '/sat-approved-calculators/' }, { name: 'Is the TI-84 Plus CE Allowed?', item: '/is-the-ti-84-plus-ce-allowed-on-the-sat/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/sat-approved-calculators/', text: 'SAT approved calculators' },
+    { href: '/desmos-calculator-sat/', text: 'Which Desmos calculator is on the SAT?' },
+    { href: '/psat-calculator-policy/', text: 'PSAT calculator policy' },
+    { href: '/how-to-use-desmos-on-the-sat/', text: 'How to use Desmos on the SAT' },
+    { href: '/', text: 'SAT score calculator' },
+  ]}
+  bottomLine={`<strong>Yes</strong>: the TI-84 Plus CE is allowed on the SAT and PSAT. Remove algebra programs and stored documents, bring charged batteries, and keep Desmos in Bluebook as your backup. Then score a practice test with the <a href="/">SAT score calculator</a>.`}
+  sources={[CALCULATOR_POLICY_SOURCE]}
+>
+  <Fragment slot="answer">
+    <p><strong>Yes, the TI-84 Plus CE is allowed on the SAT.</strong> It is a graphing calculator <strong>without CAS</strong>, so it meets College Board's calculator policy for the whole Math section, on the SAT and every PSAT. Remove any algebra programs and stored documents before test day. Check your practice scores with the <a href="/">SAT score calculator</a>; full list on <a href="/sat-approved-calculators/">SAT approved calculators</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">TI calculators on the SAT (College Board policy, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-2 text-left">Model</th><th class="px-4 py-2 text-left">Allowed?</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">TI-84 Plus CE</td><td class="px-4 py-2">Yes</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-84 Plus, TI-83 Plus</td><td class="px-4 py-2">Yes</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-Nspire CX (non-CAS)</td><td class="px-4 py-2">Yes</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-30XS MultiView</td><td class="px-4 py-2">Yes</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">TI-89, TI-92, TI-Nspire CAS, TI-Nspire CX II CAS</td><td class="px-4 py-2">No (CAS)</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="why">1. Why the TI-84 Plus CE Is Allowed</h2>
+  <p>College Board allows graphing, scientific and 4-function calculators <strong>without a computer algebra system (CAS)</strong>. It no longer keeps an approved list; instead it lists prohibited models: all TI-89 and TI-92 models, the TI-Nspire CAS and CX II CAS, and any model with "CAS" in its name. The TI-84 Plus CE isn't on that list.</p>
+
+  <h2 id="before-test">2. What to Do Before Test Day</h2>
+  <ol>
+    <li>Delete programs with algebra functions (equation solvers, factoring or expanding).</li>
+    <li>Delete stored documents.</li>
+    <li>Charge it or fit fresh batteries; no power cords are allowed.</li>
+    <li>Turn off all sound.</li>
+  </ol>
+
+  <h2 id="ti84-models">3. Which TI-84 Models Are Allowed?</h2>
+  <p>The whole TI-84 family has no CAS, so the TI-84 Plus, TI-84 Plus CE and TI-84 Plus Silver Edition are all allowed, as is the older TI-83 Plus.</p>
+
+  <h2 id="vs-desmos">4. TI-84 Plus CE vs the Built-In Desmos</h2>
+  <p>Bluebook has Desmos graphing and scientific calculators built in, so you don't need a handheld at all. Desmos is usually faster for graphing and systems; a familiar TI-84 can be faster for quick arithmetic. College Board advises bringing a calculator you already know. See <a href="/how-to-use-desmos-on-the-sat/">how to use Desmos on the SAT</a>.</p>
+</ArticleLayout>
