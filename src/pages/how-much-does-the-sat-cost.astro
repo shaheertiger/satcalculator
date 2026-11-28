@@ -1,0 +1,123 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { SAT_FEE, SAT_FEES, FEES_SOURCES, FEE_WAIVER_COVERS, FEE_WAIVER_ELIGIBLE } from '../data/fees';
+import { PSAT_COST, PSAT_GUIDE_SOURCE } from '../data/psat';
+
+const intl = SAT_FEE.registration + SAT_FEE.international;
+const intlAsia = intl + SAT_FEE.testCenterAsia;
+
+const sections = [
+  { id: 'registration-fee', title: 'SAT Registration Fee' },
+  { id: 'international', title: 'SAT Cost Outside the U.S.' },
+  { id: 'late-change-cancel', title: 'Late, Change and Cancellation Fees' },
+  { id: 'score-reports', title: 'SAT Score Report Fees' },
+  { id: 'fee-waivers', title: 'SAT Fee Waivers' },
+  { id: 'psat-cost', title: 'How Much Does the PSAT Cost?' },
+  { id: 'examples', title: 'Total SAT Cost: Three Examples' },
+];
+
+const faqs = [
+  { q: 'How much does the SAT cost?', a: `The SAT costs $${SAT_FEE.registration} to register (College Board fees through June 2027). Testing outside the U.S. adds a $${SAT_FEE.international} international fee, for $${intl} in total.` },
+  { q: 'How much does the SAT cost in 2026?', a: `$${SAT_FEE.registration} in the U.S. and $${intl} outside the U.S. for every test date from August 2026 to June 2027. A few centers in Hong Kong, Macau, Singapore, South Korea and Taiwan add a $${SAT_FEE.testCenterAsia} test center fee.` },
+  { q: 'How much is the SAT for international students?', a: `$${intl}: the $${SAT_FEE.registration} registration fee plus a flat $${SAT_FEE.international} international fee. College Board does not price by region; only select centers in five Asian locations add $${SAT_FEE.testCenterAsia}.` },
+  { q: 'Is the SAT free?', a: 'Not usually, but it is free with a College Board fee waiver (two free SATs for eligible low-income 11th and 12th graders), and many U.S. states and districts pay for the SAT School Day given at school.' },
+  { q: 'How much does it cost to send SAT scores?', a: 'Your first 4 score reports are free if you order them by 9 days after the test. After that, each report costs $15; rush delivery adds $31.' },
+  { q: 'What is the SAT late registration fee?', a: 'The late registration fee is $38, on top of the $68 registration fee. It is waived for the free tests that come with a fee waiver.' },
+  { q: 'Can you get a refund for the SAT?', a: 'Yes. If you cancel by the change deadline you get the registration fee back minus a $34 cancel fee; after that and until the Thursday before the test, the late cancel fee is $44.' },
+  { q: 'How much does the PSAT cost?', a: `The PSAT/NMSQT costs $${PSAT_COST.psatNmsqt} in ${PSAT_COST.year} (PSAT 8/9: $${PSAT_COST.psat89}). Many schools and districts pay all or part of it; some add an administration fee.` },
+];
+
+const mistakes = [
+  'Ordering score reports after the free window. The 4 free reports must be ordered by <strong>9 days after the test</strong>; later, each costs $15.',
+  'Missing the regular deadline. Registering late adds <strong>$38</strong>. Check the dates two weeks ahead.',
+  'Changing the test date as a "change". Only the test center can be changed ($34); a new date means cancelling ($34) and registering again ($68).',
+  'Paying when you qualify for a fee waiver. Ask your school counselor first; a waiver covers two SATs and unlimited score reports.',
+  'Assuming international pricing varies by country. It is one flat $43 fee, plus $24 only at certain centers in five Asian locations.',
+];
+---
+
+<ArticleLayout
+  title="How Much Does the SAT Cost in 2026? $68 (+$43 Abroad)"
+  description="The SAT costs $68 in 2026, plus a $43 international fee outside the U.S. Late registration is $38 and extra score reports $15. Fee waivers cover two SATs."
+  keywords="how much does the sat cost, sat cost 2026, sat fee, sat registration fee, sat international fee, sat late fee, sat fee waiver"
+  path="/how-much-does-the-sat-cost/"
+  label="SAT fees"
+  h1="How Much Does the SAT Cost in 2026?"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="registration"
+  breadcrumbs={[{ name: 'How Much Does the SAT Cost?', item: '/how-much-does-the-sat-cost/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/', text: 'SAT score calculator' },
+    { href: '/blog/can-you-take-the-sat-after-high-school/', text: 'Can you take the SAT after high school?' },
+    { href: '/can-you-superscore-digital-sat/', text: 'Can you superscore the digital SAT?' },
+    { href: '/sat-score-range/', text: 'SAT score range and percentiles' },
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+  ]}
+  bottomLine={`The SAT costs <strong>$${SAT_FEE.registration}</strong> in the U.S. and <strong>$${intl}</strong> abroad. Register before the regular deadline, choose your 4 free score reports within 9 days of the test, and ask your counselor about a fee waiver if cost is a barrier. Then use the <a href="/">SAT score calculator</a> on a Bluebook practice test to decide whether you are ready.`}
+  sources={[...FEES_SOURCES, PSAT_GUIDE_SOURCE]}
+  sourceNote="Fees are College Board's published fees through June 2027, in U.S. dollars."
+>
+  <Fragment slot="answer">
+    <p><strong>The SAT costs ${SAT_FEE.registration} in 2026</strong>, the same on every test date through June 2027. Outside the U.S. you pay a <strong>${SAT_FEE.international} international fee</strong> on top (${intl} total). Extras: late registration $38, extra score reports $15 each after the first 4 free ones. Once you've registered, <a href="/">estimate your SAT score</a> from a practice test.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">SAT cost at a glance (College Board, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">Where you test</th><th class="px-4 py-3 text-left">Total to register</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">United States</td><td class="px-4 py-2">${SAT_FEE.registration}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Outside the U.S.</td><td class="px-4 py-2">${intl} (${SAT_FEE.registration} + ${SAT_FEE.international})</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Select centers in Hong Kong, Macau, Singapore, South Korea, Taiwan</td><td class="px-4 py-2">${intlAsia} (${SAT_FEE.registration} + ${SAT_FEE.international} + ${SAT_FEE.testCenterAsia})</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">With a fee waiver</td><td class="px-4 py-2">$0 (two SATs)</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="registration-fee">1. SAT Registration Fee</h2>
+  <p>The SAT registration fee is <strong>${SAT_FEE.registration}</strong>. It includes the test and 4 free score reports, if you send them by 9 days after the test. The fee is the same for every test date from August 2026 to June 2027. The Question-and-Answer Service and Student Answer Service aren't available for the digital SAT.</p>
+
+  <h2 id="international">2. SAT Cost Outside the U.S.</h2>
+  <p>International students pay the ${SAT_FEE.registration} fee <strong>plus a ${SAT_FEE.international} international fee</strong>, so ${intl} in total. College Board charges one flat international fee; it does not price by country or region. The only extra is a <strong>${SAT_FEE.testCenterAsia} test center fee</strong> at select centers in Hong Kong, Macau, Singapore, South Korea and Taiwan. Every other fee in this guide is the same inside and outside the U.S.</p>
+
+  <h2 id="late-change-cancel">3. Late, Change and Cancellation Fees</h2>
+  <table>
+    <thead><tr><th>Fee</th><th>Cost</th><th>Detail</th></tr></thead>
+    <tbody>
+      {SAT_FEES.filter((f) => /Late|Change|Cancel/i.test(f.item)).map((f) => <tr><td>{f.item}</td><td><strong>{f.fee}</strong></td><td>{f.note}</td></tr>)}
+    </tbody>
+  </table>
+  <p>Cancelling by the change deadline refunds the registration fee minus the cancel fee, to your original payment method.</p>
+
+  <h2 id="score-reports">4. SAT Score Report Fees</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Cost</th><th>Detail</th></tr></thead>
+    <tbody>
+      {SAT_FEES.filter((f) => /score|Score/.test(f.item)).map((f) => <tr><td>{f.item}</td><td><strong>{f.fee}</strong></td><td>{f.note}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2 id="fee-waivers">5. SAT Fee Waivers</h2>
+  <p>College Board fee waivers are for <strong>low-income 11th and 12th graders</strong> in the U.S. and its territories, and U.S. citizens living abroad. You qualify if any one of these applies:</p>
+  <ul>{FEE_WAIVER_ELIGIBLE.map((x) => <li>{x}</li>)}</ul>
+  <p>A fee waiver covers:</p>
+  <ul>{FEE_WAIVER_COVERS.map((x) => <li>{x}</li>)}</ul>
+  <p>Get one from your school counselor, or request it directly from College Board.</p>
+
+  <h2 id="psat-cost">6. How Much Does the PSAT Cost?</h2>
+  <p>The PSAT/NMSQT costs <strong>${PSAT_COST.psatNmsqt}</strong> in {PSAT_COST.year}, and the PSAT 8/9 costs ${PSAT_COST.psat89}. Many schools and districts pay all or part of it; some add an administration fee. See the <a href="/psat-score-calculator/">PSAT score calculator</a> to estimate your result.</p>
+
+  <h2 id="examples">7. Total SAT Cost: Three Examples</h2>
+  <p>These totals are sums of the published fees above:</p>
+  <table>
+    <thead><tr><th>Scenario</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>One SAT in the U.S., 4 free score reports</td><td><strong>${SAT_FEE.registration}</strong></td></tr>
+      <tr><td>One SAT in the U.S., registered late, 6 score reports</td><td><strong>${SAT_FEE.registration + 38 + 2 * 15}</strong> (68 + 38 + 2 × 15)</td></tr>
+      <tr><td>Two SATs abroad, 4 free reports each</td><td><strong>${2 * intl}</strong> (2 × 111)</td></tr>
+    </tbody>
+  </table>
+</ArticleLayout>

@@ -1,0 +1,100 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { PSAT_PERCENTILES, PSAT_PERCENTILE_SOURCE, psatPercentile } from '../data/psat';
+import { ordinal } from '../data/sat';
+
+const p = psatPercentile;
+const num = (x: string) => (x === '99+' ? 99.5 : x === '1-' ? 0.5 : Number(x));
+const scoreFor = (col: 'g11User' | 'g10User', target: number) =>
+  [...PSAT_PERCENTILES].reverse().find((r) => num(r[col]) >= target)!.score;
+const targets = [99, 95, 90, 75, 50, 25];
+
+const sections = [
+  { id: 'full-table', title: 'PSAT Percentiles for Every Score (320–1520)' },
+  { id: 'what-percentile-means', title: 'What Does a PSAT Percentile Mean?' },
+  { id: 'user-vs-national', title: 'User vs Nationally Representative Percentiles' },
+  { id: 'grade-10-vs-11', title: 'Why Grade 10 and Grade 11 Percentiles Differ' },
+  { id: 'reverse', title: 'What PSAT Score Do You Need for Each Percentile?' },
+];
+
+const faqs = [
+  { q: 'What are PSAT percentiles?', a: 'A PSAT percentile is the percentage of students in your grade who scored the same as you or lower. College Board publishes them separately for 10th and 11th graders.' },
+  { q: 'What percentile is a 1200 on the PSAT?', a: `A 1200 is the ${ordinal(p(1200).g11User)} percentile of 11th-grade PSAT takers and the ${ordinal(p(1200).g10User)} of 10th graders.` },
+  { q: 'What percentile is a 1400 on the PSAT?', a: `A 1400 is the ${ordinal(p(1400).g11User)} percentile of 11th graders and the ${ordinal(p(1400).g10User)} of 10th graders who take the PSAT.` },
+  { q: 'What PSAT score is the 99th percentile?', a: `About ${scoreFor('g11User', 99)} for 11th graders and ${scoreFor('g10User', 99)} for 10th graders (PSAT takers).` },
+  { q: 'What PSAT score is the 50th percentile?', a: `About ${scoreFor('g11User', 50)} for 11th graders and ${scoreFor('g10User', 50)} for 10th graders.` },
+  { q: 'Which PSAT percentile should I use?', a: 'Use the user percentile for your grade. It compares you with students who actually took the PSAT/NMSQT or PSAT 10 in the past three school years.' },
+];
+
+const mistakes = [
+  'Reading the wrong grade column. Your score report uses your grade; a 10th grader ranks higher with the same score.',
+  'Confusing percentile with percent correct. A 90th percentile means you scored as well as or better than 90% of test takers, not that you got 90% right.',
+  'Using the nationally representative column for college planning. It includes students who never take the PSAT.',
+];
+---
+
+<ArticleLayout
+  title="PSAT Percentiles 2026: Full Table for Every Score (320–1520)"
+  description={`PSAT percentiles for every score from 320 to 1520, for 10th and 11th graders. A 1200 is the ${ordinal(p(1200).g11User)} percentile of juniors. College Board data.`}
+  keywords="psat percentiles, psat percentile chart, psat score percentiles, what percentile is my psat score, psat percentile 2026"
+  path="/psat-percentiles/"
+  label="PSAT scores"
+  h1="PSAT Percentiles"
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="psat"
+  breadcrumbs={[{ name: 'PSAT Score Calculator', item: '/psat-score-calculator/' }, { name: 'PSAT Percentiles', item: '/psat-percentiles/' }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+    { href: '/what-is-a-good-psat-score/', text: 'What is a good PSAT score?' },
+    { href: '/psat-score-range/', text: 'PSAT score range: 320–1520' },
+    { href: '/sat-score-range/', text: 'SAT percentiles: 400–1600' },
+    { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+  ]}
+  bottomLine={`Find your score in the table and read the column for your grade. A <strong>1200</strong> is the ${ordinal(p(1200).g11User)} percentile of juniors and a <strong>1400</strong> the ${ordinal(p(1400).g11User)}. To estimate a score from your answers, use the <a href="/psat-score-calculator/">PSAT score calculator</a>.`}
+  sources={[PSAT_PERCENTILE_SOURCE]}
+  sourceNote="College Board's page does not state an edition year; user percentiles cover students who tested in the past three school years."
+>
+  <Fragment slot="answer">
+    <p><strong>PSAT percentiles show the share of students in your grade who scored the same as you or lower.</strong> Among 11th-grade PSAT takers, a <strong>1200 is the {ordinal(p(1200).g11User)} percentile</strong>, a 1100 the {ordinal(p(1100).g11User)} and a 1400 the {ordinal(p(1400).g11User)}. 10th graders rank higher with the same score. <a href="/psat-score-calculator/">Estimate your PSAT score</a> or use the <a href="/">SAT score calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">Key PSAT percentiles, PSAT takers (College Board, checked 28 Nov 2026)</caption>
+      <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-3 text-left">PSAT score</th><th class="px-4 py-3 text-left">11th grade</th><th class="px-4 py-3 text-left">10th grade</th></tr></thead>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        {[1500, 1400, 1300, 1200, 1100, 1000, 900, 800].map((s) => <tr><td class="px-4 py-2 font-semibold">{s}</td><td class="px-4 py-2">{ordinal(p(s).g11User)}</td><td class="px-4 py-2">{ordinal(p(s).g10User)}</td></tr>)}
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="full-table">1. PSAT Percentiles for Every Score (320–1520)</h2>
+  <div class="not-prose max-h-[36rem] overflow-y-auto border border-slate-200 rounded-lg">
+    <table class="w-full text-sm border-collapse bg-white">
+      <thead class="bg-slate-800 text-white sticky top-0">
+        <tr><th class="px-3 py-2 text-left">Score</th><th class="px-3 py-2 text-left">Grade 11 (takers)</th><th class="px-3 py-2 text-left">Grade 11 (national)</th><th class="px-3 py-2 text-left">Grade 10 (takers)</th><th class="px-3 py-2 text-left">Grade 10 (national)</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {PSAT_PERCENTILES.map((r) => <tr><td class="px-3 py-1.5 font-semibold">{r.score}</td><td class="px-3 py-1.5">{ordinal(r.g11User)}</td><td class="px-3 py-1.5">{ordinal(r.g11NatRep)}</td><td class="px-3 py-1.5">{ordinal(r.g10User)}</td><td class="px-3 py-1.5">{ordinal(r.g10NatRep)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="what-percentile-means">2. What Does a PSAT Percentile Mean?</h2>
+  <p>A percentile is the <strong>percentage of students in your grade who scored the same as you or lower</strong>. A 75th percentile score means you did as well as or better than three quarters of the comparison group. It is not the percentage of questions you got right.</p>
+
+  <h2 id="user-vs-national">3. User vs Nationally Representative Percentiles</h2>
+  <p>College Board publishes two versions. <strong>User percentiles</strong> are based on the actual scores of students who took the PSAT/NMSQT or PSAT 10 in the past three school years. <strong>Nationally representative percentiles</strong> come from a research study weighted to represent all U.S. 10th or 11th graders, including those who don't take the test. Use the user percentiles to compare yourself with real test takers.</p>
+
+  <h2 id="grade-10-vs-11">4. Why Grade 10 and Grade 11 Percentiles Differ</h2>
+  <p>11th graders have a year more school, so the same score ranks lower among them. A 1200 is the {ordinal(p(1200).g10User)} percentile for 10th graders but the {ordinal(p(1200).g11User)} for 11th graders.</p>
+
+  <h2 id="reverse">5. What PSAT Score Do You Need for Each Percentile?</h2>
+  <table>
+    <thead><tr><th>Percentile (PSAT takers)</th><th>11th grade</th><th>10th grade</th></tr></thead>
+    <tbody>{targets.map((t) => <tr><td>{ordinal(String(t))}</td><td>{scoreFor('g11User', t)}</td><td>{scoreFor('g10User', t)}</td></tr>)}</tbody>
+  </table>
+</ArticleLayout>

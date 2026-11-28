@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PSATCalculatorFull from '../components/PSATCalculatorFull';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { CLUSTERS } from '../data/site';
 
 const pageTitle = "PSAT Score Calculator 2026 - PSAT/NMSQT Score Estimator & National Merit Checker";
 const pageDescription = "Calculate your PSAT/NMSQT score (320-1520) from raw module results. Check your National Merit Selection Index and see if you qualify for semifinalist status in your state.";
@@ -271,6 +273,8 @@ const appSchema = {
           <strong>Remember:</strong> The PSAT is not sent to colleges and is not used for admissions. Its primary purpose is National Merit qualification and SAT practice. Focus on using your PSAT results to build a targeted SAT study plan.
         </p>
       </div>
+
+      <RelatedLinks title="PSAT Guides" links={CLUSTERS.psat.pages.filter((x) => x.href !== '/psat-score-calculator/')} />
 
       <h2>Frequently Asked Questions</h2>
       <div class="not-prose space-y-4">

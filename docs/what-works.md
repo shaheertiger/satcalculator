@@ -53,6 +53,17 @@ What changed on each page:
 
 After 14 days, fill in for each page: impressions, CTR and position, plus keep or revert.
 
+## Phase 4: pages published
+
+Rule: a cluster's first 8 pages with 0 Bing impressions after 14 days means stop the cluster and double the one that earns.
+
+| Date | URL | Cluster | Target query | Judge on |
+|---|---|---|---|---|
+| 2026-11-28 | /how-much-does-the-sat-cost/ | Cost / registration | how much does the sat cost | 2026-12-12 |
+| 2026-11-28 | /psat-score-range/ | PSAT | psat score range | 2026-12-12 |
+| 2026-11-28 | /what-is-a-good-psat-score/ | PSAT | what is a good psat score | 2026-12-12 |
+| 2026-11-28 | /psat-percentiles/ | PSAT | psat percentiles | 2026-12-12 |
+
 ## Weekly log
 
 ### Week of 2026-11-30
