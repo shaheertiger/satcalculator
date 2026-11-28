@@ -2,22 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import SATCalculator from '../components/SATCalculator';
 
-const pageTitle = "SAT Score Calculator - Free Digital SAT Score Calculator 2026";
-const pageDescription = "Free 2026 Digital SAT score calculator. Get your estimated SAT score (400-1600), percentile ranking, and confidence range from raw module scores.";
+const pageTitle = "SAT Score Calculator 2026 (Digital SAT): Score, Range + Percentile";
+const pageDescription = "Enter your correct answers per module to estimate your digital SAT score out of 1600, a likely score range, and your percentile from College Board's tables.";
 const pageKeywords = "SAT score calculator, SAT calculator, Digital SAT score calculator, calculate SAT score, SAT score estimator, free SAT calculator, SAT percentile calculator, SAT score range, SAT raw score converter, Digital SAT 2026, SAT score chart, SAT scoring calculator, SAT practice test score calculator, Bluebook SAT calculator, SAT section score calculator, SAT composite score calculator";
 
 const faqData = [
   {
     question: "How does the Digital SAT score calculator work?",
-    answer: "Our calculator takes your raw scores from each of the four SAT modules (Reading & Writing Module 1 and 2, Math Module 1 and 2) and converts them to estimated scaled scores using curves derived from official College Board Bluebook practice test data. It accounts for adaptive routing difficulty and Item Response Theory (IRT) weighting."
+    answer: "Our calculator takes your raw scores from each of the four SAT modules (Reading & Writing Module 1 and 2, Math Module 1 and 2) and converts each section to an estimated 200–800 score on a linear scale, adjusted for whether your second module was easier or harder. The percentile comes from College Board's published percentile tables. See the methodology page for exactly how it works."
   },
   {
     question: "What is adaptive routing on the Digital SAT?",
-    answer: "The Digital SAT uses a multistage adaptive testing format. Your performance on Module 1 determines whether you receive an easier or harder Module 2. Students routed to the harder Module 2 have a higher scoring ceiling (up to 800), while those routed to the easier Module 2 are typically capped around 600-650 per section."
+    answer: "The Digital SAT uses a multistage adaptive testing format. Your performance on Module 1 determines whether you receive an easier or harder Module 2. Students routed to the harder Module 2 can reach the top of the scale (800); the easier Module 2 has a lower ceiling."
   },
   {
     question: "How accurate is this SAT score estimator?",
-    answer: "Our estimates are based on real scoring curves from official Bluebook practice tests. However, since the actual SAT uses Item Response Theory where each question has a unique difficulty weight, no calculator can perfectly predict your score. Our confidence range (±30-40 points) reflects this uncertainty."
+    answer: "It is an estimate. College Board doesn't publish how correct answers convert to digital SAT scores, and the test is adaptive, so no calculator can predict your exact score. This one uses a simple linear conversion with a module-difficulty adjustment and shows a range (about −40 to +30 points per section) rather than one number. The most reliable estimate is a full Bluebook practice test, which College Board scores for you."
   },
   {
     question: "What is a good Digital SAT score?",
@@ -191,13 +191,10 @@ const faqSchema = {
     <section class="bg-gradient-to-b from-white to-slate-50 py-10 sm:py-14 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading mb-4">
-          SAT Score Calculator
+          SAT Score Calculator (Digital SAT, 2026)
         </h1>
-        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-3">
-          Free Digital SAT score calculator — calculate your SAT score from raw module results. Built on official Bluebook practice test scoring curves with adaptive routing simulation.
-        </p>
-        <p class="text-sm text-slate-400">
-          The most accurate free SAT calculator, updated for the <time datetime="2026">2026</time> Digital SAT format.
+        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
+          Enter your correct answers for each module to estimate your digital SAT score out of 1600, a likely score range, and your percentile.
         </p>
       </div>
     </section>
@@ -205,6 +202,57 @@ const faqSchema = {
     <!-- Calculator Section -->
     <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-label="SAT Score Calculator">
       <SATCalculator client:load />
+    </section>
+
+    <!-- Popular guides (internal links to the strongest pages) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+      <h2 class="text-lg font-bold text-slate-900 font-heading mb-3">Popular SAT Guides</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-sm">
+        <li><a href="/sat-score-range/" class="text-indigo-600 hover:underline">SAT score range and percentiles</a></li>
+        <li><a href="/sat-percentile-calculator/" class="text-indigo-600 hover:underline">SAT percentile calculator</a></li>
+        <li><a href="/psat-score-calculator/" class="text-indigo-600 hover:underline">PSAT score calculator</a></li>
+        <li><a href="/sat-approved-calculators/" class="text-indigo-600 hover:underline">SAT approved calculators</a></li>
+        <li><a href="/how-many-questions-can-you-miss-on-the-sat/" class="text-indigo-600 hover:underline">How many questions can you miss?</a></li>
+        <li><a href="/blog/what-is-a-good-sat-score/" class="text-indigo-600 hover:underline">What is a good SAT score?</a></li>
+        <li><a href="/desmos-calculator-sat/" class="text-indigo-600 hover:underline">Desmos on the SAT</a></li>
+        <li><a href="/sat-practice-test-score-calculator/" class="text-indigo-600 hover:underline">Bluebook practice test score calculator</a></li>
+      </ul>
+    </section>
+
+    <!-- Answer-first sections -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 prose prose-slate prose-a:text-indigo-600">
+      <h2>How Is the Digital SAT Scored?</h2>
+      <p>Each section, Reading and Writing (54 questions) and Math (44 questions), is scored from <strong>200 to 800</strong>, and the two add up to a total of <strong>400–1600</strong>. The test is adaptive: how you do on the first module of each section decides whether your second module is easier or harder, and College Board converts your answers to a score using the difficulty of the questions you got right. There is no penalty for wrong answers. More: <a href="/how-digital-sat-is-scored/">how the digital SAT is scored</a>.</p>
+
+      <h2>SAT Score Calculator vs Bluebook: Which Is More Accurate?</h2>
+      <p><strong>Bluebook is more accurate.</strong> A full Bluebook practice test is scored by College Board with the real method, so its score is the best estimate you can get. This calculator is for when you only have answer counts: it estimates each section on a simple linear scale with a module-difficulty adjustment and shows a range. College Board doesn't publish its conversion, so no outside calculator, ours included, can match Bluebook exactly. Read the <a href="/methodology/">methodology</a>.</p>
+
+      <h2>What Percentile Is My SAT Score?</h2>
+      <p>Among SAT takers, a <strong>1200 is the 75th percentile</strong>, a 1400 the 93rd and a 1500 the 97th (College Board's current tables). The class of 2026 averaged 1045. Look up any score with the <a href="/sat-percentile-calculator/">SAT percentile calculator</a>.</p>
+
+      <h2>PSAT Score Calculator</h2>
+      <p>The PSAT/NMSQT is scored <strong>320–1520</strong> (160–760 per section). Estimate your PSAT score and National Merit Selection Index with the <a href="/psat-score-calculator/">PSAT score calculator</a>, and compare it with <a href="/national-merit-cutoff-by-state/">National Merit cutoffs by state</a>.</p>
+
+      <h2>SAT Score Range: What's a Good Score?</h2>
+      <p>The SAT runs from 400 to 1600. About <strong>1200 or higher</strong> is a good score (top quarter of SAT takers); 1400+ is excellent. See the full <a href="/sat-score-range/">SAT score range with percentiles</a> and <a href="/blog/what-is-a-good-sat-score/">what is a good SAT score</a>.</p>
+
+      <h2>Correct Answers to Estimated Section Score</h2>
+      <p>The table shows this calculator's <strong>estimated</strong> section score bands for the harder Module 2 path. Method: correct answers × (600 ÷ questions in the section) + 200, × 1.05 for the harder module, rounded to 10. The band runs from −40 to +30 points. It is not College Board's conversion, which isn't published.</p>
+      <div class="not-prose overflow-x-auto">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <thead class="bg-slate-800 text-white"><tr><th class="px-4 py-2 text-left">Reading and Writing correct</th><th class="px-4 py-2 text-left">Estimated score</th><th class="px-4 py-2 text-left">Math correct</th><th class="px-4 py-2 text-left">Estimated score</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+<tr><td class="px-4 py-2">54 of 54</td><td class="px-4 py-2">760–800</td><td class="px-4 py-2">44 of 44</td><td class="px-4 py-2">760–800</td></tr>
+<tr><td class="px-4 py-2">51 of 54</td><td class="px-4 py-2">760–800</td><td class="px-4 py-2">42 of 44</td><td class="px-4 py-2">760–800</td></tr>
+<tr><td class="px-4 py-2">49 of 54</td><td class="px-4 py-2">730–800</td><td class="px-4 py-2">40 of 44</td><td class="px-4 py-2">730–800</td></tr>
+<tr><td class="px-4 py-2">46 of 54</td><td class="px-4 py-2">700–770</td><td class="px-4 py-2">37 of 44</td><td class="px-4 py-2">690–760</td></tr>
+<tr><td class="px-4 py-2">43 of 54</td><td class="px-4 py-2">660–730</td><td class="px-4 py-2">35 of 44</td><td class="px-4 py-2">660–730</td></tr>
+<tr><td class="px-4 py-2">38 of 54</td><td class="px-4 py-2">600–670</td><td class="px-4 py-2">31 of 44</td><td class="px-4 py-2">600–670</td></tr>
+<tr><td class="px-4 py-2">32 of 54</td><td class="px-4 py-2">530–600</td><td class="px-4 py-2">26 of 44</td><td class="px-4 py-2">530–600</td></tr>
+<tr><td class="px-4 py-2">27 of 54</td><td class="px-4 py-2">480–550</td><td class="px-4 py-2">22 of 44</td><td class="px-4 py-2">480–550</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- How It Works Section (Static, SEO-crawlable) -->
@@ -246,7 +294,7 @@ const faqSchema = {
           SAT Score Ranges & SAT Percentile Chart
         </h2>
         <p class="text-center text-slate-500 text-sm mb-8 max-w-xl mx-auto">
-          Use this SAT score chart to understand where your calculated SAT score falls relative to all test-takers nationally.
+          Percentiles among SAT takers, from College Board's current percentile tables (checked 28 Nov 2026).
         </p>
         <div class="overflow-x-auto">
           <table class="w-full max-w-3xl mx-auto text-sm border-collapse shadow-sm rounded-lg overflow-hidden">
@@ -261,37 +309,37 @@ const faqSchema = {
             <tbody>
               <tr class="bg-emerald-50 border-b border-slate-100">
                 <td class="px-4 py-3 font-bold text-emerald-800">1500–1600</td>
-                <td class="px-4 py-3 font-medium">99th+</td>
+                <td class="px-4 py-3 font-medium">97th–99th+</td>
                 <td class="px-4 py-3">Ivy League / Top 10</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Harvard, Yale, MIT, Princeton</td>
               </tr>
               <tr class="bg-blue-50 border-b border-slate-100">
                 <td class="px-4 py-3 font-bold text-blue-800">1400–1490</td>
-                <td class="px-4 py-3 font-medium">95th–99th</td>
+                <td class="px-4 py-3 font-medium">93rd–97th</td>
                 <td class="px-4 py-3">Highly Competitive</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Georgetown, UCLA, UVA</td>
               </tr>
               <tr class="bg-white border-b border-slate-100">
                 <td class="px-4 py-3 font-bold text-slate-800">1300–1390</td>
-                <td class="px-4 py-3 font-medium">87th–94th</td>
+                <td class="px-4 py-3 font-medium">85th–92nd</td>
                 <td class="px-4 py-3">Competitive</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Purdue, Penn State, UT Austin</td>
               </tr>
               <tr class="bg-slate-50 border-b border-slate-100">
                 <td class="px-4 py-3 font-bold text-slate-800">1200–1290</td>
-                <td class="px-4 py-3 font-medium">74th–86th</td>
+                <td class="px-4 py-3 font-medium">75th–84th</td>
                 <td class="px-4 py-3">Above Average</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Many state schools, some merit aid</td>
               </tr>
               <tr class="bg-white border-b border-slate-100">
                 <td class="px-4 py-3 font-semibold">1000–1190</td>
-                <td class="px-4 py-3">40th–73rd</td>
+                <td class="px-4 py-3">47th–74th</td>
                 <td class="px-4 py-3">Average</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Most 4-year colleges</td>
               </tr>
               <tr class="bg-slate-50">
                 <td class="px-4 py-3 font-semibold">400–990</td>
-                <td class="px-4 py-3">Below 40th</td>
+                <td class="px-4 py-3">46th and below</td>
                 <td class="px-4 py-3">Below Average</td>
                 <td class="px-4 py-3 text-slate-500 hidden md:table-cell">Community colleges, open enrollment</td>
               </tr>
@@ -492,71 +540,5 @@ const faqSchema = {
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-50 border-t border-slate-200 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="md:col-span-1">
-          <a href="/" class="flex items-center gap-2 mb-4 justify-center md:justify-start" aria-label="satcalculator.co homepage">
-            <div class="w-6 h-6 gradient-bg rounded flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
-            </div>
-            <span class="text-lg font-bold text-slate-800 tracking-tight font-heading">satcalculator.co</span>
-          </a>
-          <p class="text-sm text-slate-500">Free SAT score calculator — the most accurate Digital SAT score calculator based on real Bluebook practice test scoring data. Calculate your SAT score instantly.</p>
-        </div>
-        <nav aria-label="Resources">
-          <h2 class="font-bold text-slate-800 mb-4 uppercase text-xs tracking-widest font-heading">Resources</h2>
-          <ul class="space-y-2 text-sm text-slate-500">
-            <li><a href="#how-it-works" class="hover:text-indigo-600 transition-colors">How the Calculator Works</a></li>
-            <li><a href="#faq" class="hover:text-indigo-600 transition-colors">SAT Scoring FAQ</a></li>
-            <li><a href="#calculator" class="hover:text-indigo-600 transition-colors">Score Calculator</a></li>
-            <li><a href="/blog/can-you-use-a-calculator-on-the-sat" class="hover:text-indigo-600 transition-colors">Calculator Guide</a></li>
-            <li><a href="/blog/what-is-a-good-sat-score" class="hover:text-indigo-600 transition-colors">What Is a Good SAT Score?</a></li>
-          </ul>
-        </nav>
-          <nav aria-label="Tools">
-            <h2 class="font-bold text-slate-800 mb-4 uppercase text-xs tracking-widest font-heading">Tools</h2>
-            <ul class="space-y-2 text-sm text-slate-500">
-              <li><a href="/sat-score-calculator" class="hover:text-indigo-600 transition-colors">SAT Score Calculator</a></li>
-              <li><a href="/digital-sat-score-calculator" class="hover:text-indigo-600 transition-colors">Digital SAT Calculator (Adaptive)</a></li>
-              <li><a href="/can-you-superscore-digital-sat" class="hover:text-indigo-600 transition-colors">Superscore Calculator</a></li>
-              <li><a href="/sat-percentile-calculator" class="hover:text-indigo-600 transition-colors">SAT Percentile Calculator</a></li>
-              <li><a href="/sat-score-range" class="hover:text-indigo-600 transition-colors">SAT Score Range</a></li>
-              <li><a href="/highest-sat-score" class="hover:text-indigo-600 transition-colors">Highest SAT Score (1600)</a></li>
-              <li><a href="/how-many-questions-can-you-miss-on-the-sat" class="hover:text-indigo-600 transition-colors">How Many Questions Can You Miss?</a></li>
-              <li><a href="/average-sat-score" class="hover:text-indigo-600 transition-colors">Average SAT Score 2026</a></li>
-              <li><a href="/sat-act-score-converter" class="hover:text-indigo-600 transition-colors">ACT/SAT Concordance</a></li>
-              <li><a href="/sat-practice-test-score-calculator" class="hover:text-indigo-600 transition-colors">Practice Test Calculator</a></li>
-              <li><a href="/sat-math-score-calculator" class="hover:text-indigo-600 transition-colors">SAT Math Calculator</a></li>
-              <li><a href="/sat-approved-calculators" class="hover:text-indigo-600 transition-colors">SAT Approved Calculators</a></li>
-              <li><a href="/desmos-calculator-sat" class="hover:text-indigo-600 transition-colors">Desmos Calculator on the SAT</a></li>
-              <li><a href="/act-score-calculator-without-science" class="hover:text-indigo-600 transition-colors">ACT Calculator (No Science)</a></li>
-              <li><a href="/act-percentile-calculator" class="hover:text-indigo-600 transition-colors">ACT Percentile Calculator</a></li>
-            </ul>
-          </nav>
-        <nav aria-label="Company">
-          <h2 class="font-bold text-slate-800 mb-4 uppercase text-xs tracking-widest font-heading">Company</h2>
-          <ul class="space-y-2 text-sm text-slate-500">
-            <li><a href="/about" class="hover:text-indigo-600 transition-colors">About Us</a></li>
-            <li><a href="/contact" class="hover:text-indigo-600 transition-colors">Contact Us</a></li>
-            <li><a href="/terms-of-service" class="hover:text-indigo-600 transition-colors">Terms of Service</a></li>
-            <li><a href="/privacy-policy" class="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
-            <li><a href="/disclaimer" class="hover:text-indigo-600 transition-colors">Disclaimer</a></li>
-          </ul>
-        </nav>
-      </div>
-      <p class="mt-10 text-xs text-slate-400 text-center md:text-left max-w-3xl">
-        <strong>Advertising disclosure:</strong> satcalculator.co is free and supported by advertising. We use Google AdSense and cookies (including third-party advertising and analytics cookies) to operate the site and show relevant ads. See our <a href="/privacy-policy" class="underline hover:text-slate-600">Privacy Policy</a> for details and opt-out options.
-      </p>
-      <div class="mt-8 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-xs text-slate-400">&copy; {new Date().getFullYear()} satcalculator.co. All rights reserved. SAT&reg; is a registered trademark of the College Board, which is not affiliated with satcalculator.co.</p>
-        <div class="flex items-center gap-6 text-xs text-slate-400">
-          <a href="/privacy-policy" class="hover:text-slate-600">Privacy Policy</a>
-          <a href="/terms-of-service" class="hover:text-slate-600">Terms of Service</a>
-          <a href="/disclaimer" class="hover:text-slate-600">Disclaimer</a>
-          <a href="/about" class="hover:text-slate-600">About</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+
 </Layout>

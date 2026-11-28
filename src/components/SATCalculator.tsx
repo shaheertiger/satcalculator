@@ -3,7 +3,7 @@ import { ModuleDifficulty } from '../types';
 import type { SATState } from '../types';
 import { PRACTICE_TESTS, MAX_QUESTIONS } from '../constants';
 import { getFullScore } from '../utils/scoring';
-import { SAT_AVERAGE } from '../data/sat';
+import { SAT_AVERAGE, SAT_BENCHMARKS } from '../data/sat';
 import ModuleInput from './ModuleInput';
 import ScoreHistory from './ScoreHistory';
 import SuperscoreCalculator from './SuperscoreCalculator';
@@ -156,7 +156,7 @@ const SATCalculator: React.FC = () => {
             <h4 className="font-bold font-heading text-sm sm:text-base">Pro Tip: IRT Matters</h4>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            The Digital SAT uses Item Response Theory. This means getting harder questions wrong hurts your score less than missing easy ones. Our calculator estimates the curve based on the latest Bluebook data.
+            The digital SAT is scored with Item Response Theory, so which questions you miss matters, not just how many. College Board doesn't publish the conversion, so treat any calculator's result as an estimate and look at the range.
           </p>
         </div>
       </div>
@@ -208,11 +208,29 @@ const SATCalculator: React.FC = () => {
             </div>
           </div>
 
+          {/* Benchmarks (College Board college and career readiness: RW 480, Math 530) */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 mb-6 text-xs sm:text-sm">
+            <div className={`rounded-xl px-3 py-2 font-semibold ${finalScore.rw.scaled >= SAT_BENCHMARKS.rw ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+              {finalScore.rw.scaled >= SAT_BENCHMARKS.rw ? 'Meets' : 'Below'} the Reading and Writing benchmark ({SAT_BENCHMARKS.rw})
+            </div>
+            <div className={`rounded-xl px-3 py-2 font-semibold ${finalScore.math.scaled >= SAT_BENCHMARKS.math ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+              {finalScore.math.scaled >= SAT_BENCHMARKS.math ? 'Meets' : 'Below'} the Math benchmark ({SAT_BENCHMARKS.math})
+            </div>
+          </div>
+
+          {/* How accurate is this? */}
+          <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-600">
+            <p className="font-bold text-slate-800 mb-1">How accurate is this?</p>
+            <p>
+              It's an estimate. The digital SAT is adaptive, and College Board doesn't publish how correct answers convert to scores. This calculator converts your correct answers in each section to a 200–800 score on a simple linear scale, with an adjustment for an easier or harder second module, and shows a range rather than one exact number. The percentile comes from College Board's published percentile tables (checked 28 Nov 2026). For the most reliable number, take a full Bluebook practice test, which College Board scores for you. <a href="/methodology/" className="text-indigo-600 underline">How the estimate is made</a>.
+            </p>
+          </div>
+
           {/* Chart Visualizer */}
           <div className="mt-6">
             <div className="flex items-center justify-between mb-2 px-1">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">How Do You Stack Up?</span>
-              <span className="text-xs text-slate-400">National score distribution</span>
+              <span className="text-xs text-slate-400">Illustrative curve around the {SAT_AVERAGE.total} average</span>
             </div>
             <div className="h-36 sm:h-44 w-full">
               <ResponsiveContainer width="100%" height="100%">

@@ -1,6 +1,6 @@
 {
   "_comment": "Date each page's content last actually changed (YYYY-MM-DD, or YYYY-MM-DDTHH:MM:SSZ for a second change on the same day). Update the entry in the same commit that changes a page; add one for every new page. Drives sitemap lastmod and which URLs IndexNow submits. 2026-11-28 = restored after the Japanese site was removed.",
-  "/": "2026-11-28T23:30:00Z",
+  "/": "2026-11-29T00:30:00Z",
   "/about/": "2026-11-28",
   "/act-percentile-calculator/": "2026-11-28",
   "/act-sat-score-converter/": "2026-11-28",
@@ -27,6 +27,7 @@
   "/how-to-use-desmos-on-the-sat/": "2026-11-29T00:00:00Z",
   "/is-the-ti-84-plus-ce-allowed-on-the-sat/": "2026-11-29T00:00:00Z",
   "/math-sat-calculator/": "2026-11-28",
+  "/methodology/": "2026-11-29T00:30:00Z",
   "/national-merit-cutoff-by-state/": "2026-11-28T23:00:00Z",
   "/privacy-policy/": "2026-11-28",
   "/psat-calculator-policy/": "2026-11-29T00:00:00Z",
