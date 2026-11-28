@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/check-language.mjs",
+    "postbuild": "node scripts/indexnow-submit.mjs",
+    "preview": "astro preview",
+    "indexnow": "INDEXNOW_FORCE=1 node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",

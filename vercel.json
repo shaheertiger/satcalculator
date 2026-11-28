@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^/(ja|ja/.*|feed\\.xml|images/guides/.*|images/og-default\\.png)$",
+      "status": 410,
+      "dest": "/410.html",
+      "headers": { "X-Robots-Tag": "noindex" }
+    },
+    {
+      "src": "^/(?!_vercel/|\\.well-known/)((?:[^/]+/)*[^/.]+)$",
+      "status": 301,
+      "headers": { "Location": "/$1/" }
+    },
+    { "handle": "filesystem" }
+  ]
+}
