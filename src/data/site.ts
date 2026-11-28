@@ -10,6 +10,8 @@ export const CLUSTERS: Record<Cluster, { title: string; hub: { href: string; tex
       { href: '/', text: 'SAT score calculator' },
       { href: '/sat-score-range/', text: 'SAT score range: 400–1600 with percentiles' },
       { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+      { href: '/what-percentile-is-a-1400-sat/', text: '1400 SAT percentile' },
+      { href: '/what-percentile-is-a-1500-sat/', text: '1500 SAT percentile' },
       { href: '/highest-sat-score/', text: 'Highest SAT score: 1600' },
       { href: '/average-sat-score/', text: 'Average SAT score' },
       { href: '/blog/what-is-a-good-sat-score/', text: 'What is a good SAT score?' },

@@ -1,0 +1,96 @@
+---
+// Template for single "What percentile is a {score} SAT?" pages. Uses only College Board tables.
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { SAT_AVERAGE, SAT_PERCENTILE_SOURCE, SAT_SCORE_BANDS_2026, totalPercentile, ordinal } from '../data/sat';
+
+interface Props { score: number; good: string; colleges: string }
+const { score, good, colleges } = Astro.props;
+const r = totalPercentile(score);
+const top = 100 - (r.user === '99+' ? 99 : Number(r.user));
+const neighbours = [score - 100, score - 50, score, score + 50, score + 100].filter((s) => s >= 400 && s <= 1600);
+const path = `/what-percentile-is-a-${score}-sat/`;
+const splits = [[score / 2 - 50, score / 2 + 50], [score / 2, score / 2], [score / 2 + 50, score / 2 - 50]].filter(([a, b]) => a <= 800 && b <= 800);
+
+const sections = [
+  { id: 'percentile', title: `${score} SAT Percentile` },
+  { id: 'good', title: `Is ${score} a Good SAT Score?` },
+  { id: 'sections', title: `What Section Scores Make a ${score}?` },
+  { id: 'nearby', title: `Percentiles Near ${score}` },
+  { id: 'colleges', title: `What Colleges Can You Get Into With a ${score}?` },
+];
+const faqs = [
+  { q: `What percentile is a ${score} SAT?`, a: `A ${score} is the ${ordinal(r.user)} percentile among SAT takers and the ${ordinal(r.natRep)} nationally (College Board's current percentile tables).` },
+  { q: `Is ${score} a good SAT score?`, a: good },
+  { q: `How many people score ${score} or higher on the SAT?`, a: `About ${top}% of SAT takers score above the ${ordinal(r.user)} percentile. In the class of ${SAT_AVERAGE.classOf}, ${SAT_SCORE_BANDS_2026.bands[0].percent}% scored 1400–1600 (College Board annual report).` },
+  { q: `Is ${score} above average on the SAT?`, a: `Yes. The class of ${SAT_AVERAGE.classOf} average was ${SAT_AVERAGE.total}, so ${score} is ${score - SAT_AVERAGE.total} points above it.` },
+  { q: `What is ${score} on the SAT in sections?`, a: `Any split that adds to ${score}, for example ${score / 2} + ${score / 2}. Each section is scored 200–800.` },
+  { q: `What percentile is ${score + 50} on the SAT?`, a: `${score + 50} is the ${ordinal(totalPercentile(Math.min(1600, score + 50)).user)} percentile among SAT takers.` },
+];
+const mistakes = [
+  'Using the nationally representative percentile to judge college chances. Colleges compare you with other SAT takers.',
+  `Assuming ${score} is enough everywhere. Compare it with each college's middle-50% range in its Common Data Set.`,
+  'Ignoring section balance. Some programs look at the Math score on its own.',
+];
+---
+
+<ArticleLayout
+  title={`What Percentile Is a ${score} SAT? ${ordinal(r.user)} Percentile (2026)`}
+  description={`A ${score} SAT is the ${ordinal(r.user)} percentile of SAT takers and the ${ordinal(r.natRep)} nationally, from College Board's current tables. See if ${score} is good and nearby scores.`}
+  keywords={`${score} sat percentile, what percentile is a ${score} sat, is ${score} a good sat score, ${score} sat score`}
+  path={path}
+  label="SAT percentiles"
+  h1={`What Percentile Is a ${score} SAT?`}
+  published="2026-11-28"
+  updated="2026-11-28"
+  cluster="sat-scores"
+  breadcrumbs={[{ name: 'SAT Percentile Calculator', item: '/sat-percentile-calculator/' }, { name: `${score} SAT Percentile`, item: path }]}
+  sections={sections}
+  faqs={faqs}
+  mistakes={mistakes}
+  related={[
+    { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator (every score)' },
+    { href: '/', text: 'SAT score calculator' },
+    { href: '/how-many-questions-can-you-miss-on-the-sat/', text: `How many questions can you miss for a ${score}?` },
+    { href: '/blog/what-is-a-good-sat-score/', text: 'What is a good SAT score in 2026?' },
+    { href: '/sat-score-range/', text: 'SAT score range: 400–1600' },
+  ]}
+  bottomLine={`A <strong>${score}</strong> is the <strong>${ordinal(r.user)} percentile</strong> of SAT takers. ${good} Check any other score with the <a href="/sat-percentile-calculator/">SAT percentile calculator</a>, or estimate a score from a practice test with the <a href="/">SAT score calculator</a>.`}
+  sources={[SAT_PERCENTILE_SOURCE, SAT_AVERAGE.source]}
+>
+  <Fragment slot="answer">
+    <p><strong>A {score} SAT is the {ordinal(r.user)} percentile</strong> among SAT takers and the {ordinal(r.natRep)} percentile nationally, according to College Board's current tables. That puts you in roughly the top {top || 1}% of test takers, {score - SAT_AVERAGE.total} points above the {SAT_AVERAGE.total} average. <a href="/">Estimate your SAT score</a> or check others in the <a href="/sat-percentile-calculator/">SAT percentile calculator</a>.</p>
+  </Fragment>
+  <Fragment slot="glance">
+    <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+      <caption class="text-left text-xs text-slate-500 pb-2">{score} SAT at a glance (College Board, checked 28 Nov 2026)</caption>
+      <tbody class="divide-y divide-slate-100 border border-slate-200">
+        <tr><td class="px-4 py-2 font-semibold">Percentile (SAT takers)</td><td class="px-4 py-2">{ordinal(r.user)}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Percentile (nationally)</td><td class="px-4 py-2">{ordinal(r.natRep)}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">vs class of {SAT_AVERAGE.classOf} average ({SAT_AVERAGE.total})</td><td class="px-4 py-2">+{score - SAT_AVERAGE.total}</td></tr>
+        <tr><td class="px-4 py-2 font-semibold">Good score?</td><td class="px-4 py-2">Yes</td></tr>
+      </tbody>
+    </table>
+  </Fragment>
+
+  <h2 id="percentile">1. {score} SAT Percentile</h2>
+  <p>College Board publishes two percentiles. A {score} is the <strong>{ordinal(r.user)}</strong> among <strong>SAT takers</strong> (students from the last three graduating classes who took the SAT) and the <strong>{ordinal(r.natRep)}</strong> among all U.S. 11th and 12th graders (nationally representative). Use the SAT-taker figure for college planning.</p>
+
+  <h2 id="good">2. Is {score} a Good SAT Score?</h2>
+  <p>{good}</p>
+
+  <h2 id="sections">3. What Section Scores Make a {score}?</h2>
+  <p>Any pair of section scores that adds up to {score}. Typical splits:</p>
+  <table>
+    <thead><tr><th>Reading and Writing</th><th>Math</th><th>Total</th></tr></thead>
+    <tbody>{splits.map(([a, b]) => <tr><td>{a}</td><td>{b}</td><td>{score}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="nearby">4. Percentiles Near {score}</h2>
+  <table>
+    <thead><tr><th>SAT score</th><th>SAT takers</th><th>Nationally</th></tr></thead>
+    <tbody>{neighbours.map((s) => <tr><td>{s === score ? <strong>{s}</strong> : s}</td><td>{ordinal(totalPercentile(s).user)}</td><td>{ordinal(totalPercentile(s).natRep)}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="colleges">5. What Colleges Can You Get Into With a {score}?</h2>
+  <p>{colleges} Check each college's middle-50% SAT range in its Common Data Set; being at or above the 75th-percentile figure makes the score a strength.</p>
+</ArticleLayout>
