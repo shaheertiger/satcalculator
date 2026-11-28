@@ -20,7 +20,8 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const LIVE_SITEMAP = `https://${HOST}/sitemap-0.xml`;
 const DIST = path.resolve('dist');
 
-const day = (s) => (s ? s.slice(0, 10) : '');
+// Normalise lastmod to a full ISO timestamp so same-day edits (timestamped lastmod) are detected.
+const day = (s) => (s ? new Date(s).toISOString() : '');
 
 function parseSitemap(xml) {
   const map = new Map();

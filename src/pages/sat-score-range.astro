@@ -1,53 +1,66 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SATCalculator from '../components/SATCalculator';
+import PageSources from '../components/PageSources.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import {
+  SAT_TOTAL_PERCENTILES,
+  SAT_SECTION_PERCENTILES,
+  SAT_AVERAGE,
+  SAT_BENCHMARKS,
+  SAT_PERCENTILE_SOURCE,
+  totalPercentile,
+  scoreForUserPercentile,
+  ordinal,
+} from '../data/sat';
 
-const pageTitle = "SAT Score Range Explained (2026) - 400 to 1600 Scale & What's Good";
-const pageDescription = "Understand the SAT score range: the 400-1600 total scale, 200-800 section scores, what counts as a good SAT score range, and how your score compares by percentile and college tier.";
-const pageKeywords = "SAT score range, SAT scores range, good SAT score range, SAT score range 2026, SAT scores range 2026, what is the SAT score range, SAT section score range, SAT total score range";
+const UPDATED = '2026-11-28';
+const p1200 = totalPercentile(1200);
+const p1400 = totalPercentile(1400);
+const p1010 = totalPercentile(1010);
 
-const breadcrumbs = [
-  { name: "SAT Score Range", item: "/sat-score-range" }
+const pageTitle = 'SAT Scores and Score Range 2026: Percentiles and Averages';
+const pageDescription = `SAT scores range from 400 to 1600. The class of 2026 averaged ${SAT_AVERAGE.total}; a 1200 is the ${ordinal(p1200.user)} percentile of SAT takers. Full table for every score.`;
+const pageKeywords = 'SAT scores, SAT score range, SAT scores range, SAT scores 2026, SAT score percentiles, average SAT score, SAT section score range';
+
+const breadcrumbs = [{ name: 'SAT Score Range', item: '/sat-score-range/' }];
+
+const keyScores = [1600, 1550, 1500, 1450, 1400, 1350, 1300, 1250, 1200, 1150, 1100, 1050, 1000, 900, 800];
+const middle50Low = scoreForUserPercentile(25);
+const middle50High = scoreForUserPercentile(75);
+const reverseTargets = [99, 95, 90, 75, 50, 25];
+
+const faqs = [
+  {
+    q: 'What is the SAT score range?',
+    a: `SAT scores range from 400 to 1600. The total is the sum of two section scores, Reading and Writing and Math, each scored from 200 to 800 in 10-point steps.`,
+  },
+  {
+    q: 'What is the average SAT score?',
+    a: `The average total SAT score for the class of ${SAT_AVERAGE.classOf} was ${SAT_AVERAGE.total} (Reading and Writing ${SAT_AVERAGE.rw}, Math ${SAT_AVERAGE.math}), across ${SAT_AVERAGE.testTakers.toLocaleString('en-US')} test takers.`,
+  },
+  {
+    q: 'What percentile is a 1400 SAT score?',
+    a: `A 1400 is the ${ordinal(p1400.user)} percentile among SAT takers and the ${ordinal(p1400.natRep)} percentile nationally, according to College Board's current percentile tables.`,
+  },
+  {
+    q: 'What SAT score is the 50th percentile?',
+    a: `About ${p1010.score}: a ${p1010.score} is the ${ordinal(p1010.natRep)} percentile nationally and the ${ordinal(p1010.user)} among SAT takers.`,
+  },
+  {
+    q: 'What SAT score range do most students get?',
+    a: `The middle half of SAT takers score from about ${middle50Low.score} (${ordinal(middle50Low.user)} percentile) to ${middle50High.score} (${ordinal(middle50High.user)} percentile).`,
+  },
 ];
 
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the SAT score range?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The SAT total score ranges from 400 to 1600. It is the sum of two sections — Reading & Writing and Math — each scored on a range of 200 to 800. The lowest possible score is 400 and the highest (perfect) score is 1600."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a good SAT score range?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A good SAT score range is generally 1200-1600. A score of 1200-1350 is above average and competitive for many state universities, 1350-1500 is strong for selective colleges, and 1500-1600 is excellent and competitive for the most selective schools. The national average is about 1050."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the SAT section score range?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each SAT section — Reading & Writing and Math — is scored from 200 to 800 in 10-point increments. The two section scores add together to produce your total score of 400 to 1600."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What SAT score range do most students fall in?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The middle 50% of test-takers score roughly between 900 and 1200. About half of all students score within about 150 points of the 1050 national average, so scores in the 900-1200 band are the most common."
-      }
-    }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+
+const th = 'px-4 py-3 text-left';
+const td = 'px-4 py-2';
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} breadcrumbs={breadcrumbs}>
@@ -55,7 +68,6 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <ol class="flex items-center gap-2 text-xs text-slate-400">
         <li><a href="/" class="hover:text-indigo-600 transition-colors">Home</a></li>
@@ -64,17 +76,30 @@ const faqSchema = {
       </ol>
     </nav>
 
-    <!-- Hero -->
-    <div class="text-center mb-10">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading mb-4">
-        SAT Score Range Explained
+    <div class="max-w-3xl mx-auto mb-8">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight font-heading mb-4 text-center">
+        SAT Scores: Score Range, Percentiles and Averages (2026)
       </h1>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-        The SAT is scored on a <strong>400–1600</strong> scale, built from two <strong>200–800</strong> sections. Here's what the full range means, what counts as a good range, and where your score lands.
+      <p class="text-lg text-slate-700">
+        <strong>SAT scores range from 400 to 1600</strong>, made of two 200–800 sections. The average for the class of {SAT_AVERAGE.classOf} was <strong>{SAT_AVERAGE.total}</strong>, and a <strong>1200 is the {ordinal(p1200.user)} percentile</strong> of SAT takers ({ordinal(p1200.natRep)} nationally). Find any score in the table below, or <a href="/" class="text-indigo-600 underline">estimate your SAT score</a> from your correct answers.
       </p>
+
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <caption class="text-left text-xs text-slate-500 pb-2">SAT total score percentiles (College Board, checked 28 Nov 2026)</caption>
+          <thead class="bg-slate-800 text-white">
+            <tr><th class={th}>SAT score</th><th class={th}>Percentile (SAT takers)</th><th class={th}>Percentile (nationally)</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            {keyScores.map((s) => {
+              const r = totalPercentile(s);
+              return <tr><td class={`${td} font-semibold`}>{s}</td><td class={td}>{ordinal(r.user)}</td><td class={td}>{ordinal(r.natRep)}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- Calculator Component -->
     <div class="mb-16">
       <SATCalculator client:load />
     </div>
@@ -82,96 +107,121 @@ const faqSchema = {
     <article class="prose prose-slate max-w-3xl mx-auto">
       <h2>What Is the SAT Score Range?</h2>
       <p>
-        The <strong>total SAT score ranges from 400 to 1600</strong>. That total is simply the sum of your two section scores:
+        The <strong>total SAT score ranges from 400 to 1600</strong>. It is the sum of your two section scores, and every score moves in 10-point steps:
       </p>
-      <ul>
-        <li><strong>Reading &amp; Writing:</strong> 200–800</li>
-        <li><strong>Math:</strong> 200–800</li>
-      </ul>
-      <p>
-        Add the two together and you get a composite between 400 (the lowest possible) and 1600 (a perfect score). Section scores move in 10-point increments, so totals always end in a multiple of 10.
-      </p>
-
-      <h2>SAT Score Range Breakdown</h2>
-      <div class="not-prose overflow-x-auto my-8">
+      <div class="not-prose overflow-x-auto my-6">
         <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
           <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="px-4 py-3 text-left">Score Component</th>
-              <th class="px-4 py-3 text-left">Minimum</th>
-              <th class="px-4 py-3 text-left">Maximum</th>
-              <th class="px-4 py-3 text-left">Increment</th>
-            </tr>
+            <tr><th class={th}>Score</th><th class={th}>Lowest</th><th class={th}>Highest</th><th class={th}>Average (class of {SAT_AVERAGE.classOf})</th></tr>
           </thead>
           <tbody class="divide-y divide-slate-100 border border-slate-200">
-            <tr><td class="px-4 py-3 font-semibold">Reading &amp; Writing</td><td class="px-4 py-3">200</td><td class="px-4 py-3">800</td><td class="px-4 py-3">10 pts</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Math</td><td class="px-4 py-3">200</td><td class="px-4 py-3">800</td><td class="px-4 py-3">10 pts</td></tr>
-            <tr><td class="px-4 py-3 font-semibold text-indigo-700">Total Score</td><td class="px-4 py-3">400</td><td class="px-4 py-3">1600</td><td class="px-4 py-3">10 pts</td></tr>
+            <tr><td class={`${td} font-semibold`}>Reading and Writing</td><td class={td}>200</td><td class={td}>800</td><td class={td}>{SAT_AVERAGE.rw}</td></tr>
+            <tr><td class={`${td} font-semibold`}>Math</td><td class={td}>200</td><td class={td}>800</td><td class={td}>{SAT_AVERAGE.math}</td></tr>
+            <tr><td class={`${td} font-semibold`}>Total SAT score</td><td class={td}>400</td><td class={td}>1600</td><td class={td}>{SAT_AVERAGE.total}</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>What Is a Good SAT Score Range?</h2>
+      <h2>What Are SAT Scores by Percentile? (Full Table, 400–1600)</h2>
       <p>
-        "Good" depends on your college goals, but here is how the 400–1600 range maps to competitiveness. The national average is about <a href="/average-sat-score" class="text-indigo-600 hover:underline">1050</a>, so anything above that is above average.
+        A percentile is the share of students who scored the same as you or lower. College Board publishes two versions: <strong>SAT takers</strong> (students from the last three graduating classes who took the SAT) and <strong>nationally representative</strong> (all U.S. 11th and 12th graders, whether or not they take the SAT). Colleges compare you with other SAT takers, so that column is usually the one to use.
       </p>
-      <div class="not-prose overflow-x-auto my-8">
-        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
-          <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="px-4 py-3 text-left">Score Range</th>
-              <th class="px-4 py-3 text-left">Percentile</th>
-              <th class="px-4 py-3 text-left">What It Means</th>
-            </tr>
+      <div class="not-prose overflow-x-auto my-6 max-h-[36rem] overflow-y-auto border border-slate-200 rounded-lg">
+        <table class="w-full text-sm border-collapse bg-white">
+          <thead class="bg-slate-800 text-white sticky top-0">
+            <tr><th class={th}>SAT score</th><th class={th}>SAT takers</th><th class={th}>Nationally</th></tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 border border-slate-200">
-            <tr class="bg-emerald-50"><td class="px-4 py-3 font-bold text-emerald-800">1500–1600</td><td class="px-4 py-3">99th+</td><td class="px-4 py-3">Excellent — Ivy League / Top 10 range</td></tr>
-            <tr class="bg-blue-50"><td class="px-4 py-3 font-bold text-blue-800">1400–1490</td><td class="px-4 py-3">94th–98th</td><td class="px-4 py-3">Very strong — top-50 universities</td></tr>
-            <tr><td class="px-4 py-3 font-bold text-slate-800">1300–1390</td><td class="px-4 py-3">86th–93rd</td><td class="px-4 py-3">Strong — competitive for many schools</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-bold text-slate-800">1200–1290</td><td class="px-4 py-3">74th–85th</td><td class="px-4 py-3">Above average — solid for state schools</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">1050–1190</td><td class="px-4 py-3">50th–73rd</td><td class="px-4 py-3">Average to above average</td></tr>
-            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">400–1040</td><td class="px-4 py-3">Below 50th</td><td class="px-4 py-3">Below the national average</td></tr>
+          <tbody class="divide-y divide-slate-100">
+            {SAT_TOTAL_PERCENTILES.map((r) => (
+              <tr><td class={`${td} font-semibold`}>{r.score}</td><td class={td}>{ordinal(r.user)}</td><td class={td}>{ordinal(r.natRep)}</td></tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-slate-400">
-        Percentiles reflect the latest College Board data and may vary slightly by year. Look up an exact figure with our <a href="/sat-percentile-calculator" class="text-indigo-600 hover:underline">SAT percentile calculator</a>.
+      <p>
+        For a single score, use the <a href="/sat-percentile-calculator/">SAT percentile calculator</a>.
       </p>
 
-      <h2>What Score Range Do Most Students Fall In?</h2>
+      <h2>What Is a Good SAT Score?</h2>
       <p>
-        Because the SAT distribution clusters around the ~1050 average, the <strong>middle 50% of test-takers score roughly between 900 and 1200</strong>. Scores at the extremes — below 700 or above 1500 — are far less common. This is why even a modest gain near the middle of the range can move your percentile substantially.
+        Any score above the {SAT_AVERAGE.total} average beats most test takers. A <strong>1200</strong> is the {ordinal(p1200.user)} percentile, a <strong>1400</strong> is the {ordinal(p1400.user)}, and <strong>1500+</strong> is the {ordinal(totalPercentile(1500).user)} or higher. Selective colleges look at their own admitted-student ranges, so "good" depends on your list. See <a href="/blog/what-is-a-good-sat-score/">what is a good SAT score</a> for scores by college type.
       </p>
 
-      <h2>Understanding the "Middle 50%" Range for Colleges</h2>
+      <h2>What SAT Score Range Do Most Students Get?</h2>
       <p>
-        Colleges publish their own score ranges, usually as a <strong>middle-50% range</strong> (the 25th to 75th percentile of admitted students). If a school's range is 1350–1500, it means 25% of admits scored below 1350 and 25% scored above 1500. To be competitive, aim for at or above the 75th-percentile figure of your target schools. For a deeper breakdown by college tier, see <a href="/blog/what-is-a-good-sat-score" class="text-indigo-600 hover:underline">what is a good SAT score</a>.
+        The middle half of SAT takers score between about <strong>{middle50Low.score} and {middle50High.score}</strong> (the {ordinal(middle50Low.user)} to {ordinal(middle50High.user)} percentiles). Scores cluster around the middle of the scale. That's why a 50-point gain around 1000–1200 moves your percentile much more than the same gain above 1450.
       </p>
 
-      <h2>How Your Raw Score Becomes a Scaled Score in This Range</h2>
+      <h2>What Is the Average SAT Score?</h2>
       <p>
-        You don't earn points directly on the 400–1600 scale — you answer questions, and College Board converts your <strong>raw score</strong> (number correct) into a <strong>scaled score</strong> within the range using equating and Item Response Theory. On the adaptive Digital SAT, your Module 1 performance also affects your scoring ceiling. To see where your practice results land in the range, run them through our <a href="/sat-score-calculator" class="text-indigo-600 hover:underline">SAT score calculator</a>, or read <a href="/how-to-calculate-sat-score" class="text-indigo-600 hover:underline">how to calculate your SAT score</a>.
+        The class of {SAT_AVERAGE.classOf} averaged <strong>{SAT_AVERAGE.total}</strong>: {SAT_AVERAGE.rw} in Reading and Writing and {SAT_AVERAGE.math} in Math, across {SAT_AVERAGE.testTakers.toLocaleString('en-US')} students. The class of {SAT_AVERAGE.prior.classOf} averaged {SAT_AVERAGE.prior.total}. More on the <a href="/average-sat-score/">average SAT score</a>.
       </p>
+
+      <h2>What Are the SAT Section Score Percentiles?</h2>
+      <p>
+        Each section is scored from 200 to 800. College Board's college-readiness benchmarks are <strong>{SAT_BENCHMARKS.rw} in Reading and Writing</strong> and <strong>{SAT_BENCHMARKS.math} in Math</strong>. The table shows section percentiles among SAT takers:
+      </p>
+      <div class="not-prose overflow-x-auto my-6 max-h-[30rem] overflow-y-auto border border-slate-200 rounded-lg">
+        <table class="w-full text-sm border-collapse bg-white">
+          <thead class="bg-slate-800 text-white sticky top-0">
+            <tr><th class={th}>Section score</th><th class={th}>Reading and Writing</th><th class={th}>Math</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {SAT_SECTION_PERCENTILES.map((r) => (
+              <tr><td class={`${td} font-semibold`}>{r.score}</td><td class={td}>{ordinal(r.rwUser)}</td><td class={td}>{ordinal(r.mathUser)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How Are SAT Scores Calculated?</h2>
+      <p>
+        You answer questions; College Board converts the number you got right in each section into a 200–800 scaled score. The digital SAT is adaptive: how you do in the first module of each section decides whether the second module is easier or harder, and harder questions count for more. College Board doesn't publish the exact conversion, so any raw-to-scaled calculator (including ours) is an estimate. See <a href="/how-to-calculate-sat-score/">how to calculate your SAT score</a>, or use the <a href="/">SAT score calculator</a>.
+      </p>
+
+      <h2>What SAT Score Do You Need for a Given Percentile?</h2>
+      <div class="not-prose overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+          <thead class="bg-slate-800 text-white">
+            <tr><th class={th}>To reach this percentile (SAT takers)</th><th class={th}>Lowest SAT score</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 border border-slate-200">
+            {reverseTargets.map((p) => {
+              const r = scoreForUserPercentile(p);
+              return <tr><td class={`${td} font-semibold`}>{ordinal(String(p))}</td><td class={td}>{r.score} ({ordinal(r.user)})</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="not-prose space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the SAT score range?</h3>
-          <p class="text-slate-600 text-sm">The SAT total score ranges from 400 to 1600. It's the sum of two sections — Reading &amp; Writing and Math — each scored from 200 to 800. The lowest possible total is 400 and a perfect score is 1600.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is a good SAT score range?</h3>
-          <p class="text-slate-600 text-sm">Generally 1200–1600. A 1200–1350 is above average and competitive for many state universities, 1350–1500 is strong for selective colleges, and 1500–1600 is excellent for the most selective schools. The national average is about 1050.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What is the SAT section score range?</h3>
-          <p class="text-slate-600 text-sm">Each section — Reading &amp; Writing and Math — is scored from 200 to 800 in 10-point increments. The two section scores add together to produce your 400–1600 total.</p>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-6">
-          <h3 class="font-bold text-slate-900 mb-2">What SAT score range do most students fall in?</h3>
-          <p class="text-slate-600 text-sm">The middle 50% of test-takers score roughly between 900 and 1200. About half of all students score within about 150 points of the 1050 national average, making the 900–1200 band the most common.</p>
-        </div>
+        {faqs.map((f) => (
+          <div class="bg-white border border-slate-200 rounded-xl p-6">
+            <h3 class="font-bold text-slate-900 mb-2">{f.q}</h3>
+            <p class="text-slate-600 text-sm">{f.a}</p>
+          </div>
+        ))}
       </div>
+
+      <RelatedLinks
+        links={[
+          { href: '/', text: 'SAT score calculator (digital SAT)' },
+          { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+          { href: '/blog/what-is-a-good-sat-score/', text: 'What is a good SAT score in 2026?' },
+          { href: '/average-sat-score/', text: `Average SAT score: ${SAT_AVERAGE.total}` },
+          { href: '/how-many-questions-can-you-miss-on-the-sat/', text: 'How many questions can you miss on the SAT?' },
+          { href: '/highest-sat-score/', text: 'Highest SAT score: 1600' },
+          { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+          { href: '/sat-math-score-calculator/', text: 'SAT Math score calculator (200–800)' },
+        ]}
+      />
+
+      <PageSources
+        updated={UPDATED}
+        sources={[SAT_PERCENTILE_SOURCE, SAT_AVERAGE.source]}
+        note="Percentiles are College Board's published figures. Score estimates from the calculator are estimates."
+      />
     </article>
   </main>
 </Layout>

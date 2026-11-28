@@ -4,7 +4,8 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 
-// Real per-page lastmod: the date each page's content last changed (see the file's _comment).
+// Real per-page lastmod: when each page's content last changed (YYYY-MM-DD, or a UTC timestamp
+// YYYY-MM-DDTHH:MM:SSZ when a page changes twice in one day). See the file's _comment.
 const pageLastmod = JSON.parse(fs.readFileSync('./src/data/page-lastmod.json', 'utf8'));
 
 export default defineConfig({
@@ -21,7 +22,7 @@ export default defineConfig({
         if (!lastmod) {
           throw new Error(`src/data/page-lastmod.json has no date for ${path}. Add the date its content last changed.`);
         }
-        item.lastmod = new Date(`${lastmod}T00:00:00Z`).toISOString();
+        item.lastmod = new Date(lastmod.includes('T') ? lastmod : `${lastmod}T00:00:00Z`).toISOString();
         if (item.url === 'https://satcalculator.co/') {
           item.changefreq = 'daily';
           item.priority = 1.0;
