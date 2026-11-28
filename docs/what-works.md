@@ -75,6 +75,11 @@ Rule: a cluster's first 8 pages with 0 Bing impressions after 14 days means stop
 | 2026-11-28 | /psat-calculator-policy/ | PSAT | psat calculator policy (118 impressions at #5.0) | 2026-12-12 |
 | 2026-11-28 | /national-merit-cutoff-by-state/ | PSAT | national merit cutoff by state | 2026-12-12 |
 | 2026-11-28 | /highest-psat-score/ | PSAT | highest psat score | 2026-12-12 |
+| 2026-11-28 | /sat-percentile-calculator/ (hub rebuilt) | Percentiles | sat percentile calculator (1,264 Google impressions at #16) | 2026-12-26 (Google: 4-week window) |
+| 2026-11-28 | /what-percentile-is-a-1400-sat/ | Percentiles | 1400 sat percentile | 2026-12-12 |
+| 2026-11-28 | /what-percentile-is-a-1500-sat/ | Percentiles | 1500 sat percentile | 2026-12-12 |
+
+Per-score decision (2026-11-28): 1000–1550 are H2s on the hub. Only 1400 and 1500 have their own pages; the others get pages only if these two earn Bing impressions within 7 days (playbook rule 5: no per-variant pages without evidence).
 
 ## Weekly log
 
