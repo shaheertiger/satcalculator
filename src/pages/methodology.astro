@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SAT_PERCENTILE_SOURCE, SAT_AVERAGE, CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE } from '../data/sat';
+import { PSAT_PERCENTILE_SOURCE, PSAT_SCORES_SOURCE, PSAT_GUIDE_SOURCE, NMSF_SOURCE } from '../data/psat';
+import { FEES_SOURCES, SEND_SCORES_SOURCES } from '../data/fees';
+
+const sources = [SAT_PERCENTILE_SOURCE, SAT_AVERAGE.source, PSAT_PERCENTILE_SOURCE, PSAT_SCORES_SOURCE, PSAT_GUIDE_SOURCE, CALCULATOR_POLICY_SOURCE, DESMOS_TEST_PDF_SOURCE, ...FEES_SOURCES, ...SEND_SCORES_SOURCES, NMSF_SOURCE];
+const changelog = [
+  ['28 Nov 2026', 'Percentiles on every page now come from College Board\'s current SAT and PSAT/NMSQT percentile tables, and averages from the class of 2026 annual report (1045). The calculator\'s percentile uses the official tables instead of a fitted curve.'],
+  ['28 Nov 2026', 'Added the "How accurate is this?" explanation, the benchmark check (480 / 530) and this methodology page.'],
+  ['28 Nov 2026', 'New guides: SAT cost, the PSAT cluster, National Merit cutoffs, percentile pages, how-tos. Each cites its sources with the date checked.'],
+  ['28 Nov 2026', 'The site was restored after an unrelated rebuild had replaced it from 16 to 28 Nov 2026.'],
+];
+---
+
+<Layout title="Methodology: How Our SAT Score Estimates Are Calculated" description="How satcalculator.co estimates SAT scores from correct answers, where the percentiles and averages come from (College Board, with dates), what isn't official, and a change log." breadcrumbs={[{ name: 'Methodology', item: '/methodology/' }]}>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <article class="prose prose-slate prose-a:text-indigo-600">
+      <p class="not-prose text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">Methodology</p>
+      <h1>How Our SAT Score Estimates Are Calculated</h1>
+      <p class="lead">The <a href="/">SAT score calculator</a> estimates a digital SAT score from the number of questions you got right. This page says exactly how it does that, where every published number on the site comes from, and what is <em>not</em> official.</p>
+
+      <h2 id="estimate">1. How the score estimate works</h2>
+      <ol>
+        <li><strong>Inputs:</strong> correct answers in Reading and Writing Modules 1 and 2 (27 questions each, 54 total) and Math Modules 1 and 2 (22 each, 44 total), plus whether each second module was easier or harder.</li>
+        <li><strong>Conversion:</strong> section score = 200 + correct answers × (600 ÷ questions in the section), rounded to the nearest 10 and kept between 200 and 800.</li>
+        <li><strong>Module adjustment:</strong> × 1.05 if the second module was the harder one. If it was the easier one and Module 1 was above 70% correct, × 0.85. With "auto-detect", no adjustment is applied.</li>
+        <li><strong>Range:</strong> each section shows a band from 40 points below to 30 points above the estimate; the total range adds the two.</li>
+        <li><strong>Total:</strong> Reading and Writing + Math, 400–1600.</li>
+      </ol>
+      <p><strong>Limits.</strong> College Board scores the digital SAT with Item Response Theory and does not publish how correct answers convert to scores. This model is a simple approximation, not a reproduction of College Board's method, and it is not calibrated against official conversion tables because none are published. Choosing a Bluebook practice test number does not change the result. The most reliable estimate is a full <strong>Bluebook practice test</strong>, which College Board scores itself.</p>
+
+      <h2 id="percentiles">2. Where the percentiles come from</h2>
+      <p>SAT percentiles (total and section) are copied programmatically from College Board's <a href={SAT_PERCENTILE_SOURCE.url} rel="nofollow noopener">SAT percentile page</a> and checked against a second extraction. PSAT percentiles come from the <a href={PSAT_PERCENTILE_SOURCE.url} rel="nofollow noopener">PSAT/NMSQT percentile page</a>. Both were checked on 28 Nov 2026; College Board's pages show no edition year. "SAT takers" (user) percentiles cover students from the past three graduating classes; "nationally representative" percentiles are weighted to all U.S. 11th and 12th graders (10th and 11th for the PSAT).</p>
+
+      <h2 id="averages">3. Averages and score bands</h2>
+      <p>The average (1045 total; 528 Reading and Writing; 517 Math; 1,954,833 test takers), the 1600 count (691 students) and the score bands come from College Board's <a href={SAT_AVERAGE.source.url} rel="nofollow noopener">2026 SAT Suite Annual Report (Total Group)</a>.</p>
+
+      <h2 id="estimates">4. What is an estimate</h2>
+      <ul>
+        <li>Every score from the calculators.</li>
+        <li>"How many questions can you miss" figures. They assume the harder second module and split misses by question count.</li>
+        <li>The illustrative distribution curve on the calculator.</li>
+      </ul>
+
+      <h2 id="unofficial">5. What is not from College Board</h2>
+      <p>National Merit Semifinalist cutoffs by state come from <a href={NMSF_SOURCE.url} rel="nofollow noopener">Compass Education Group's compilation</a>. NMSC notifies schools but doesn't publish a public list. Program counts and the timeline come from College Board's PSAT/NMSQT Student Guide.</p>
+
+      <h2 id="sources">6. All sources</h2>
+      <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a> (checked {s.checked})</li>)}</ul>
+
+      <h2 id="changelog">7. Change log</h2>
+      <ul>{changelog.map(([d, x]) => <li><strong>{d}:</strong> {x}</li>)}</ul>
+
+      <p>satcalculator.co is independent and not affiliated with College Board or National Merit Scholarship Corporation. Found an error? <a href="/contact/">Tell us</a>.</p>
+    </article>
+  </main>
+</Layout>

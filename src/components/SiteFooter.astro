@@ -1,0 +1,46 @@
+---
+// Site-wide footer: real "Last updated" date (from page-lastmod.json), key links, and the
+// not-affiliated / advertising disclosures. Rendered by Layout on every page.
+import lastmod from '../data/page-lastmod.json';
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const raw = (lastmod as Record<string, string>)[path];
+const updated = raw ? new Date(raw.includes('T') ? raw : `${raw}T00:00:00Z`) : null;
+const fmt = updated?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const cols = [
+  { title: 'Calculators', links: [
+    ['/', 'SAT score calculator'], ['/sat-percentile-calculator/', 'SAT percentile calculator'], ['/psat-score-calculator/', 'PSAT score calculator'],
+    ['/sat-practice-test-score-calculator/', 'Practice test score calculator'], ['/sat-superscore-calculator/', 'SAT superscore calculator'], ['/sat-act-score-converter/', 'SAT to ACT converter'],
+  ] },
+  { title: 'SAT scores', links: [
+    ['/sat-score-range/', 'SAT score range'], ['/blog/what-is-a-good-sat-score/', 'What is a good SAT score?'], ['/average-sat-score/', 'Average SAT score'],
+    ['/highest-sat-score/', 'Highest SAT score'], ['/how-many-questions-can-you-miss-on-the-sat/', 'Questions you can miss'], ['/how-much-does-the-sat-cost/', 'SAT cost'],
+  ] },
+  { title: 'PSAT and calculators', links: [
+    ['/psat-percentiles/', 'PSAT percentiles'], ['/national-merit-cutoff-by-state/', 'National Merit cutoffs'], ['/sat-approved-calculators/', 'SAT approved calculators'],
+    ['/desmos-calculator-sat/', 'Desmos on the SAT'], ['/how-to-send-sat-scores/', 'How to send SAT scores'],
+  ] },
+  { title: 'About', links: [
+    ['/methodology/', 'Methodology and sources'], ['/about/', 'About'], ['/contact/', 'Contact'],
+    ['/privacy-policy/', 'Privacy policy'], ['/terms-of-service/', 'Terms of service'], ['/disclaimer/', 'Disclaimer'],
+  ] },
+];
+---
+<footer class="bg-slate-50 border-t border-slate-200 mt-12 py-10 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {fmt && <p class="text-slate-500 mb-6">Last updated <time datetime={updated!.toISOString().slice(0, 10)}>{fmt}</time> · <a href="/methodology/" class="text-indigo-600 hover:underline">Sources and methodology</a></p>}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <p class="font-bold text-slate-800 mb-2 text-xs uppercase tracking-widest">{c.title}</p>
+          <ul class="space-y-1.5">{c.links.map(([href, text]) => <li><a href={href} class="text-slate-600 hover:text-indigo-600">{text}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <p class="mt-8 text-xs text-slate-500">
+      <strong>Not affiliated with College Board.</strong> satcalculator.co is an independent site. SAT®, PSAT/NMSQT® and Bluebook™ are trademarks of College Board; National Merit® is a mark of National Merit Scholarship Corporation. Score estimates are estimates; percentiles and fees come from College Board's published pages, cited with dates.
+    </p>
+    <p class="mt-2 text-xs text-slate-400">Advertising disclosure: this free site is supported by advertising (Google AdSense) and uses analytics cookies. See the <a href="/privacy-policy/" class="underline">privacy policy</a>. © {new Date().getFullYear()} satcalculator.co</p>
+  </div>
+</footer>

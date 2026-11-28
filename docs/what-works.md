@@ -92,6 +92,19 @@ Skipped on purpose (playbook rule 5, one page per topic):
 
 Per-score decision (2026-11-28): 1000–1550 are H2s on the hub. Only 1400 and 1500 have their own pages; the others get pages only if these two earn Bing impressions within 7 days (playbook rule 5: no per-variant pages without evidence).
 
+## Phase 5B: homepage (2026-11-29). Don't change the homepage title before 2026-12-27.
+
+| URL | Old title | New title |
+|---|---|---|
+| / | SAT Score Calculator - Free Digital SAT Score Calculator 2026 | SAT Score Calculator 2026 (Digital SAT): Score, Range + Percentile |
+
+H1: "SAT Score Calculator (Digital SAT, 2026)". The first sentence is the brief's. Removed the false "official Bluebook curves" and "most accurate" claims. Added:
+- an honest "How accurate is this?" box and a benchmark check under the result;
+- five answer-first H2s and a correct-answers-to-section-score table (method stated);
+- links to the 8 strongest pages.
+
+Google: measure in a 4–8 week window from merge.
+
 ## Weekly log
 
 ### Week of 2026-11-30
