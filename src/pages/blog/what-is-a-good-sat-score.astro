@@ -1,8 +1,29 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageSources from '../../components/PageSources.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { SAT_AVERAGE, SAT_PERCENTILE_SOURCE, totalPercentile, ordinal } from '../../data/sat';
 
-const pageTitle = "What Is a Good SAT Score in 2026? Score Ranges, Percentiles & College Benchmarks";
-const pageDescription = "What is a good SAT score in 2026? Learn the average SAT score, percentile benchmarks, good SAT scores by college tier (Ivy League, Top 50, State Schools), and what score YOU need. Updated for the Digital SAT.";
+const chartRows: Array<[number, string, string]> = [
+  [1600, 'Perfect score', 'text-emerald-600 font-bold'],
+  [1550, 'Elite: Ivy League competitive', 'text-emerald-600 font-bold'],
+  [1500, 'Exceptional: top-20 school range', 'text-emerald-600'],
+  [1450, 'Highly competitive', 'text-blue-600'],
+  [1400, 'Excellent: strong for top-50 schools', 'text-blue-600'],
+  [1350, 'Very competitive', 'text-blue-600'],
+  [1300, 'Competitive for many schools', 'text-indigo-600'],
+  [1250, 'Good: solid for state universities', 'text-indigo-600'],
+  [1200, 'Good: above most test takers', 'text-indigo-600'],
+  [1150, 'Above average', 'text-slate-600'],
+  [1100, 'Above average', 'text-slate-600'],
+  [1050, 'About average', 'text-slate-500'],
+  [1000, 'Below average', 'text-slate-500'],
+  [950, 'Below average', 'text-slate-500'],
+  [900, 'Well below average', 'text-slate-500'],
+];
+
+const pageTitle = "What Is a Good SAT Score in 2026? (1200 = 75th Percentile)";
+const pageDescription = "A good SAT score in 2026 is 1200 or higher, the 75th percentile of SAT takers. The class of 2026 averaged 1045. Percentiles and scores by college tier.";
 const pageKeywords = "what is a good SAT score, good SAT score 2026, average SAT score, SAT score range, good SAT score for college, SAT percentile chart, SAT score for Ivy League, Digital SAT good score, SAT score benchmarks, what SAT score do I need";
 
 const articleSchema = {
@@ -38,7 +59,7 @@ const faqSchema = {
       "name": "What is a good SAT score in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A good SAT score in 2026 is generally anything above the national average of approximately 1050. A score of 1200+ (75th percentile) is competitive for most state schools, 1400+ (95th percentile) is strong for highly selective colleges, and 1500+ (99th percentile) is competitive for Ivy League and top-20 universities."
+        "text": "A good SAT score in 2026 is about 1200 or higher, the 75th percentile of SAT takers. The class of 2026 averaged 1045. A 1400 is the 93rd percentile and is strong for highly selective colleges; 1500+ (97th percentile and up) is competitive for the Ivy League and top-20 universities."
       }
     },
     {
@@ -46,7 +67,7 @@ const faqSchema = {
       "name": "What is the average SAT score in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The average SAT score for the 2025-2026 testing cycle is approximately 1050 out of 1600. This breaks down to roughly 530 in Reading & Writing and 520 in Math. The Digital SAT format has kept this average relatively stable compared to the old paper test."
+        "text": "The average SAT score for the class of 2026 was 1045 out of 1600: 528 in Reading and Writing and 517 in Math, across 1,954,833 test takers (College Board annual report). The class of 2025 averaged 1029."
       }
     },
     {
@@ -62,7 +83,7 @@ const faqSchema = {
       "name": "Is 1200 a good SAT score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 1200 is a good SAT score. It places you in approximately the 74th-76th percentile, meaning you scored higher than about 75% of all test-takers. A 1200 is competitive for many state flagship universities, large public colleges, and several private institutions. However, it may fall below the typical range for highly selective schools."
+        "text": "Yes, 1200 is a good SAT score. It is the 75th percentile of SAT takers (81st nationally): 75% of test takers scored the same or lower. A 1200 is competitive for many state flagship universities, large public colleges, and several private institutions. However, it may fall below the typical range for highly selective schools."
       }
     },
     {
@@ -70,7 +91,7 @@ const faqSchema = {
       "name": "Is 1400 a good SAT score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 1400 is an excellent SAT score. It places you in approximately the 95th percentile, meaning you scored higher than 95% of all test-takers. A 1400 is competitive for most colleges in the country, including many top-50 universities and selective liberal arts colleges."
+        "text": "Yes, 1400 is an excellent SAT score. It is the 93rd percentile of SAT takers (97th nationally): 93% of test takers scored the same or lower. A 1400 is competitive for most colleges in the country, including many top-50 universities and selective liberal arts colleges."
       }
     },
     {
@@ -131,13 +152,25 @@ const faqSchema = {
     <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <header class="mb-10">
         <h1 class="text-3xl sm:text-4xl font-black text-slate-900 font-heading mb-4 leading-tight">
-          What Is a Good SAT Score in 2026? Score Ranges, Percentiles &amp; College Benchmarks
+          What Is a Good SAT Score in 2026?
         </h1>
         <p class="text-lg text-slate-600 leading-relaxed">
-          Whether you just got your Digital SAT scores back or you are still prepping, the first question on every student's mind is the same: <strong>"Is my score good enough?"</strong> This guide breaks down exactly what a good SAT score looks like in 2026 — by national percentile, by college tier, and by scholarship eligibility.
+          <strong>A good SAT score in 2026 is about 1200 or higher</strong>, which is the {ordinal(totalPercentile(1200).user)} percentile of SAT takers. The class of {SAT_AVERAGE.classOf} averaged <strong>{SAT_AVERAGE.total}</strong>, so anything above that beats most test takers. A <strong>1400</strong> is the {ordinal(totalPercentile(1400).user)} percentile and <strong>1500</strong> the {ordinal(totalPercentile(1500).user)}. Got practice results? <a href="/" class="text-indigo-600 underline">Estimate your SAT score</a> first.
         </p>
+        <div class="not-prose overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+            <thead class="bg-slate-800 text-white">
+              <tr><th class="px-4 py-3 text-left">SAT score</th><th class="px-4 py-3 text-left">Percentile (SAT takers)</th><th class="px-4 py-3 text-left">Is it good?</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 border border-slate-200">
+              {[[1500, 'Exceptional'], [1400, 'Excellent'], [1300, 'Very good'], [1200, 'Good'], [1100, 'Above average'], [1050, 'About average'], [1000, 'Below average']].map(([s, label]) => (
+                <tr><td class="px-4 py-2 font-semibold">{s}</td><td class="px-4 py-2">{ordinal(totalPercentile(Number(s)).user)}</td><td class="px-4 py-2">{label}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <div class="flex items-center gap-4 mt-4 text-xs text-slate-400">
-          <time datetime="2026-03-05">Updated March 2026</time>
+          <time datetime="2026-11-28">Updated 28 Nov 2026</time>
           <span>15 min read</span>
         </div>
       </header>
@@ -150,7 +183,7 @@ const faqSchema = {
           <ol class="space-y-2 text-sm text-indigo-600">
             <li><a href="#quick-answer" class="hover:underline">1. The Quick Answer: What Is a Good SAT Score?</a></li>
             <li><a href="#average-sat-score" class="hover:underline">2. Average SAT Score in 2026</a></li>
-            <li><a href="#percentile-chart" class="hover:underline">3. SAT Score Percentile Chart (2025-2026)</a></li>
+            <li><a href="#percentile-chart" class="hover:underline">3. SAT Score Percentile Chart</a></li>
             <li><a href="#good-score-by-college-tier" class="hover:underline">4. Good SAT Score by College Tier</a></li>
             <li><a href="#ivy-league" class="hover:underline">5. What SAT Score Do You Need for the Ivy League?</a></li>
             <li><a href="#top-50" class="hover:underline">6. Good SAT Scores for Top 50 Universities</a></li>
@@ -175,22 +208,22 @@ const faqSchema = {
           <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-5">
             <div class="text-2xl font-black text-emerald-700 mb-1">1500+</div>
             <div class="text-sm font-bold text-emerald-800 mb-1">Exceptional</div>
-            <p class="text-xs text-emerald-600">99th percentile. Competitive for Ivy League, Stanford, MIT, and all top-20 universities.</p>
+            <p class="text-xs text-emerald-600">97th percentile or higher among SAT takers. Competitive for Ivy League, Stanford, MIT, and all top-20 universities.</p>
           </div>
           <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
             <div class="text-2xl font-black text-blue-700 mb-1">1400–1490</div>
             <div class="text-sm font-bold text-blue-800 mb-1">Excellent</div>
-            <p class="text-xs text-blue-600">95th–98th percentile. Strong for top-50 schools, selective liberal arts colleges, and most merit scholarships.</p>
+            <p class="text-xs text-blue-600">93rd–97th percentile. Strong for top-50 schools, selective liberal arts colleges, and most merit scholarships.</p>
           </div>
           <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-5">
             <div class="text-2xl font-black text-indigo-700 mb-1">1200–1390</div>
             <div class="text-sm font-bold text-indigo-800 mb-1">Good to Very Good</div>
-            <p class="text-xs text-indigo-600">74th–94th percentile. Competitive for state flagships, large public universities, and many private colleges.</p>
+            <p class="text-xs text-indigo-600">75th–92nd percentile. Competitive for state flagships, large public universities, and many private colleges.</p>
           </div>
           <div class="bg-slate-100 border border-slate-200 rounded-xl p-5">
             <div class="text-2xl font-black text-slate-700 mb-1">1050–1190</div>
             <div class="text-sm font-bold text-slate-800 mb-1">Average to Above Average</div>
-            <p class="text-xs text-slate-600">50th–73rd percentile. At or above the national average, suitable for many colleges with open or moderate admissions.</p>
+            <p class="text-xs text-slate-600">55th–74th percentile. At or above the 1045 national average, suitable for many colleges with open or moderate admissions.</p>
           </div>
         </div>
 
@@ -202,24 +235,24 @@ const faqSchema = {
         <h2 class="text-2xl font-bold text-slate-800 font-heading !mt-12 !mb-4" id="average-sat-score">2. What Is the Average SAT Score in 2026?</h2>
 
         <p>
-          The national average SAT score for the 2025–2026 testing year is approximately <strong>1050 out of 1600</strong>. This composite score breaks down roughly as:
+          The average SAT score for the class of {SAT_AVERAGE.classOf} was <strong>{SAT_AVERAGE.total} out of 1600</strong>, across {SAT_AVERAGE.testTakers.toLocaleString('en-US')} test takers (College Board annual report). It breaks down as:
         </p>
 
         <ul>
-          <li><strong>Reading &amp; Writing:</strong> ~530 (out of 800)</li>
-          <li><strong>Math:</strong> ~520 (out of 800)</li>
+          <li><strong>Reading and Writing:</strong> {SAT_AVERAGE.rw} (out of 800)</li>
+          <li><strong>Math:</strong> {SAT_AVERAGE.math} (out of 800)</li>
         </ul>
 
         <p>
-          This average has remained remarkably stable since the transition to the Digital SAT format. The College Board uses a process called <strong>equating</strong> to ensure that scores from different test dates are comparable — so a 1050 in March 2026 means the same thing as a 1050 in October 2025.
+          The class of {SAT_AVERAGE.prior.classOf} averaged {SAT_AVERAGE.prior.total}. The College Board uses a process called <strong>equating</strong> to ensure that scores from different test dates are comparable — so a 1050 in March 2026 means the same thing as a 1050 in October 2025.
         </p>
 
         <p>
-          If your score is above 1050, you have already outperformed more than half of all test-takers nationwide. But for most students applying to selective colleges, "average" is not "good enough." Let's dig into the percentiles to understand where you really stand.
+          If your score is above {SAT_AVERAGE.total}, you have beaten more than half of SAT takers. But for most students applying to selective colleges, "average" is not "good enough." Let's dig into the percentiles to understand where you really stand.
         </p>
 
         <!-- Section 3: Percentile Chart -->
-        <h2 class="text-2xl font-bold text-slate-800 font-heading !mt-12 !mb-4" id="percentile-chart">3. SAT Score Percentile Chart (2025–2026 Estimates)</h2>
+        <h2 class="text-2xl font-bold text-slate-800 font-heading !mt-12 !mb-4" id="percentile-chart">3. SAT Score Percentile Chart (College Board, 2026)</h2>
 
         <p>
           Your <strong>SAT percentile</strong> tells you what percentage of test-takers scored lower than you. It is the single most useful metric for understanding how competitive your score really is. Use our <a href="/sat-percentile-calculator" class="text-indigo-600 hover:underline">SAT Percentile Calculator</a> for a precise lookup, or reference the chart below:
@@ -230,32 +263,21 @@ const faqSchema = {
             <thead class="bg-slate-800 text-white">
               <tr>
                 <th class="px-4 py-3 text-left">SAT Total Score</th>
-                <th class="px-4 py-3 text-left">Percentile</th>
+                <th class="px-4 py-3 text-left">Percentile (SAT takers)</th>
+                <th class="px-4 py-3 text-left">Percentile (nationally)</th>
                 <th class="px-4 py-3 text-left">What It Means</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 border border-slate-200">
-              <tr><td class="px-4 py-3 font-semibold">1600</td><td class="px-4 py-3">99+</td><td class="px-4 py-3 text-emerald-600 font-bold">Perfect score — top of the top</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1550</td><td class="px-4 py-3">99</td><td class="px-4 py-3 text-emerald-600 font-bold">Elite — Ivy League competitive</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1500</td><td class="px-4 py-3">98</td><td class="px-4 py-3 text-emerald-600">Exceptional — top-20 school range</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1450</td><td class="px-4 py-3">96</td><td class="px-4 py-3 text-blue-600">Highly competitive</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1400</td><td class="px-4 py-3">94</td><td class="px-4 py-3 text-blue-600">Excellent — strong for top-50 schools</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1350</td><td class="px-4 py-3">90</td><td class="px-4 py-3 text-blue-600">Very competitive</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1300</td><td class="px-4 py-3">86</td><td class="px-4 py-3 text-indigo-600">Above average — competitive for many schools</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1250</td><td class="px-4 py-3">81</td><td class="px-4 py-3 text-indigo-600">Good — solid for state universities</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1200</td><td class="px-4 py-3">75</td><td class="px-4 py-3 text-indigo-600">Good — above most test-takers</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1150</td><td class="px-4 py-3">67</td><td class="px-4 py-3 text-slate-600">Above average</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1100</td><td class="px-4 py-3">59</td><td class="px-4 py-3 text-slate-600">Above average</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">1050</td><td class="px-4 py-3">50</td><td class="px-4 py-3 text-slate-500">Average — middle of the pack</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">1000</td><td class="px-4 py-3">41</td><td class="px-4 py-3 text-slate-500">Below average</td></tr>
-              <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">950</td><td class="px-4 py-3">31</td><td class="px-4 py-3 text-slate-500">Below average</td></tr>
-              <tr><td class="px-4 py-3 font-semibold">900</td><td class="px-4 py-3">22</td><td class="px-4 py-3 text-slate-500">Well below average</td></tr>
+              {chartRows.map(([score, meaning, cls]) => (
+                <tr><td class="px-4 py-3 font-semibold">{score}</td><td class="px-4 py-3">{ordinal(totalPercentile(score).user)}</td><td class="px-4 py-3">{ordinal(totalPercentile(score).natRep)}</td><td class={`px-4 py-3 ${cls}`}>{meaning}</td></tr>
+              ))}
             </tbody>
           </table>
         </div>
 
         <p class="text-xs text-slate-400">
-          Note: Percentiles are based on the most recent College Board data for college-bound seniors and may shift slightly year to year. Use our <a href="/sat-percentile-calculator" class="text-indigo-600 hover:underline">percentile calculator</a> for the most current estimates.
+          Source: College Board, SAT Nationally Representative and User Percentiles (checked 28 Nov 2026). Every score from 400 to 1600 is in the <a href="/sat-score-range/" class="text-indigo-600 hover:underline">SAT score range and percentile table</a>, or use the <a href="/sat-percentile-calculator/" class="text-indigo-600 hover:underline">percentile calculator</a>.
         </p>
 
         <!-- Section 4: Good Score by College Tier -->
@@ -428,16 +450,16 @@ const faqSchema = {
         <h2 class="text-2xl font-bold text-slate-800 font-heading !mt-12 !mb-4" id="section-scores">9. What Is a Good SAT Math Score vs. Reading &amp; Writing Score?</h2>
 
         <p>
-          Your total SAT score is made up of two equally weighted sections: <strong>Reading &amp; Writing (Evidence-Based Reading and Writing, or EBRW)</strong> and <strong>Math</strong>, each scored from 200 to 800. But "good" looks different for each section, and some colleges weigh one section more heavily than the other.
+          Your total SAT score is made up of two equally weighted sections: <strong>Reading and Writing</strong> and <strong>Math</strong>, each scored from 200 to 800. But "good" looks different for each section, and some colleges weigh one section more heavily than the other.
         </p>
 
         <h3 class="text-lg font-bold text-slate-800 font-heading !mt-6 !mb-3">SAT Math Score Benchmarks</h3>
         <ul>
-          <li><strong>750–800:</strong> Exceptional. Expected for STEM programs at top universities.</li>
-          <li><strong>700–740:</strong> Excellent. Strong for most engineering and science programs.</li>
-          <li><strong>650–690:</strong> Good. Above average nationally.</li>
-          <li><strong>600–640:</strong> Average to above average.</li>
-          <li><strong>Below 600:</strong> Below the national average for college-bound students.</li>
+          <li><strong>750–800:</strong> 95th–99th+ percentile. Expected for STEM programs at top universities.</li>
+          <li><strong>700–740:</strong> 91st–95th percentile. Strong for most engineering and science programs.</li>
+          <li><strong>650–690:</strong> 84th–90th percentile. Good.</li>
+          <li><strong>600–640:</strong> 75th–82nd percentile. Above average.</li>
+          <li><strong>530–590:</strong> 59th–73rd percentile. Meets College Board's Math benchmark (530); the class of 2026 averaged {SAT_AVERAGE.math}.</li>
         </ul>
 
         <p>
@@ -446,11 +468,11 @@ const faqSchema = {
 
         <h3 class="text-lg font-bold text-slate-800 font-heading !mt-6 !mb-3">SAT Reading &amp; Writing Score Benchmarks</h3>
         <ul>
-          <li><strong>750–800:</strong> Exceptional. Elite-level verbal ability.</li>
-          <li><strong>700–740:</strong> Excellent. Strong for humanities, law, and social science programs.</li>
-          <li><strong>650–690:</strong> Good. Solid performance for most colleges.</li>
-          <li><strong>600–640:</strong> Average to above average.</li>
-          <li><strong>Below 600:</strong> Below the national average for college-bound students.</li>
+          <li><strong>750–800:</strong> 98th–99th+ percentile. Elite-level verbal ability.</li>
+          <li><strong>700–740:</strong> 92nd–97th percentile. Strong for humanities, law and social science programs.</li>
+          <li><strong>650–690:</strong> 84th–91st percentile. Good.</li>
+          <li><strong>600–640:</strong> 72nd–82nd percentile. Above average.</li>
+          <li><strong>480–590:</strong> 37th–70th percentile. Meets College Board's Reading and Writing benchmark (480); the class of 2026 averaged {SAT_AVERAGE.rw}.</li>
         </ul>
 
         <div class="not-prose bg-indigo-50 border border-indigo-100 rounded-xl p-5 my-6">
@@ -536,13 +558,13 @@ const faqSchema = {
           <div class="bg-white border border-slate-200 rounded-xl p-6">
             <h3 class="font-bold text-slate-900 mb-2">What is a good SAT score in 2026?</h3>
             <p class="text-slate-600 text-sm">
-              A good SAT score in 2026 is generally anything above the national average of approximately 1050. A score of 1200+ (75th percentile) is competitive for most state schools, 1400+ (95th percentile) is strong for highly selective colleges, and 1500+ (99th percentile) is competitive for Ivy League and top-20 universities.
+              A good SAT score in 2026 is about 1200 or higher, the 75th percentile of SAT takers. The class of 2026 averaged 1045. A 1400 is the 93rd percentile and is strong for highly selective colleges; 1500+ (97th percentile and up) is competitive for the Ivy League and top-20 universities.
             </p>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-6">
             <h3 class="font-bold text-slate-900 mb-2">What is the average SAT score in 2026?</h3>
             <p class="text-slate-600 text-sm">
-              The average SAT score for the 2025–2026 testing cycle is approximately 1050 out of 1600. This breaks down to roughly 530 in Reading &amp; Writing and 520 in Math. The Digital SAT format has kept this average relatively stable compared to the old paper test.
+              The average SAT score for the class of 2026 was 1045 out of 1600: 528 in Reading and Writing and 517 in Math, across 1,954,833 test takers (College Board annual report). The class of 2025 averaged 1029.
             </p>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-6">
@@ -554,13 +576,13 @@ const faqSchema = {
           <div class="bg-white border border-slate-200 rounded-xl p-6">
             <h3 class="font-bold text-slate-900 mb-2">Is 1200 a good SAT score?</h3>
             <p class="text-slate-600 text-sm">
-              Yes, 1200 is a good SAT score. It places you in approximately the 74th–76th percentile, meaning you scored higher than about 75% of all test-takers. A 1200 is competitive for many state flagship universities, large public colleges, and several private institutions. However, it may fall below the typical range for highly selective schools.
+              Yes, 1200 is a good SAT score. It is the 75th percentile of SAT takers (81st nationally): 75% of test takers scored the same or lower. A 1200 is competitive for many state flagship universities, large public colleges, and several private institutions. However, it may fall below the typical range for highly selective schools.
             </p>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-6">
             <h3 class="font-bold text-slate-900 mb-2">Is 1400 a good SAT score?</h3>
             <p class="text-slate-600 text-sm">
-              Yes, 1400 is an excellent SAT score. It places you in approximately the 95th percentile, meaning you scored higher than 95% of all test-takers. A 1400 is competitive for most colleges in the country, including many top-50 universities and selective liberal arts colleges.
+              Yes, 1400 is an excellent SAT score. It is the 93rd percentile of SAT takers (97th nationally): 93% of test takers scored the same or lower. A 1400 is competitive for most colleges in the country, including many top-50 universities and selective liberal arts colleges.
             </p>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-6">
@@ -589,6 +611,20 @@ const faqSchema = {
           Ready to find your score? Try our <a href="/" class="text-indigo-600 hover:underline font-bold">free SAT Score Calculator</a> to convert your practice test raw scores into an estimated total, see your percentile ranking, and benchmark your results against college tiers — all in seconds.
         </p>
 
+        <RelatedLinks
+          links={[
+            { href: '/', text: 'SAT score calculator (digital SAT)' },
+            { href: '/sat-score-range/', text: 'SAT scores and percentiles, 400–1600' },
+            { href: '/sat-percentile-calculator/', text: 'SAT percentile calculator' },
+            { href: '/average-sat-score/', text: `Average SAT score 2026: ${SAT_AVERAGE.total}` },
+            { href: '/how-many-questions-can-you-miss-on-the-sat/', text: 'How many questions can you miss for a 1400?' },
+            { href: '/sat-math-score-calculator/', text: 'SAT Math score calculator' },
+            { href: '/can-you-superscore-digital-sat/', text: 'Can you superscore the digital SAT?' },
+            { href: '/psat-score-calculator/', text: 'PSAT score calculator' },
+          ]}
+        />
+
+        <PageSources updated="2026-11-28" sources={[SAT_PERCENTILE_SOURCE, SAT_AVERAGE.source]} note="College admission ranges are typical published ranges and vary by year; check each college's Common Data Set." />
       </div>
     </article>
   </main>

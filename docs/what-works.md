@@ -53,6 +53,15 @@ What changed on each page:
 
 After 14 days, fill in for each page: impressions, CTR and position, plus keep or revert.
 
+## Phase 4.3: 2026 titles and accurate averages (2026-11-28)
+
+| URL | Old title | New title |
+|---|---|---|
+| /blog/what-is-a-good-sat-score/ | What Is a Good SAT Score in 2026? Score Ranges, Percentiles & College Benchmarks | What Is a Good SAT Score in 2026? (1200 = 75th Percentile) |
+| /average-sat-score/ | Average SAT Score 2026 - National Averages & What's Above Average | Average SAT Score 2026: 1045 (Reading 528, Math 517) |
+
+Both pages and the homepage FAQ had "about 1050" and estimated percentiles. They now use College Board's class of 2026 average (1045) and the official percentile tables. The calculator's percentile now comes from the official tables instead of a made-up curve.
+
 ## Phase 4: pages published
 
 Rule: a cluster's first 8 pages with 0 Bing impressions after 14 days means stop the cluster and double the one that earns.
