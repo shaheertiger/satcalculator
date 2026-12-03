@@ -8,6 +8,10 @@
 //
 // Runs as `postbuild`; only acts on Vercel production builds.
 // Manual submission of specific URLs:  node scripts/indexnow-submit.mjs https://satcalculator.co/page/ ...
+// Manual submission of a list file (one URL or /path per line, # comments ok), e.g. removed URLs:
+//   node scripts/indexnow-submit.mjs --urls-file docs/indexnow-removed-2026-12-03.txt
+// Removed pages (now 301/404/410) are covered on every deploy by the "gone from this build" rule below;
+// Bing Webmaster (Dec 3 2026) asked to "Notify IndexNow of dead links", and Bing recrawls them until told.
 // Dry run (prints the list, submits nothing): INDEXNOW_DRY_RUN=1 VERCEL_ENV=production node scripts/indexnow-submit.mjs
 // A failed submission never fails the build.
 import fs from 'node:fs';
@@ -65,7 +69,15 @@ async function submit(urlList) {
 
 async function main() {
   const manual = process.argv.slice(2).filter((a) => a.startsWith('https://'));
-  if (manual.length) return submit(manual);
+  const fileIdx = process.argv.indexOf('--urls-file');
+  if (fileIdx > -1) {
+    for (const l of fs.readFileSync(process.argv[fileIdx + 1], 'utf8').split('\n')) {
+      const t = l.trim();
+      if (t.startsWith('https://')) manual.push(t);
+      else if (t.startsWith('/')) manual.push(`https://${HOST}${t}`);
+    }
+  }
+  if (manual.length || fileIdx > -1) return submit(manual);
 
   if (process.env.VERCEL_ENV !== 'production') {
     console.log(`indexnow: skipped (VERCEL_ENV=${process.env.VERCEL_ENV ?? 'unset'}; only production builds submit).`);
